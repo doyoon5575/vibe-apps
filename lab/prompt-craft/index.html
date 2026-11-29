@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>맞춤 수업 프롬프트 공방 | 도윤랩</title>
+<meta name="description" content="대상·결과물·주제 3단계만 고르면 UDL과 안전 가드레일이 담긴 교육용 AI 프롬프트를 즉시 조립해 주는 심플 프롬프트 공방">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F6F7F9;--card:#FFFFFF;--ink:#0B0D12;--sub:#4E5561;--mute:#8A909B;
+  --line:#ECEEF2;--line2:#E1E4EA;--acc:#3D5AFE;--acc-soft:#EEF1FF;--violet:#8B5CF6;
+  --mint:#14B8A6;--mint-soft:#E8FAF7;--coral:#FF6B4A;
+  --sh:0 2px 6px rgba(11,13,18,.04),0 18px 40px -12px rgba(30,40,90,.12);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+body.hc{
+  --bg:#0A0C10;--bg2:#12151B;--card:#161B24;--ink:#FFFFFF;--sub:#D5DAE3;--mute:#A9B0BC;
+  --line:#2A303B;--line2:#3A4250;--acc:#8EA2FF;--acc-soft:#1A2047;--mint-soft:#0F2E28;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.58;word-break:keep-all}
+.bg-blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.38}
+.b1{width:400px;height:400px;background:#C7D2FF;top:-100px;right:-60px}
+.b2{width:340px;height:340px;background:#BFF0E6;bottom:-100px;left:-60px}
+body.hc .bg-blobs{display:none}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.hc .topbar{background:rgba(10,12,16,.92)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:15px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--mint),var(--acc));color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.top-tabs{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:999px}
+.ttab{font:inherit;font-size:13.5px;font-weight:750;padding:7px 14px;border-radius:999px;border:none;background:transparent;color:var(--sub);cursor:pointer}
+.ttab.active{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(11,13,18,.08)}
+.tbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 20px 64px}
+.builder-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.stack{display:grid;gap:18px}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step-num{width:28px;height:28px;border-radius:9px;background:var(--acc);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
+.step-head h2{margin:0;font-size:18px;font-weight:850;letter-spacing:-.02em}
+.step-head small{margin-left:auto;font-size:12px;font-weight:750;color:var(--mute)}
+.sub-lbl{font-size:12.5px;font-weight:800;color:var(--sub);margin:14px 0 8px}
+.sub-lbl:first-of-type{margin-top:0}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;transition:all .18s var(--ease)}
+.chip:hover{border-color:var(--acc);transform:translateY(-1px)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 6px 16px -6px rgba(61,90,254,.55)}
+.out-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.out-card{font:inherit;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;transition:all .18s var(--ease);display:flex;align-items:flex-start;gap:10px}
+.out-card:hover{border-color:var(--acc)}
+.out-card.on{background:var(--acc-soft);border-color:var(--acc)}
+.out-card .em{font-size:22px;line-height:1;margin-top:2px}
+.out-card strong{display:block;font-size:14.5px;font-weight:800}
+.out-card small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+textarea.topic{font:inherit;font-size:15px;width:100%;min-height:92px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);resize:vertical}
+textarea.topic:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.ex-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ex-chip{font:inherit;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--sub);cursor:pointer}
+.ex-chip:hover{border-color:var(--mint);color:var(--ink)}
+details.adv{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 24px;box-shadow:var(--sh)}
+details.adv summary{cursor:pointer;font-size:15.5px;font-weight:850;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"펼치기 ▾";font-size:12.5px;font-weight:750;color:var(--acc)}
+details.adv[open] summary::after{content:"접기 ▴"}
+.adv-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Sticky Preview */
+.preview-panel{position:sticky;top:74px;background:var(--card);border:1.5px solid var(--line2);border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.prev-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.prev-head strong{font-size:17px;font-weight:850}
+.prev-meta{font-size:12px;font-weight:750;color:var(--acc);background:var(--acc-soft);padding:4px 10px;border-radius:999px}
+.prompt-out{font-family:"Pretendard Variable","Pretendard",monospace;font-size:13.8px;line-height:1.68;background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:16px;white-space:pre-wrap;min-height:320px;max-height:54vh;overflow-y:auto;color:var(--ink)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-size:14.5px;font-weight:800;padding:12px 18px;border-radius:13px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;transition:all .18s}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);flex:1}
+.btn.primary:hover{background:var(--acc);border-color:var(--acc)}
+body.hc .btn.primary{background:#fff;color:#000}
+.ai-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ai-link{text-decoration:none;text-align:center;font-size:13px;font-weight:750;padding:9px 8px;border-radius:11px;background:var(--bg2);border:1px solid var(--line2);color:var(--sub)}
+.ai-link:hover{border-color:var(--acc);color:var(--acc)}
+
+/* Presets Tab */
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pcard .ptag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--mint-soft);color:var(--mint);margin-bottom:8px}
+.pcard h3{margin:0 0 6px;font-size:17.5px;font-weight:850}
+.pcard p{margin:0;font-size:13.8px;color:var(--sub)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14px;font-weight:750;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100}
+.toast.show{opacity:1}
+@media(max-width:920px){.builder-grid{grid-template-columns:1fr}.preview-panel{position:static}.out-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="mark">DL</span>도윤랩 · 맞춤 수업 프롬프트 공방</a>
+    <div class="top-tabs" role="tablist">
+      <button class="ttab active" data-tab="builder">3단계 빌더</button>
+      <button class="ttab" data-tab="presets">추천 프리셋 8선</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn" id="btnReset">초기화</button>
+      <button class="tbtn" id="btnHC">고대비</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="tabBuilder" class="builder-grid">
+    <div class="stack">
+      <!-- STEP 1 -->
+      <article class="step-card">
+        <div class="step-head"><span class="step-num">1</span><h2>누구를 위한 활동인가요?</h2><small>대상 · 수준</small></div>
+        <div class="sub-lbl">참여자 대상</div>
+        <div class="chip-row" id="audChips"></div>
+        <div class="sub-lbl">어휘 · 난이도 수준</div>
+        <div class="chip-row" id="lvlChips"></div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="step-card">
+        <div class="step-head"><span class="step-num">2</span><h2>무엇을 만들까요?</h2><small>핵심 8종</small></div>
+        <div class="out-grid" id="outGrid"></div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="step-card">
+        <div class="step-head"><span class="step-num">3</span><h2>수업 주제와 상황을 적어 주세요</h2><small>한 줄이면 충분</small></div>
+        <textarea class="topic" id="topicInput" placeholder="예: 손 씻기 6단계 순서 익히기 / 의자에 앉아 3분 스트레칭 / 모둠 협동 패스 활동"></textarea>
+        <div class="ex-chips" id="exChips"></div>
+      </article>
+
+      <!-- ADVANCED (Collapsed by default for simplicity) -->
+      <details class="adv">
+        <summary>전문가 고급 옵션 (UDL · STEP · 수정 전략 · 안전)</summary>
+        <div class="adv-body">
+          <div class="sub-lbl">UDL 접근성 기능 (복수 선택)</div>
+          <div class="chip-row" id="udlChips"></div>
+          <div class="sub-lbl">수업 수정 · 지원 전략 (복수 선택)</div>
+          <div class="chip-row" id="stratChips"></div>
+          <div class="sub-lbl">안전 · 윤리 가드레일</div>
+          <div class="chip-row" id="safeChips"></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- LIVE PREVIEW -->
+    <aside class="preview-panel">
+      <div class="prev-head">
+        <strong>실시간 조립된 프롬프트</strong>
+        <span class="prev-meta" id="charCount">0자</span>
+      </div>
+      <div class="prompt-out" id="promptOut"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="btnCopy">📋 프롬프트 복사 (Ctrl+Enter)</button>
+      </div>
+      <div class="ai-links">
+        <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기 ↗</a>
+        <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기 ↗</a>
+        <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기 ↗</a>
+      </div>
+      <p style="margin:12px 0 0;font-size:12.5px;color:var(--mute)">복사 버튼을 누른 뒤 위 AI 창에 붙여넣기(Ctrl+V)만 하면 바로 결과물이 생성됩니다.</p>
+    </aside>
+  </section>
+
+  <section id="tabPresets" hidden>
+    <div style="margin-bottom:18px">
+      <h1 style="margin:0 0 6px;font-size:26px;font-weight:850;letter-spacing:-.03em">바로 써먹는 추천 프리셋 8선</h1>
+      <p style="margin:0;color:var(--sub)">자주 쓰는 현장 상황을 미리 세팅해 두었습니다. 클릭하면 빌더에 바로 불러오거나 프롬프트를 즉시 복사할 수 있습니다.</p>
+    </div>
+    <div class="preset-grid" id="presetGrid"></div>
+  </section>
+</main>
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const AUDIENCES = [
+  {id:'general', label:'초·중등 학급', desc:'초등·중등 일반 학급 학생'},
+  {id:'special', label:'특수·개별화 지원', desc:'특수교육 및 개별화 지원이 필요한 학습자'},
+  {id:'inclusive', label:'통합 활동 (수준 혼합)', desc:'신체·인지 수준이 다양한 학습자가 함께 참여하는 통합 환경'},
+  {id:'senior', label:'시니어·성인 학습자', desc:'어르신 및 성인 학습자'}
+];
+const LEVELS = [
+  {id:'easy', label:'입문 · 쉬운 말', desc:'짧고 쉬운 문장, 큰 그림과 직관적 선택지 중심'},
+  {id:'base', label:'기초 · 표준', desc:'명확한 단계 안내와 예시가 포함된 표준 수준'},
+  {id:'plus', label:'응용 · 도전', desc:'스스로 선택하고 확장·토론할 수 있는 응용 수준'}
+];
+const OUTPUTS = [
+  {id:'quiz_app', em:'🧩', name:'인터랙티브 연습·퀴즈 웹앱', sub:'HTML 단일 파일 · 즉시 실행', kind:'app', spec:'외부 서버 없이 브라우저에서 바로 열리는 단일 HTML 파일(CSS·JS 포함)로 제작. 모바일과 교실 TV 반응형, 즉각적 긍정 피드백, 재시도 기능 포함.'},
+  {id:'visual_app', em:'📅', name:'시각 지원·일과·타이머 웹앱', sub:'HTML 단일 파일 · 시각 구조화', kind:'app', spec:'단일 HTML 파일로 제작. 큰 아이콘·진행 바·현재/다음 단계 강조·고대비 토글을 포함한 직관적 시각 지원 도구.'},
+  {id:'step_app', em:'🤝', name:'STEP 통합 활동·점수판 웹앱', sub:'HTML 단일 파일 · 협동·규칙 변형', kind:'app', spec:'단일 HTML 파일로 제작. STEP(공간·과제·도구·역할) 규칙 변형 옵션과 큰 버튼 점수판, 협동 칭찬 요소를 포함.'},
+  {id:'senior_app', em:'🌿', name:'시니어 안전 활동·연습 웹앱', sub:'HTML 단일 파일 · 큰 글씨·TTS', kind:'app', spec:'단일 HTML 파일로 제작. 큰 글씨·고대비·앉아서/서서 전환·한국어 음성 안내(Web Speech API)·안전 중단 고지를 필수 포함.'},
+  {id:'lesson', em:'📝', name:'맞춤 수업 지도안', sub:'마크다운 · 도입–전개–정리', kind:'doc', spec:'표와 체크리스트가 포함된 깔끔한 마크다운 지도안. 학습목표, 도입-전개-정리 단계별 발문, 수준별 지원 전략, 정리 평가 포함.'},
+  {id:'worksheet', em:'✏️', name:'수정 활동지 · 과제분석표', sub:'인쇄용 마크다운 · 단계 분해', kind:'doc', spec:'바로 인쇄해 쓸 수 있는 단계별 과제분석 체크리스트와 쉬운 어휘 활동지. 시각 단서 제안과 교사 촉진 가이드 포함.'},
+  {id:'iep', em:'🎯', name:'개별화 목표(IEP) · 평가표', sub:'조건-행동-기준 · 관찰 기록', kind:'doc', spec:'관찰 가능한 조건-행동-기준(SMART) 형식의 장기·단기 목표 초안과 수업 중 바로 체크하는 수행 관찰 기록표 제공.'},
+  {id:'notice', em:'📬', name:'보호자 · 참여자 안내문', sub:'쉬운 말 · 가정 연계 팁', kind:'doc', spec:'전문 용어를 쉬운 일상어로 풀어 쓴 안내문. 활동 취지, 가정·일상에서 함께 이어 가는 3가지 팁, 안전 안내 포함.'}
+];
+const EXAMPLES = [
+  '손 씻기 6단계 순서 익히기',
+  '의자에 앉아 3분 어깨·발목 스트레칭',
+  '모두가 참여하는 풍선 배구 규칙 변형',
+  '카페 무인 주문대 4단계 연습',
+  '초등 3학년 시계 5분 단위 읽기',
+  '감정 날씨 6가지 표현하기'
+];
+const UDLS = ['큰 글씨·큰 버튼','고대비 모드 토글','한국어 음성 안내(TTS)','시간 제한 없는 천천히 모드','앉아서/서서 자세 선택'];
+const STRATS = ['STEP 규칙 변형(공간·과제·도구·역할)','단계별 과제분석(Task Analysis)','교육과정 간소화·대체 수정','시각 단서·그림 중심','즉각적 긍정 강화·부드러운 재시도'];
+const SAFES = ['학생·참여자 개인정보 서버 비저장(기기 내 처리)','통증·어지럼·숨참 시 즉시 중단 안전 고지','의학·심리 진단 아님 안내 표기'];
+
+const PRESETS = [
+  {tag:'특수·시각지원', title:'손 씻기 6단계 과제분석 웹앱', aud:'special', lvl:'easy', out:'visual_app', topic:'손 씻기 6단계를 그림과 음성으로 따라 하며 한 단계씩 체크하는 연습 앱', udl:['큰 글씨·큰 버튼','한국어 음성 안내(TTS)','시간 제한 없는 천천히 모드'], strat:['단계별 과제분석(Task Analysis)','시각 단서·그림 중심','즉각적 긍정 강화·부드러운 재시도']},
+  {tag:'통합 활동', title:'모두가 참여하는 협동 타깃 수업 지도안', aud:'inclusive', lvl:'base', out:'lesson', topic:'신체 능력 차이가 있는 학생들이 한 팀으로 참여하는 실내 타깃 협동 활동 40분 수업', udl:['앉아서/서서 자세 선택'], strat:['STEP 규칙 변형(공간·과제·도구·역할)','교육과정 간소화·대체 수정']},
+  {tag:'시니어·건강', title:'어르신 낙상 예방 O/X 퀴즈 웹앱', aud:'senior', lvl:'easy', out:'senior_app', topic:'집 안과 산책길에서 낙상을 예방하는 생활 안전 수칙 10문항 O/X 퀴즈와 쉬운 해설', udl:['큰 글씨·큰 버튼','고대비 모드 토글','한국어 음성 안내(TTS)'], strat:['즉각적 긍정 강화·부드러운 재시도']},
+  {tag:'특수·IEP', title:'일상 자립 기술 IEP 목표·관찰표', aud:'special', lvl:'base', out:'iep', topic:'지역사회 편의점에서 원하는 물건 1개를 고르고 계산하는 기능적 생활 기술 목표와 정반응 관찰표', udl:['시각 단서·그림 중심'], strat:['단계별 과제분석(Task Analysis)']},
+  {tag:'수업 도입', title:'1분 몸풀기 감정 체크인 웹앱', aud:'general', lvl:'base', out:'quiz_app', topic:'아침 조회 시간에 오늘 기분을 4가지 색으로 고르고 30초 스트레칭 동작을 함께 하는 도입 활동', udl:['큰 글씨·큰 버튼','앉아서/서서 자세 선택'], strat:['즉각적 긍정 강화·부드러운 재시도']},
+  {tag:'가정 연계', title:'보호자용 주말 움직임 놀이 안내문', aud:'inclusive', lvl:'easy', out:'notice', topic:'거실에서 신문지와 풍선만으로 가족이 함께하는 10분 안전 움직임 놀이 3가지 보호자 안내문', udl:['앉아서/서서 자세 선택'], strat:['STEP 규칙 변형(공간·과제·도구·역할)']},
+  {tag:'시니어·디지털', title:'병원 접수 키오스크 연습 웹앱', aud:'senior', lvl:'easy', out:'senior_app', topic:'주민번호 입력 없이 가상 번호로 병원 무인 접수·수납 화면을 3단계로 천천히 연습하는 시뮬레이터', udl:['큰 글씨·큰 버튼','한국어 음성 안내(TTS)','시간 제한 없는 천천히 모드'], strat:['단계별 과제분석(Task Analysis)']},
+  {tag:'활동지', title:'교과 개념 쉬운 말 수정 활동지', aud:'special', lvl:'easy', out:'worksheet', topic:'초등 4학년 과학 식물의 한살이 핵심 개념을 3문장 요약과 그림 짝짓기 활동지로 재구성', udl:['큰 글씨·큰 버튼'], strat:['교육과정 간소화·대체 수정','시각 단서·그림 중심']}
+];
+
+let state = {
+  aud: 'inclusive',
+  lvl: 'easy',
+  out: 'quiz_app',
+  topic: '',
+  udl: ['큰 글씨·큰 버튼', '시간 제한 없는 천천히 모드'],
+  strat: ['시각 단서·그림 중심', '즉각적 긍정 강화·부드러운 재시도'],
+  safe: ['학생·참여자 개인정보 서버 비저장(기기 내 처리)', '통증·어지럼·숨참 시 즉시 중단 안전 고지']
+};
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+
+function buildPrompt(){
+  const aud = AUDIENCES.find(x=>x.id===state.aud);
+  const lvl = LEVELS.find(x=>x.id===state.lvl);
+  const out = OUTPUTS.find(x=>x.id===state.out);
+  const topic = state.topic.trim() || '(여기에 수업 주제나 활동 내용을 입력하세요)';
+
+  const lines = [
+    `당신은 보편적 학습설계(UDL)와 현장 교육 도구 제작에 정통한 교육공학·특수/통합교육 전문가입니다.`,
+    ``,
+    `[1. 대상 및 수준]`,
+    `- 참여자: ${aud.label} (${aud.desc})`,
+    `- 언어·난이도: ${lvl.label} (${lvl.desc})`,
+    ``,
+    `[2. 제작할 결과물]`,
+    `- 형태: ${out.name}`,
+    `- 제작 사양: ${out.spec}`,
+    ``,
+    `[3. 주제 및 핵심 내용]`,
+    `- ${topic}`,
+  ];
+  if(state.udl.length){
+    lines.push('', '[4. 필수 접근성(UDL) 요소]', ...state.udl.map(x=>`- ${x}`));
+  }
+  if(state.strat.length){
+    lines.push('', '[5. 수업 수정 및 근거기반 지원 전략]', ...state.strat.map(x=>`- ${x}`));
+  }
+  if(state.safe.length){
+    lines.push('', '[6. 안전 및 윤리 가드레일]', ...state.safe.map(x=>`- ${x}`));
+  }
+  lines.push(
+    '',
+    '[7. 출력 지침]',
+    out.kind === 'app'
+      ? '- 복사해서 바로 실행할 수 있는 완성형 단일 HTML 코드(한국어 UI, 깔끔한 모던 디자인, 외부 이미지 링크 없이 SVG 활용)로 출력하고, 마지막에 현장 활용 팁 3줄을 덧붙여 주세요.'
+      : '- 현장에서 바로 인쇄하거나 복사해 쓸 수 있도록 구조화된 마크다운(표·체크리스트 포함)으로 작성하고, 지도자 주의사항 3줄을 함께 적어 주세요.'
+  );
+  return lines.join('\n');
+}
+
+function renderAll(){
+  $('audChips').innerHTML = AUDIENCES.map(a=>`<button class="chip ${state.aud===a.id?'on':''}" data-aud="${a.id}">${a.label}</button>`).join('');
+  $('lvlChips').innerHTML = LEVELS.map(l=>`<button class="chip ${state.lvl===l.id?'on':''}" data-lvl="${l.id}">${l.label}</button>`).join('');
+  $('outGrid').innerHTML = OUTPUTS.map(o=>`<button class="out-card ${state.out===o.id?'on':''}" data-out="${o.id}"><span class="em">${o.em}</span><span><strong>${o.name}</strong><small>${o.sub}</small></span></button>`).join('');
+  $('udlChips').innerHTML = UDLS.map(u=>`<button class="chip ${state.udl.includes(u)?'on':''}" data-udl="${u}">${u}</button>`).join('');
+  $('stratChips').innerHTML = STRATS.map(s=>`<button class="chip ${state.strat.includes(s)?'on':''}" data-strat="${s}">${s}</button>`).join('');
+  $('safeChips').innerHTML = SAFES.map(s=>`<button class="chip ${state.safe.includes(s)?'on':''}" data-safe="${s}">${s}</button>`).join('');
+  updatePreview();
+}
+
+function updatePreview(){
+  const txt = buildPrompt();
+  $('promptOut').textContent = txt;
+  $('charCount').textContent = `${txt.length}자`;
+}
+
+$('audChips').onclick = e => { const b=e.target.closest('button'); if(b){ state.aud=b.dataset.aud; renderAll(); } };
+$('lvlChips').onclick = e => { const b=e.target.closest('button'); if(b){ state.lvl=b.dataset.lvl; renderAll(); } };
+$('outGrid').onclick = e => { const b=e.target.closest('button'); if(b){ state.out=b.dataset.out; renderAll(); } };
+function toggleArr(arr, val){ const i=arr.indexOf(val); if(i>=0) arr.splice(i,1); else arr.push(val); }
+$('udlChips').onclick = e => { const b=e.target.closest('button'); if(b){ toggleArr(state.udl, b.dataset.udl); renderAll(); } };
+$('stratChips').onclick = e => { const b=e.target.closest('button'); if(b){ toggleArr(state.strat, b.dataset.strat); renderAll(); } };
+$('safeChips').onclick = e => { const b=e.target.closest('button'); if(b){ toggleArr(state.safe, b.dataset.safe); renderAll(); } };
+$('topicInput').oninput = e => { state.topic = e.target.value; updatePreview(); };
+
+$('exChips').innerHTML = EXAMPLES.map(x=>`<button class="ex-chip" data-ex="${x}">+ ${x}</button>`).join('');
+$('exChips').onclick = e => {
+  const b=e.target.closest('button'); if(!b) return;
+  state.topic = b.dataset.ex; $('topicInput').value = b.dataset.ex; updatePreview();
+};
+
+function copyPrompt(){
+  navigator.clipboard.writeText(buildPrompt()).then(()=>toast('프롬프트를 복사했습니다! AI 창에 Ctrl+V 하세요')).catch(()=>toast('복사 권한이 필요합니다'));
+}
+$('btnCopy').onclick = copyPrompt;
+window.addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); copyPrompt(); } });
+
+$('btnReset').onclick = ()=>{
+  state = {aud:'inclusive', lvl:'easy', out:'quiz_app', topic:'', udl:['큰 글씨·큰 버튼','시간 제한 없는 천천히 모드'], strat:['시각 단서·그림 중심'], safe:['학생·참여자 개인정보 서버 비저장(기기 내 처리)']};
+  $('topicInput').value = '';
+  renderAll();
+  toast('기본 설정으로 초기화했습니다');
+};
+$('btnHC').onclick = ()=> document.body.classList.toggle('hc');
+
+// Tabs
+document.querySelectorAll('.ttab').forEach(b=>b.onclick=()=>{
+  const tab = b.dataset.tab;
+  document.querySelectorAll('.ttab').forEach(x=>x.classList.toggle('active', x===b));
+  $('tabBuilder').hidden = tab !== 'builder';
+  $('tabPresets').hidden = tab !== 'presets';
+});
+
+// Render Presets
+$('presetGrid').innerHTML = PRESETS.map((p,i)=>`
+  <article class="pcard">
+    <div>
+      <span class="ptag">${p.tag}</span>
+      <h3>${p.title}</h3>
+      <p>${p.topic}</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn primary" style="min-height:42px;font-size:13.5px" onclick="applyPreset(${i},true)">바로 복사</button>
+      <button class="btn" style="min-height:42px;font-size:13.5px" onclick="applyPreset(${i},false)">빌더로 불러오기</button>
+    </div>
+  </article>
+`).join('');
+
+window.applyPreset = function(i, autoCopy){
+  const p = PRESETS[i];
+  state.aud = p.aud; state.lvl = p.lvl; state.out = p.out; state.topic = p.topic;
+  state.udl = p.udl.slice(); state.strat = p.strat.slice();
+  $('topicInput').value = p.topic;
+  renderAll();
+  if(autoCopy) copyPrompt();
+  else {
+    document.querySelector('.ttab[data-tab="builder"]').click();
+    toast('빌더에 프리셋을 불러왔습니다');
+  }
+};
+
+renderAll();
+</script>
+</body>
+</html>

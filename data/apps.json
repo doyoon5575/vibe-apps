@@ -73,6 +73,41 @@
     ]
   },
   {
+    "id": "u14",
+    "code": "LAB-14",
+    "title": "맞춤 수업 프롬프트 공방",
+    "category": "support",
+    "categoryLabel": "맞춤형·시각 지원",
+    "featured": false,
+    "topPick": false,
+    "badge": "NEW",
+    "status": "live",
+    "date": "2026-11-29",
+    "updated": "2026-11-29",
+    "url": "lab/prompt-craft/",
+    "icon": "spark",
+    "thumb": "thumbs/u14.jpg",
+    "problem": "AI에게 수업 자료나 웹앱을 부탁할 때 무엇을 어떻게 적어야 할지 막막한 지도자의 고민을 3단계로 줄여 줍니다.",
+    "summary": "대상·결과물·주제 3단계만 고르면 UDL 접근성·STEP 변형·안전 가드레일이 담긴 완성형 AI 프롬프트를 실시간 조립해 줍니다.",
+    "features": [
+      "필수 3단계(대상·결과물 8종·주제 1줄) + 접이식 전문가 고급 옵션",
+      "UDL·STEP·과제분석·개인정보 비저장 가드레일 자동 조립",
+      "바로 복사하는 추천 프리셋 8선 및 Claude·ChatGPT·Gemini 단축 열기"
+    ],
+    "changelog": [
+      "2026-11-29: 심플 3단계 맞춤 수업 프롬프트 공방 최초 공개"
+    ],
+    "researchId": "r01",
+    "researchNote": "근거기반 교수 전략(UDL·과제분석·STEP)을 프롬프트 구조에 내장하면 누구나 빠르게 일관된 품질의 맞춤형 자료를 설계할 수 있습니다.",
+    "tags": [
+      "프롬프트",
+      "수업설계",
+      "UDL",
+      "IEP",
+      "AI도구"
+    ]
+  },
+  {
     "id": "u01",
     "code": "LAB-01",
     "title": "자라는 시각 타이머",
