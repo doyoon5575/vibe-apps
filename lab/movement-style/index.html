@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 움직임 성향 찾기 | 도윤랩</title>
+<meta name="description" content="12개 질문으로 나의 움직임 성향 8가지 중 어떤 유형인지 찾아보고 어울리는 활동과 결과 카드를 저장합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F6F7F9;--card:#FFFFFF;--ink:#0B0D12;--sub:#4E5561;--mute:#8A909B;
+  --line:#ECEEF2;--line2:#E1E4EA;--acc:#3D5AFE;--acc-soft:#EEF1FF;--violet:#8B5CF6;
+  --mint:#14B8A6;--amber:#F59E0B;--coral:#FF6B4A;--rose:#EC4899;
+  --sh:0 2px 6px rgba(11,13,18,.04),0 18px 40px -12px rgba(30,40,90,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+body.hc{
+  --bg:#0A0C10;--bg2:#12151B;--card:#161B24;--ink:#FFFFFF;--sub:#D5DAE3;--mute:#A9B0BC;
+  --line:#2A303B;--line2:#3A4250;--acc:#8EA2FF;--acc-soft:#1A2047;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.6;word-break:keep-all;overflow-x:hidden}
+.bg-blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(75px);opacity:.42}
+.b1{width:380px;height:380px;background:#FDE68A;top:-80px;right:-60px}
+.b2{width:340px;height:340px;background:#C7D2FF;bottom:-80px;left:-60px}
+body.hc .bg-blobs{display:none}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.hc .topbar{background:rgba(10,12,16,.9)}
+.topbar-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:15px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--coral));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900}
+.tbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px 26px;box-shadow:var(--sh);animation:fadeUp .45s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:12.5px;font-weight:800;margin-bottom:12px}
+h1{margin:0 0 10px;font-size:clamp(26px,5vw,38px);font-weight:850;letter-spacing:-.04em;line-height:1.15}
+.lead{margin:0 0 22px;color:var(--sub);font-size:16px}
+.btn{font:inherit;font-size:15px;font-weight:750;padding:13px 22px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:all .2s var(--ease)}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:var(--acc);border-color:var(--acc)}
+body.hc .btn.primary{background:#fff;color:#000}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.prog-wrap{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.prog-bar{flex:1;height:8px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--amber),var(--acc),var(--mint));transition:width .35s var(--ease)}
+.prog-txt{font-size:13px;font-weight:800;color:var(--sub);min-width:48px;text-align:right}
+.q-title{font-size:clamp(20px,3.6vw,25px);font-weight:850;letter-spacing:-.03em;margin:0 0 22px;line-height:1.35}
+.choices{display:grid;gap:12px}
+.choice{font:inherit;text-align:left;padding:18px 20px;border-radius:18px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;font-size:16px;font-weight:700;transition:all .2s var(--ease);display:flex;align-items:center;gap:12px}
+.choice:hover{border-color:var(--acc);background:var(--acc-soft);transform:translateX(4px)}
+.choice .badge{width:28px;height:28px;border-radius:9px;background:var(--card);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:13px;flex-shrink:0}
+.res-hero{border-radius:22px;padding:28px 22px;color:#fff;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.res-emoji{font-size:56px;line-height:1;margin-bottom:10px}
+.res-type{font-size:13px;font-weight:800;opacity:.88;letter-spacing:.04em}
+.res-name{font-size:clamp(26px,5vw,34px);font-weight:900;margin:4px 0 8px;letter-spacing:-.03em}
+.res-one{font-size:15.5px;opacity:.94;margin:0}
+.axis-grid{display:grid;gap:10px;margin:18px 0}
+.axis-row{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:10px;font-size:13px;font-weight:750}
+.axis-track{height:10px;border-radius:999px;background:var(--bg2);overflow:hidden;position:relative}
+.axis-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--violet))}
+.rec-box{background:var(--bg2);border-radius:18px;padding:18px;margin-bottom:18px}
+.rec-box strong{display:block;font-size:14px;margin-bottom:8px;color:var(--acc)}
+.rec-tags{display:flex;gap:8px;flex-wrap:wrap}
+.rec-tags span{background:var(--card);border:1px solid var(--line2);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:700}
+.dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.dex-item{background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:transform .2s,border-color .2s}
+.dex-item:hover{transform:translateY(-3px);border-color:var(--acc)}
+.dex-item.mine{border-color:var(--acc);background:var(--acc-soft)}
+.notice{margin-top:18px;font-size:12.5px;color:var(--mute);padding-top:14px;border-top:1px dashed var(--line2)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="mark">DL</span>도윤랩 · 나의 움직임 성향 찾기</a>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn" id="btnDex">8유형 도감</button>
+      <button class="tbtn" id="btnHC" aria-pressed="false">고대비</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="viewStart">
+    <span class="kicker">움직임 · 신체이해력 · 12문항</span>
+    <h1>나에게 딱 맞는<br>움직임 성향은?</h1>
+    <p class="lead">함께 vs 혼자, 리듬·표현 vs 기록·도전, 실내 집중 vs 야외 탐험 3가지 축으로 8가지 움직임 유형 중 나의 스타일을 찾아봅니다.</p>
+    <div class="btn-row">
+      <button class="btn primary" id="btnBegin">12문항 시작하기 →</button>
+      <button class="btn" id="btnOpenDex2">8가지 유형 미리 보기</button>
+    </div>
+    <p class="notice">※ 재미와 자기 이해를 돕는 교육용 테스트이며, 의학·심리 진단이 아닙니다. 선택한 답변은 서버로 전송되지 않습니다.</p>
+  </section>
+
+  <section class="card" id="viewQuiz" hidden>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-txt" id="progTxt">1 / 12</div>
+    </div>
+    <h2 class="q-title" id="qTitle"></h2>
+    <div class="choices" id="choices"></div>
+    <div style="margin-top:18px;display:flex;justify-content:space-between">
+      <button class="btn" id="btnPrev" style="min-height:42px;padding:8px 14px;font-size:13.5px">← 이전 질문</button>
+      <span style="font-size:13px;color:var(--mute);align-self:center">편하게 더 끌리는 쪽을 고르세요</span>
+    </div>
+  </section>
+
+  <section class="card" id="viewResult" hidden>
+    <div class="res-hero" id="resHero">
+      <div class="res-emoji" id="resEmoji"></div>
+      <div class="res-type" id="resCode"></div>
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-one" id="resOne"></p>
+    </div>
+    <p id="resDesc" style="margin:0 0 16px;font-size:15.5px;color:var(--sub)"></p>
+    <div class="axis-grid" id="axisGrid"></div>
+    <div class="rec-box">
+      <strong>어울리는 활동 · 움직임 추천</strong>
+      <div class="rec-tags" id="recTags"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="btnSavePng">결과 카드 이미지 저장 (PNG)</button>
+      <button class="btn" id="btnCopyRes">결과 텍스트 복사</button>
+      <button class="btn" id="btnRetry">다시 하기</button>
+    </div>
+    <p class="notice">※ 재미로 알아보는 움직임 성향 풀이이며 의학·심리 진단이 아닙니다. 통증이나 어지러움이 있으면 활동을 멈추세요.</p>
+  </section>
+
+  <section class="card" id="viewDex" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <span class="kicker">8 TYPES CATALOG</span>
+        <h2 style="margin:0;font-size:24px;font-weight:850">움직임 성향 8유형 도감</h2>
+      </div>
+      <button class="btn" id="btnCloseDex">← 돌아가기</button>
+    </div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+</main>
+<div class="toast" id="toast">저장되었습니다</div>
+
+<script>
+const $ = id => document.getElementById(id);
+// 3 Axes: G(Group 함께) vs S(Solo 혼자), R(Rhythm/Flow 리듬·즐거움) vs C(Challenge/Goal 목표·기록), O(Outdoor/Active 야외·활동) vs I(Indoor/Calm 실내·차분)
+const QUESTIONS = [
+  {axis:'GS', q:'쉬는 시간이나 주말에 몸을 움직인다면?', a:{t:'친구·가족과 함께 웃으며 어울리는 활동', v:'G'}, b:{t:'내 속도에 맞춰 혼자 집중하는 활동', v:'S'}},
+  {axis:'RC', q:'활동을 마쳤을 때 더 뿌듯한 순간은?', a:{t:'분위기가 즐겁고 몸이 한결 가벼워졌을 때', v:'R'}, b:{t:'어제보다 기록이나 횟수가 늘었을 때', v:'C'}},
+  {axis:'OI', q:'더 마음이 트이는 활동 공간은?', a:{t:'바람과 햇살이 느껴지는 야외·운동장', v:'O'}, b:{t:'날씨 걱정 없는 쾌적한 실내 공간', v:'I'}},
+  {axis:'GS', q:'새로운 동작이나 규칙을 배울 때 나는?', a:{t:'여럿이 주고받으며 해 보면서 익힌다', v:'G'}, b:{t:'안내를 천천히 보고 혼자 연습해 본다', v:'S'}},
+  {axis:'RC', q:'타이머나 점수판이 있으면 어떤 기분이 드나요?', a:{t:'점수보다 음악이나 흐름을 타는 게 좋다', v:'R'}, b:{t:'목표 숫자가 보이면 의욕이 확 오른다', v:'C'}},
+  {axis:'OI', q:'하루 15분 여유가 생겼을 때 더 끌리는 쪽은?', a:{t:'밖으로 나가 동네 한 바퀴 산책하기', v:'O'}, b:{t:'방이나 교실에서 스트레칭·매트 운동하기', v:'I'}},
+  {axis:'GS', q:'활동 중 힘이 빠질 때 다시 힘을 주는 것은?', a:{t:'옆 사람의 응원과 파이팅 한마디', v:'G'}, b:{t:'스스로 정한 작은 루틴을 지키는 만족감', v:'S'}},
+  {axis:'RC', q:'활동 계획을 짤 때 나는?', a:{t:'그날 기분과 컨디션에 따라 유연하게 고른다', v:'R'}, b:{t:'단계별 체크리스트와 목표치를 적어 둔다', v:'C'}},
+  {axis:'OI', q:'여행지나 나들이에서 더 기억에 남는 것은?', a:{t:'둘레길·공원·바닷가에서 직접 걸어 본 경험', v:'O'}, b:{t:'아늑한 공간에서 체험·보드·실내 활동하기', v:'I'}},
+  {axis:'GS', q:'모둠 활동에서 자연스럽게 맡게 되는 역할은?', a:{t:'분위기를 살리고 서로 연결해 주는 역할', v:'G'}, b:{t:'내 파트를 묵묵히 정확하게 해내는 역할', v:'S'}},
+  {axis:'RC', q:'마음에 드는 운동 영상을 고를 때?', a:{t:'신나는 음악에 맞춰 따라 하는 리듬 루틴', v:'R'}, b:{t:'자세 원리와 단계별 난이도가 정리된 루틴', v:'C'}},
+  {axis:'OI', q:'나에게 이상적인 움직임 한 장면은?', a:{t:'탁 트인 공간에서 크게 팔을 뻗고 뛰거나 걷기', v:'O'}, b:{t:'조용한 공간에서 호흡과 균형을 느끼며 움직이기', v:'I'}}
+];
+
+const TYPES = {
+  GRO: {name:'햇살 리듬 메이커', emoji:'☀️', grad:'linear-gradient(135deg,#F59E0B,#FF6B4A)', one:'여럿이 야외에서 웃으며 호흡을 맞출 때 에너지가 폭발해요!', desc:'함께하는 즐거움과 열린 공간의 활력을 사랑하는 유형입니다. 승패보다 모두가 어울리는 분위기와 리듬감 있는 협동 활동에서 빛을 발합니다.', recs:['공원 리듬 걷기','협동 패스 활동','야외 보물찾기','함께하는 스트레칭','플라잉디스크']},
+  GRI: {name:'실내 분위기 디렉터', emoji:'🎵', grad:'linear-gradient(135deg,#EC4899,#8B5CF6)', one:'음악과 웃음이 있는 실내 협동 활동의 중심이에요!', desc:'날씨에 구애받지 않는 실내에서 사람들과 리듬·표현을 나누는 데 강점이 있습니다. 팀워크를 부드럽게 이끌며 즐거운 몰입을 만듭니다.', recs:['리듬 스텝 루틴','실내 협동 릴레이','의자 율동·체조','짝꿍 균형 놀이','풍선 배구']},
+  GCO: {name:'필드 전략 캡틴', emoji:'🧭', grad:'linear-gradient(135deg,#3D5AFE,#14B8A6)', one:'넓은 공간에서 팀과 함께 목표를 달성할 때 가장 짜릿해요!', desc:'협동심과 목표 지향성이 조화를 이루는 유형입니다. 규칙을 이해하고 팀원 각자의 강점을 살려 공동 목표에 도달하는 과정에서 큰 성취감을 느낍니다.', recs:['팀 미션 오리엔티어링','통합 구기·리그 활동','함께 걷기 챌린지','타깃 점수 협동전','계주·트랙 활동']},
+  GCI: {name:'스마트 팀 코치', emoji:'📋', grad:'linear-gradient(135deg,#3D5AFE,#8B5CF6)', one:'실내에서 체계적인 규칙과 팀워크로 기록을 만들어 가요!', desc:'정돈된 실내 환경에서 팀원들과 역할을 나누고 단계별 목표를 달성하는 것을 즐깁니다. 데이터·점수·전략이 있는 협동 활동에 특히 강합니다.', recs:['실내 타깃 보치아·컬링','배드민턴·탁구 복식','모둠 순환 서킷','숫자·퀴즈 결합 릴레이','팀 스텝 챌린지']},
+  SRO: {name:'바람길 자유 산책가', emoji:'🍃', grad:'linear-gradient(135deg,#14B8A6,#34D399)', one:'내 속도로 바람을 느끼며 걸을 때 마음이 가장 맑아져요!', desc:'누구의 시선에도 쫓기지 않고 자연 속에서 내 호흡과 리듬대로 움직이는 것을 즐깁니다. 걷기와 가벼운 야외 활동이 최고의 회복 시간입니다.', recs:['동네 둘레길 산책','슬로우 조깅','공원 벤치 스트레칭','자전거 여유 라이딩','계절 풍경 걷기']},
+  SRI: {name:'고요한 균형 탐구가', emoji:'🪷', grad:'linear-gradient(135deg,#8B5CF6,#6366F1)', one:'차분한 실내에서 호흡과 몸의 감각을 세밀하게 느껴요!', desc:'조용한 공간에서 내 몸의 신호에 귀 기울이며 부드럽게 움직이는 스타일입니다. 짧은 3분 움직임 스낵이나 유연성·균형 루틴을 꾸준히 이어 갑니다.', recs:['3분 움직임 스낵','의자 요가·호흡','코어 균형 루틴','어깨·목 이완 체조','마음챙김 스트레칭']},
+  SCO: {name:'기록 돌파 탐험가', emoji:'⛰️', grad:'linear-gradient(135deg,#FF6B4A,#F59E0B)', one:'야외에서 나만의 기록과 코스를 하나씩 정복해 나가요!', desc:'스스로 정한 목표 거리·시간·코스를 차근차근 넘어서며 강한 자기효능감을 얻는 유형입니다. 만보기·코스 기록 같은 성취 지표가 큰 동기가 됩니다.', recs:['만보·거리 목표 걷기','인터벌 파워워킹','등산·오르막 코스','야외 계단 오르기','개인 러닝 기록']},
+  SCI: {name:'정밀 루틴 아키텍트', emoji:'⚙️', grad:'linear-gradient(135deg,#0B0D12,#3D5AFE)', one:'실내에서 나만의 루틴을 설계하고 차곡차곡 쌓아 올려요!', desc:'계획적이고 꾸준한 성향으로, 매일 같은 시간 작은 루틴을 정확하게 실천하는 힘이 뛰어납니다. 단계별 난이도 상승과 스탬프 기록에 최적화되어 있습니다.', recs:['홈 근력·밴드 루틴','벽 밀기·스쿼트 챌린지','자세 교정 체크 루틴','실내 자전거·스텝퍼','일일 도장판 운동']}
+};
+
+let answers = Array(QUESTIONS.length).fill(null);
+let idx = 0, lastCode = null;
+
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+function showView(id){ ['viewStart','viewQuiz','viewResult','viewDex'].forEach(v=>$(v).hidden = v!==id); }
+
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $('progTxt').textContent = `${idx+1} / ${QUESTIONS.length}`;
+  $('progFill').style.width = `${((idx+1)/QUESTIONS.length)*100}%`;
+  $('qTitle').textContent = `Q${idx+1}. ${q.q}`;
+  $('btnPrev').disabled = idx === 0;
+  $('choices').innerHTML = `
+    <button class="choice" data-v="${q.a.v}"><span class="badge">A</span><span>${q.a.t}</span></button>
+    <button class="choice" data-v="${q.b.v}"><span class="badge">B</span><span>${q.b.t}</span></button>
+  `;
+}
+
+function calcResult(){
+  const c = {G:0,S:0,R:0,C:0,O:0,I:0};
+  answers.forEach(v=>{ if(v) c[v]++; });
+  const code = (c.G>=c.S?'G':'S') + (c.R>=c.C?'R':'C') + (c.O>=c.I?'O':'I');
+  showResult(code, c);
+}
+
+function showResult(code, c){
+  lastCode = code;
+  const tp = TYPES[code];
+  $('resHero').style.background = tp.grad;
+  $('resEmoji').textContent = tp.emoji;
+  $('resCode').textContent = `DOYOONLAB MOVEMENT TYPE · ${code}`;
+  $('resName').textContent = tp.name;
+  $('resOne').textContent = tp.one;
+  $('resDesc').textContent = tp.desc;
+  const gPct = c ? Math.round((c.G/4)*100) : (code[0]==='G'?75:25);
+  const rPct = c ? Math.round((c.R/4)*100) : (code[1]==='R'?75:25);
+  const oPct = c ? Math.round((c.O/4)*100) : (code[2]==='O'?75:25);
+  $('axisGrid').innerHTML = [
+    ['함께', gPct, '혼자'],
+    ['리듬·즐거움', rPct, '목표·기록'],
+    ['야외·활력', oPct, '실내·차분']
+  ].map(([l,p,r])=>`
+    <div class="axis-row">
+      <span>${l} ${p}%</span>
+      <div class="axis-track"><div class="axis-fill" style="width:${p}%"></div></div>
+      <span style="text-align:right">${100-p}% ${r}</span>
+    </div>
+  `).join('');
+  $('recTags').innerHTML = tp.recs.map(x=>`<span># ${x}</span>`).join('');
+  showView('viewResult');
+}
+
+function renderDex(){
+  $('dexGrid').innerHTML = Object.entries(TYPES).map(([code,tp])=>`
+    <div class="dex-item ${code===lastCode?'mine':''}" data-code="${code}">
+      <div style="font-size:32px;margin-bottom:6px">${tp.emoji}</div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--acc)">${code}${code===lastCode?' · 내 유형':''}</div>
+      <strong style="display:block;font-size:16px;margin:2px 0 4px">${tp.name}</strong>
+      <span style="font-size:13px;color:var(--sub)">${tp.one}</span>
+    </div>
+  `).join('');
+}
+
+$('choices').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  answers[idx] = b.dataset.v;
+  if(idx < QUESTIONS.length - 1){ idx++; renderQ(); }
+  else calcResult();
+};
+$('btnPrev').onclick = ()=>{ if(idx>0){ idx--; renderQ(); } };
+$('btnBegin').onclick = ()=>{ answers.fill(null); idx=0; renderQ(); showView('viewQuiz'); };
+$('btnRetry').onclick = ()=>{ answers.fill(null); idx=0; renderQ(); showView('viewQuiz'); };
+$('btnDex').onclick = $('btnOpenDex2').onclick = ()=>{ renderDex(); showView('viewDex'); };
+$('btnCloseDex').onclick = ()=> showView(lastCode ? 'viewResult' : 'viewStart');
+$('dexGrid').onclick = e => {
+  const it = e.target.closest('.dex-item'); if(!it) return;
+  showResult(it.dataset.code, null);
+};
+$('btnCopyRes').onclick = ()=>{
+  if(!lastCode) return;
+  const tp = TYPES[lastCode];
+  const txt = `[도윤랩 나의 움직임 성향]\n${tp.emoji} ${tp.name} (${lastCode})\n${tp.one}\n추천 활동: ${tp.recs.join(', ')}\nhttps://edu.doyoonlab.xyz/lab/movement-style/`;
+  navigator.clipboard.writeText(txt).then(()=>toast('결과를 복사했습니다'));
+};
+$('btnSavePng').onclick = ()=>{
+  if(!lastCode) return;
+  const tp = TYPES[lastCode];
+  const cv = document.createElement('canvas'); cv.width=900; cv.height=900;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,900,900);
+  g.addColorStop(0,'#3D5AFE'); g.addColorStop(0.55,'#8B5CF6'); g.addColorStop(1,'#14B8A6');
+  ctx.fillStyle = g; ctx.fillRect(0,0,900,900);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.roundRect(64,64,772,772,44); ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#3D5AFE'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(`DOYOONLAB · ${lastCode}`, 450, 155);
+  ctx.font = '110px sans-serif'; ctx.fillText(tp.emoji, 450, 290);
+  ctx.fillStyle = '#0B0D12'; ctx.font = 'bold 52px sans-serif'; ctx.fillText(tp.name, 450, 385);
+  ctx.fillStyle = '#4E5561'; ctx.font = '26px sans-serif'; ctx.fillText(tp.one.slice(0,28), 450, 445);
+  if(tp.one.length>28) ctx.fillText(tp.one.slice(28), 450, 482);
+  ctx.fillStyle = '#F6F7F9'; ctx.beginPath(); ctx.roundRect(120,535,660,175,24); ctx.fill();
+  ctx.fillStyle = '#3D5AFE'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('어울리는 추천 활동', 450, 585);
+  ctx.fillStyle = '#0B0D12'; ctx.font = 'bold 25px sans-serif'; ctx.fillText(tp.recs.slice(0,3).join(' · '), 450, 635);
+  ctx.fillText(tp.recs.slice(3).join(' · '), 450, 675);
+  ctx.fillStyle = '#8A909B'; ctx.font = '20px sans-serif';
+  ctx.fillText('edu.doyoonlab.xyz · 재미용 성향 풀이 (진단 아님)', 450, 785);
+  const a = document.createElement('a'); a.download = `doyoonlab_${lastCode}.png`; a.href = cv.toDataURL('image/png'); a.click();
+  toast('결과 카드 이미지를 저장했습니다');
+};
+$('btnHC').onclick = ()=>{ const on=document.body.classList.toggle('hc'); $('btnHC').setAttribute('aria-pressed', on); };
+</script>
+</body>
+</html>

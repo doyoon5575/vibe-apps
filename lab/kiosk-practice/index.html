@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>천천히 연습 주문대 | 도윤랩</title>
+<meta name="description" content="시니어와 특수교육 학습자가 시간 부담 없이 음성 안내와 힌트로 4단계 무인 키오스크 주문을 연습하는 앱">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F6F7F9;--card:#FFFFFF;--ink:#0B0D12;--sub:#4E5561;--line:#ECEEF2;--line2:#E1E4EA;
+  --acc:#3D5AFE;--rose:#EC4899;--mint:#14B8A6;--amber:#F59E0B;
+  --sh:0 2px 6px rgba(11,13,18,.04),0 18px 40px -12px rgba(30,40,90,.12);
+}
+body.hc{--bg:#0A0C10;--bg2:#12151B;--card:#161B24;--ink:#FFF;--sub:#D5DAE3;--line:#2A303B;--line2:#3A4250}
+body.large{font-size:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.hc .topbar{background:rgba(10,12,16,.92)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:15px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--rose),var(--acc));color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.tbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.tbtn[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 56px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.st{padding:10px 6px;border-radius:14px;background:var(--bg2);border:1.5px solid var(--line);text-align:center;font-size:13px;font-weight:800;color:var(--sub)}
+.st.now{background:var(--acc);color:#fff;border-color:var(--acc)}
+.st.done{background:var(--mint);color:#fff;border-color:var(--mint)}
+.hint-bar{background:#EEF1FF;color:#0B0D12;border:1.5px solid #C7D2FE;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.screen{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:var(--sh)}
+.big-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big-btn{font:inherit;padding:28px 16px;border-radius:22px;border:2px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;text-align:center;font-size:20px;font-weight:900;transition:all .18s}
+.big-btn:hover{border-color:var(--acc);transform:translateY(-3px);background:#EEF1FF;color:#0B0D12}
+.big-btn span{display:block;font-size:48px;margin-bottom:8px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.mcard{font:inherit;padding:18px 12px;border-radius:18px;border:2px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;text-align:center;transition:all .15s}
+.mcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+.mcard .em{font-size:40px;display:block;margin-bottom:6px}
+.mcard strong{display:block;font-size:17px}
+.mcard small{font-size:14px;color:var(--acc);font-weight:800}
+.opt-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.opt-btn{font:inherit;font-size:17px;font-weight:800;padding:14px 20px;border-radius:14px;border:2px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;flex:1;min-width:120px}
+.opt-btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cart-bar{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--bg2);border:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-size:17px;font-weight:850;padding:14px 24px;border-radius:14px;border:2px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:54px}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ticket{text-align:center;padding:16px 10px}
+.ticket-num{font-size:76px;font-weight:900;color:var(--acc);line-height:1.05;margin:8px 0}
+@media(max-width:640px){.big-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="mark">DL</span>도윤랩 · 천천히 연습 주문대</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="tbtn" id="btnVoice" aria-pressed="true">음성 안내 켜짐</button>
+      <button class="tbtn" id="btnLarge" aria-pressed="false">큰 글씨</button>
+      <button class="tbtn" id="btnHC" aria-pressed="false">고대비</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps" id="steps">
+    <div class="st now">1. 장소 선택</div>
+    <div class="st">2. 메뉴 고르기</div>
+    <div class="st">3. 가상 결제</div>
+    <div class="st">4. 번호표 받기</div>
+  </div>
+  <div class="hint-bar">
+    <span id="hintTxt">💡 1단계 안내: 매장에서 드실지, 포장해 가실지 천천히 눌러 보세요.</span>
+    <button class="tbtn" id="btnHear">🔊 다시 듣기</button>
+  </div>
+
+  <section class="screen" id="screen"></section>
+  <p style="font-size:12.5px;color:var(--sub);margin-top:14px;text-align:center">※ 실제 결제가 일어나지 않는 100% 연습용 가상 주문대입니다. 시간 제한 없이 천천히 반복 연습하세요.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const MENUS = [
+  {id:'amer', em:'☕', name:'따뜻한 아메리카노', price:3000, temp:true},
+  {id:'latte', em:'🥛', name:'부드러운 카페라떼', price:3800, temp:true},
+  {id:'yuja', em:'🍋', name:'달콤한 유자차', price:3500, temp:true},
+  {id:'juice', em:'🍊', name:'생과일 오렌지주스', price:4000, temp:false},
+  {id:'bread', em:'🥐', name:'따끈한 꿀벌빵', price:3200, temp:false},
+  {id:'cake', em:'🍰', name:'부드러운 카스텔라', price:4200, temp:false}
+];
+
+let step = 1, dine = '', cart = [], picking = null, optTemp = '따뜻하게', voiceOn = true, doneCount = 0;
+
+function speak(t){
+  if(!voiceOn || !('speechSynthesis' in window)) return;
+  try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=0.9; window.speechSynthesis.speak(u); }catch(e){}
+}
+
+function updateSteps(){
+  document.querySelectorAll('.st').forEach((el,i)=>{
+    el.className = 'st' + (i+1<step ? ' done' : i+1===step ? ' now' : '');
+  });
+}
+
+function render(){
+  updateSteps();
+  const s = $('screen');
+  if(step === 1){
+    const h = '1단계 안내: 매장에서 드실지, 포장해 가실지 천천히 눌러 보세요.';
+    $('hintTxt').textContent = '💡 ' + h; speak(h);
+    s.innerHTML = `
+      <h1 style="margin:0 0 18px;text-align:center;font-size:26px">어디서 드실 건가요?</h1>
+      <div class="big-grid">
+        <button class="big-btn" onclick="pickDine('매장에서 먹기')"><span>🪑</span>매장에서 먹기<div style="font-size:14px;color:var(--sub);margin-top:6px">쟁반에 담아 드려요</div></button>
+        <button class="big-btn" onclick="pickDine('포장해 가기')"><span>🛍️</span>포장해 가기<div style="font-size:14px;color:var(--sub);margin-top:6px">봉투에 담아 드려요</div></button>
+      </div>
+    `;
+  } else if(step === 2){
+    const h = picking ? `${picking.name} 옵션을 고르고 담기 버튼을 눌러 주세요.` : '2단계 안내: 드시고 싶은 메뉴를 누른 뒤, 아래 결제하기 버튼을 눌러 주세요.';
+    $('hintTxt').textContent = '💡 ' + h; speak(h);
+    const total = cart.reduce((a,b)=>a+b.price, 0);
+    if(picking){
+      s.innerHTML = `
+        <h2 style="margin:0 0 8px;font-size:24px">${picking.em} ${picking.name} (${picking.price.toLocaleString()}원)</h2>
+        ${picking.temp ? `
+          <div style="font-weight:800;margin-top:12px">온도를 골라 주세요</div>
+          <div class="opt-row">
+            <button class="opt-btn ${optTemp==='따뜻하게'?'on':''}" onclick="setTemp('따뜻하게')">🔥 따뜻하게</button>
+            <button class="opt-btn ${optTemp==='시원하게'?'on':''}" onclick="setTemp('시원하게')">🧊 시원하게</button>
+          </div>` : '<p style="color:var(--sub)">바로 장바구니에 담을 수 있는 메뉴입니다.</p>'}
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <button class="btn primary" onclick="addCart()" style="flex:1">장바구니에 담기 ✓</button>
+          <button class="btn" onclick="cancelPick()">다른 메뉴 보기</button>
+        </div>
+      `;
+    } else {
+      s.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <strong style="font-size:20px">메뉴를 골라 주세요 (${dine})</strong>
+          <button class="tbtn" onclick="goStep(1)">← 1단계로</button>
+        </div>
+        <div class="menu-grid">
+          ${MENUS.map(m=>`<button class="mcard" onclick="pickMenu('${m.id}')"><span class="em">${m.em}</span><strong>${m.name}</strong><small>${m.price.toLocaleString()}원</small></button>`).join('')}
+        </div>
+        <div class="cart-bar">
+          <div>
+            <strong>담은 메뉴: ${cart.length}개</strong>
+            <div style="font-size:14px;color:var(--sub)">${cart.length ? cart.map(c=>c.label).join(', ') : '아직 담은 메뉴가 없어요'}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <strong style="font-size:20px;color:var(--acc)">${total.toLocaleString()}원</strong>
+            <button class="btn primary" onclick="goStep(3)" ${cart.length?'':'disabled'}>결제하기 →</button>
+          </div>
+        </div>
+      `;
+    }
+  } else if(step === 3){
+    const total = cart.reduce((a,b)=>a+b.price, 0);
+    const h = `3단계 안내: 총 금액은 ${total.toLocaleString()}원입니다. 아래 가상 카드 결제 버튼을 눌러 연습을 마쳐 보세요.`;
+    $('hintTxt').textContent = '💡 ' + h; speak(h);
+    s.innerHTML = `
+      <h2 style="margin:0 0 12px;font-size:24px">주문 내용을 확인해 주세요</h2>
+      <div style="background:var(--bg2);border-radius:18px;padding:18px;margin-bottom:18px">
+        <div style="font-weight:800;margin-bottom:8px">이용 방법: ${dine}</div>
+        ${cart.map((c,i)=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${c.label}</span><strong>${c.price.toLocaleString()}원</strong></div>`).join('')}
+        <div style="display:flex;justify-content:space-between;padding-top:12px;font-size:20px;font-weight:900;color:var(--acc)"><span>합계</span><span>${total.toLocaleString()}원</span></div>
+      </div>
+      <div class="big-grid">
+        <button class="big-btn" onclick="finishOrder('가상 신용카드')" style="border-color:var(--acc)"><span>💳</span>가상 카드 결제<div style="font-size:14px;color:var(--sub)">카드를 꽂는 연습</div></button>
+        <button class="big-btn" onclick="finishOrder('가상 모바일 페이')"><span>📱</span>가상 바코드 결제<div style="font-size:14px;color:var(--sub)">휴대폰 화면 대기</div></button>
+      </div>
+      <button class="btn" onclick="goStep(2)" style="margin-top:14px;width:100%">← 메뉴 다시 고르기</button>
+    `;
+  } else {
+    doneCount++;
+    const num = 100 + Math.floor(Math.random()*89);
+    const h = `주문 연습 완료! 대기 번호는 ${num}번입니다. 정말 잘하셨어요!`;
+    $('hintTxt').textContent = '🎉 ' + h; speak(h);
+    s.innerHTML = `
+      <div class="ticket">
+        <div style="font-size:15px;font-weight:800;color:var(--mint)">연습 주문이 완료되었습니다!</div>
+        <div class="ticket-num">${num}번</div>
+        <p style="font-size:17px;color:var(--sub)">${dine} · ${cart.map(c=>c.label).join(', ')}</p>
+        <div style="display:inline-block;background:#EEF1FF;color:#2338C9;padding:8px 16px;border-radius:999px;font-weight:800;margin:8px 0 22px">오늘 성공한 연습: ${doneCount}회 🏅</div>
+        <div><button class="btn primary" onclick="restart()">처음부터 한 번 더 연습하기</button></div>
+      </div>
+    `;
+  }
+}
+
+window.pickDine = d => { dine = d; step = 2; render(); };
+window.pickMenu = id => { picking = MENUS.find(m=>m.id===id); optTemp='따뜻하게'; render(); };
+window.setTemp = t => { optTemp = t; render(); };
+window.cancelPick = () => { picking = null; render(); };
+window.addCart = () => {
+  cart.push({label: picking.temp ? `${picking.name}(${optTemp})` : picking.name, price: picking.price});
+  picking = null; render();
+};
+window.goStep = n => { step = n; render(); };
+window.finishOrder = () => { step = 4; render(); };
+window.restart = () => { step = 1; cart = []; picking = null; render(); };
+
+$('btnHear').onclick = () => speak($('hintTxt').textContent.replace(/[💡🎉]/g,''));
+$('btnVoice').onclick = () => { voiceOn=!voiceOn; $('btnVoice').setAttribute('aria-pressed',voiceOn); $('btnVoice').textContent=voiceOn?'음성 안내 켜짐':'음성 안내 꺼짐'; if(!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel(); };
+$('btnLarge').onclick = () => { const on=document.body.classList.toggle('large'); $('btnLarge').setAttribute('aria-pressed',on); };
+$('btnHC').onclick = () => { const on=document.body.classList.toggle('hc'); $('btnHC').setAttribute('aria-pressed',on); };
+render();
+</script>
+</body>
+</html>

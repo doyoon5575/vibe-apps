@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시각 일과표 · 활동 순서판 | 도윤랩</title>
+<meta name="description" content="그림 아이콘으로 오늘의 활동 순서를 배치하고 지금 할 일과 다음 할 일을 크게 보여 주는 시각 일과표">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF;--bg2:#F6F7F9;--card:#FFFFFF;--ink:#0B0D12;--sub:#4E5561;--line:#ECEEF2;--line2:#E1E4EA;
+  --acc:#3D5AFE;--mint:#14B8A6;--mint-soft:#E6FAF7;--violet:#8B5CF6;
+  --sh:0 2px 6px rgba(11,13,18,.04),0 18px 40px -12px rgba(30,40,90,.12);
+}
+body.hc{--bg:#0A0C10;--bg2:#12151B;--card:#161B24;--ink:#FFF;--sub:#D5DAE3;--line:#2A303B;--line2:#3A4250;--mint-soft:#0F2E28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.5}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.hc .topbar{background:rgba(10,12,16,.9)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:15px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--mint),#34D399);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.tbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 56px;display:grid;grid-template-columns:1.2fr .9fr;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--sh)}
+.now-banner{background:linear-gradient(135deg,var(--acc),var(--mint));color:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;margin-bottom:18px}
+.now-box{display:flex;align-items:center;gap:16px}
+.now-ico{font-size:56px;background:rgba(255,255,255,.18);width:84px;height:84px;border-radius:22px;display:grid;place-items:center;flex-shrink:0}
+.next-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:16px;padding:14px}
+.sched-list{display:grid;gap:10px}
+.sitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:var(--bg2);transition:all .2s}
+.sitem.now{border-color:var(--mint);background:var(--mint-soft)}
+.sitem.done{opacity:.55;text-decoration:line-through}
+.s-left{display:flex;align-items:center;gap:12px}
+.s-ico{font-size:28px;width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.s-acts{display:flex;gap:6px}
+.mbtn{font:inherit;font-size:13px;font-weight:800;padding:7px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.mbtn.ok{background:var(--mint);color:#fff;border-color:var(--mint)}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pcard{font:inherit;padding:11px 6px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);cursor:pointer;text-align:center;font-size:13px;font-weight:750;transition:all .15s}
+.pcard:hover{border-color:var(--mint);transform:translateY(-2px)}
+.pcard span{display:block;font-size:24px;margin-bottom:4px}
+.custom-row{display:flex;gap:8px;margin-top:12px}
+.custom-row input{flex:1;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink)}
+.tv-mode .wrap{grid-template-columns:1fr;max-width:860px}
+.tv-mode .pal-panel{display:none}
+.tv-mode .s-left strong{font-size:22px}
+@media(max-width:880px){.wrap,.now-banner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="mark">DL</span>도윤랩 · 시각 일과표 · 활동 순서판</a>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn" id="btnResetDone">완료 초기화</button>
+      <button class="tbtn" id="btnTV">교실 TV 모드</button>
+      <button class="tbtn" id="btnHC">고대비</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="now-banner">
+      <div class="now-box">
+        <div class="now-ico" id="nowIco">👋</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;opacity:.85">지금 할 일</div>
+          <div id="nowTitle" style="font-size:clamp(22px,4vw,30px);font-weight:900">인사하고 모이기</div>
+        </div>
+      </div>
+      <div class="next-box">
+        <div style="font-size:12px;font-weight:800;opacity:.85">다음 할 일</div>
+        <div id="nextTitle" style="font-size:17px;font-weight:800;margin-top:4px">🤸 준비 몸풀기</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="font-size:16px">오늘의 활동 순서</strong>
+      <span id="progTxt" style="font-size:13px;font-weight:800;color:var(--acc)"></span>
+    </div>
+    <div class="sched-list" id="schedList"></div>
+  </section>
+
+  <aside class="panel pal-panel">
+    <strong style="font-size:17px">그림 카드 추가하기 (24종)</strong>
+    <p style="margin:4px 0 0;font-size:13px;color:var(--sub)">카드를 누르면 왼쪽 일과표에 바로 들어갑니다. (이 기기에 자동 저장)</p>
+    <div class="palette" id="palette"></div>
+    <div class="custom-row">
+      <input id="customTxt" placeholder="직접 활동 이름 입력 (예: 정리 체조)">
+      <button class="mbtn ok" id="btnAddCustom">추가</button>
+    </div>
+  </aside>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const CARDS = [
+  ['👋','인사하기'],['🤸','준비 몸풀기'],['👂','설명 듣기'],['🤝','모둠 활동'],
+  ['🏃','움직임 활동'],['🎯','과제 도전'],['💧','물 마시기'],['🛋️','쉬는 시간'],
+  ['🧹','정리하기'],['📖','읽기·보기'],['✏️','쓰기·기록'],['🗣️','발표·나누기'],
+  ['🎨','만들기·그리기'],['🎵','음악·리듬'],['🧩','퍼즐·놀이'],['💻','태블릿 활동'],
+  ['🍽️','식사·간식'],['🧼','손 씻기'],['🚶','이동하기'],['🌿','바깥 산책'],
+  ['🧘','숨 고르기'],['⭐','칭찬·도장'],['🎒','가방 챙기기'],['🏠','마무리 인사']
+];
+const KEY = 'doyoon_visual_schedule_v1';
+let items = [
+  {ico:'👋', name:'인사하고 모이기', done:false},
+  {ico:'🤸', name:'준비 몸풀기', done:false},
+  {ico:'👂', name:'활동 설명 듣기', done:false},
+  {ico:'🤝', name:'함께 모둠 활동', done:false},
+  {ico:'💧', name:'물 마시고 숨 고르기', done:false},
+  {ico:'🧹', name:'도구 정리하고 마무리', done:false}
+];
+try{ const s=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(s)&&s.length) items=s; }catch(e){}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){} }
+function chime(){
+  try{
+    const c=new (window.AudioContext||window.webkitAudioContext)();
+    [[523,0],[659,0.12]].forEach(([f,d])=>{
+      const o=c.createOscillator(), g=c.createGain();
+      o.frequency.value=f; g.gain.setValueAtTime(0.12,c.currentTime+d);
+      g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d+0.18);
+      o.connect(g); g.connect(c.destination); o.start(c.currentTime+d); o.stop(c.currentTime+d+0.18);
+    });
+  }catch(e){}
+}
+
+function render(){
+  save();
+  const curIdx = items.findIndex(x=>!x.done);
+  const doneCnt = items.filter(x=>x.done).length;
+  $('progTxt').textContent = `${doneCnt} / ${items.length} 완료`;
+  if(curIdx === -1){
+    $('nowIco').textContent = '🎉';
+    $('nowTitle').textContent = '오늘 일과를 모두 마쳤어요!';
+    $('nextTitle').textContent = '수고했어요 👏';
+  } else {
+    $('nowIco').textContent = items[curIdx].ico;
+    $('nowTitle').textContent = items[curIdx].name;
+    const nxt = items.slice(curIdx+1).find(x=>!x.done);
+    $('nextTitle').textContent = nxt ? `${nxt.ico} ${nxt.name}` : '마지막 순서입니다!';
+  }
+  $('schedList').innerHTML = items.map((it,i)=>`
+    <div class="sitem ${it.done?'done':i===curIdx?'now':''}">
+      <div class="s-left">
+        <span class="s-ico">${it.ico}</span>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--sub)">${i+1}번째${i===curIdx?' · 진행 중':''}</div>
+          <strong style="font-size:16.5px">${it.name}</strong>
+        </div>
+      </div>
+      <div class="s-acts">
+        <button class="mbtn ok" onclick="toggleDone(${i})">${it.done?'되돌리기':'완료 ✓'}</button>
+        <button class="mbtn" onclick="moveItem(${i},-1)" ${i===0?'disabled':''}>↑</button>
+        <button class="mbtn" onclick="moveItem(${i},1)" ${i===items.length-1?'disabled':''}>↓</button>
+        <button class="mbtn" onclick="delItem(${i})">×</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.toggleDone = i => { items[i].done = !items[i].done; if(items[i].done) chime(); render(); };
+window.moveItem = (i, dir) => { const j=i+dir; if(j<0||j>=items.length) return; [items[i],items[j]]=[items[j],items[i]]; render(); };
+window.delItem = i => { items.splice(i,1); render(); };
+
+$('palette').innerHTML = CARDS.map(([ico,name])=>`<button class="pcard" data-i="${ico}" data-n="${name}"><span>${ico}</span>${name}</button>`).join('');
+$('palette').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  items.push({ico:b.dataset.i, name:b.dataset.n, done:false});
+  render();
+};
+$('btnAddCustom').onclick = ()=>{
+  const v = $('customTxt').value.trim(); if(!v) return;
+  items.push({ico:'📌', name:v, done:false}); $('customTxt').value=''; render();
+};
+$('btnResetDone').onclick = ()=>{ items.forEach(x=>x.done=false); render(); };
+$('btnTV').onclick = ()=>{ const on=document.body.classList.toggle('tv-mode'); $('btnTV').textContent=on?'편집 보기':'교실 TV 모드'; };
+$('btnHC').onclick = ()=> document.body.classList.toggle('hc');
+render();
+</script>
+</body>
+</html>

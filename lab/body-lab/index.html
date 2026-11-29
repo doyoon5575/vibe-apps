@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>움직임과 몸 가상 실험실 | 도윤랩</title>
+<meta name="description" content="운동 강도를 조절하며 심박수·호흡수·체온 변화를 실시간 그래프로 관찰하고 가설과 비교하는 가상 실험실">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0A0D14;--card:#121826;--card2:#1A2236;--ink:#F8FAFC;--sub:#94A3B8;--line:#26314A;
+  --acc:#3D5AFE;--mint:#14B8A6;--violet:#8B5CF6;--amber:#F59E0B;--rose:#FB7185;
+}
+body.light{
+  --bg:#F6F7F9;--card:#FFFFFF;--card2:#F1F5F9;--ink:#0B0D12;--sub:#4E5561;--line:#E2E8F0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(18,24,38,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.light .topbar{background:rgba(255,255,255,.88)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:15px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--mint));color:#0B0D12;display:grid;place-items:center;font-weight:900;font-size:13px}
+.tbtn{font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 56px;display:grid;grid-template-columns:1.25fr .85fr;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+h1{margin:0 0 6px;font-size:24px;font-weight:850;letter-spacing:-.03em}
+.sub{margin:0 0 18px;font-size:14px;color:var(--sub)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.metric{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.metric small{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.metric strong{display:block;font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px}
+.m-hr strong{color:var(--rose)}
+.m-br strong{color:var(--mint)}
+.m-tp strong{color:var(--amber)}
+.wave-box{background:#070A10;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:18px}
+body.light .wave-box{background:#0F172A}
+.wave-head{display:flex;justify-content:space-between;font-size:12px;color:#94A3B8;margin-bottom:8px;font-weight:700}
+canvas#ecg{width:100%;height:130px;display:block}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.lvl{font:inherit;font-size:13px;font-weight:800;padding:12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;text-align:center;transition:all .2s}
+.lvl small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:2px}
+.lvl.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.lvl.active small{color:rgba(255,255,255,.85)}
+.hypo-box{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.hypo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+label.fld{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--sub)}
+label.fld input{font:inherit;font-size:15px;font-weight:800;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.btn{font:inherit;font-size:14.5px;font-weight:800;padding:12px 18px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;min-height:46px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:#06231F}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--sub);font-weight:700;font-size:12px}
+.explain{background:rgba(61,90,254,.12);border:1px solid rgba(61,90,254,.3);border-radius:16px;padding:14px 16px;font-size:14px;margin-top:14px}
+.notice{font-size:12.5px;color:var(--sub);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#0B0D12;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.levels{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../"><span class="mark">DL</span>도윤랩 · 움직임과 몸 가상 실험실</a>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn" id="btnTheme">밝은 화면 전환</button>
+      <button class="tbtn" id="btnReset">실험 초기화</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h1>실시간 신체 반응 계기판</h1>
+    <p class="sub">움직임 강도를 바꾸면 심박수, 호흡수, 체온이 어떻게 변하는지 가상 모형으로 관찰합니다.</p>
+    <div class="metrics">
+      <div class="metric m-hr"><small>심박수 (회/분)</small><strong id="valHr">72</strong></div>
+      <div class="metric m-br"><small>호흡수 (회/분)</small><strong id="valBr">14</strong></div>
+      <div class="metric m-tp"><small>피부·체온 (°C)</small><strong id="valTp">36.5</strong></div>
+    </div>
+    <div class="wave-box">
+      <div class="wave-head"><span>실시간 심박 파형 시뮬레이션 (가상 모형)</span><span id="zoneTxt">안정 구간</span></div>
+      <canvas id="ecg" width="640" height="130"></canvas>
+    </div>
+    <div style="font-size:13.5px;font-weight:800;margin-bottom:6px">활동 강도 선택</div>
+    <div class="levels" id="levels">
+      <button class="lvl active" data-lv="0">1단계<small>휴식·앉기</small></button>
+      <button class="lvl" data-lv="1">2단계<small>가벼운 걷기</small></button>
+      <button class="lvl" data-lv="2">3단계<small>빠른 걷기</small></button>
+      <button class="lvl" data-lv="3">4단계<small>가벼운 조깅</small></button>
+      <button class="lvl" data-lv="4">5단계<small>전력 달리기</small></button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn primary" id="btnRecord">현재 측정값 기록표에 추가</button>
+      <button class="btn mint" id="btnCopyReport">실험 보고서 자동 복사</button>
+    </div>
+    <div class="explain" id="explainBox">
+      <strong>관찰 포인트:</strong> 안정 상태에서는 근육이 필요한 산소가 적어 심장과 폐가 천천히 여유 있게 일합니다.
+    </div>
+    <p class="notice">※ 교육 이해를 돕기 위한 가상 시뮬레이션이며, 의학 정보나 개인 건강 진단이 아닙니다.</p>
+  </section>
+
+  <aside class="panel">
+    <h2 style="margin:0 0 8px;font-size:19px;font-weight:850">가설 세우기 &amp; 측정 기록표</h2>
+    <p class="sub">실험 전 내 예측을 먼저 적어 보고, 실제 가상 측정값과 비교해 보세요.</p>
+    <div class="hypo-box">
+      <div style="font-size:13px;font-weight:800;color:var(--mint)">STEP 1. 가설 입력 (4단계 조깅 시 예측)</div>
+      <div class="hypo-grid">
+        <label class="fld">예상 심박수(회/분)<input type="number" id="predHr" value="140" min="60" max="210"></label>
+        <label class="fld">예상 호흡수(회/분)<input type="number" id="predBr" value="30" min="10" max="60"></label>
+      </div>
+      <div id="compareMsg" style="font-size:13px;margin-top:10px;color:var(--sub)">4단계 조깅을 측정해 기록하면 예측과 차이를 자동 계산합니다.</div>
+    </div>
+    <div style="font-size:13px;font-weight:800">STEP 2. 실험 기록표</div>
+    <table>
+      <thead><tr><th>활동</th><th>심박</th><th>호흡</th><th>체온</th></tr></thead>
+      <tbody id="logBody"><tr><td colspan="4" style="color:var(--sub)">측정값 추가 버튼을 눌러 기록하세요</td></tr></tbody>
+    </table>
+  </aside>
+</main>
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STAGES = [
+  {name:'휴식·앉기', hr:72, br:14, tp:36.5, zone:'안정 구간 (편안한 대화)', exp:'안정 상태에서는 근육의 산소 요구량이 적어 심장과 폐가 여유 있게 움직입니다.'},
+  {name:'가벼운 걷기', hr:96, br:19, tp:36.7, zone:'준비 구간 (가벼운 워밍업)', exp:'근육이 움직이기 시작하면서 혈액 순환이 빨라지고 몸이 서서히 따뜻해집니다.'},
+  {name:'빠른 걷기', hr:122, br:25, tp:37.0, zone:'유산소 구간 (중강도)', exp:'산소를 더 많이 공급하기 위해 심박수와 호흡 깊이가 함께 눈에 띄게 증가합니다.'},
+  {name:'가벼운 조깅', hr:148, br:34, tp:37.4, zone:'활력 구간 (중·고강도)', exp:'근육의 에너지 소비가 커져 심장이 빠르게 펌프질하고 땀으로 체온을 조절합니다.'},
+  {name:'전력 달리기', hr:176, br:45, tp:37.8, zone:'고강도 구간 (짧은 스프린트)', exp:'최대 수준에 가깝게 산소와 에너지를 쓰므로, 운동 후 반드시 천천히 걷는 정리운동이 필요합니다.'}
+];
+let target = STAGES[0], curHr = 72, curBr = 14, curTp = 36.5;
+let logs = [];
+const cv = $('ecg'), ctx = cv.getContext('2d');
+let phase = 0;
+
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+
+function loop(){
+  curHr += (target.hr - curHr) * 0.04;
+  curBr += (target.br - curBr) * 0.04;
+  curTp += (target.tp - curTp) * 0.03;
+  $('valHr').textContent = Math.round(curHr);
+  $('valBr').textContent = Math.round(curBr);
+  $('valTp').textContent = curTp.toFixed(1);
+
+  // Draw live ECG waveform
+  const w = cv.width, h = cv.height, mid = h * 0.56;
+  ctx.fillStyle = '#070A10'; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = 'rgba(148,163,184,.12)'; ctx.lineWidth = 1;
+  for(let x=0;x<w;x+=32){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y=0;y<h;y+=26){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+  const speed = (curHr / 60) * 0.045;
+  phase += speed;
+  ctx.strokeStyle = curHr > 155 ? '#FB7185' : curHr > 115 ? '#F59E0B' : '#14B8A6';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for(let x=0;x<w;x++){
+    const t = ((x / 120) * (curHr / 72) + phase) % 1;
+    let y = 0;
+    if(t > 0.10 && t < 0.18) y = -8 * Math.sin(((t-0.10)/0.08)*Math.PI);
+    else if(t > 0.24 && t < 0.27) y = 10;
+    else if(t >= 0.27 && t < 0.31) y = -48 * Math.sin(((t-0.27)/0.04)*Math.PI);
+    else if(t >= 0.31 && t < 0.35) y = 18 * Math.sin(((t-0.31)/0.04)*Math.PI);
+    else if(t > 0.44 && t < 0.58) y = -14 * Math.sin(((t-0.44)/0.14)*Math.PI);
+    if(x===0) ctx.moveTo(x, mid+y); else ctx.lineTo(x, mid+y);
+  }
+  ctx.stroke();
+  requestAnimationFrame(loop);
+}
+
+$('levels').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('.lvl').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  target = STAGES[+b.dataset.lv];
+  $('zoneTxt').textContent = target.zone;
+  $('explainBox').innerHTML = `<strong>관찰 포인트:</strong> ${target.exp}`;
+};
+
+function renderLogs(){
+  if(!logs.length){
+    $('logBody').innerHTML = '<tr><td colspan="4" style="color:var(--sub)">측정값 추가 버튼을 눌러 기록하세요</td></tr>';
+    return;
+  }
+  $('logBody').innerHTML = logs.map(l=>`<tr><td>${l.name}</td><td>${l.hr}</td><td>${l.br}</td><td>${l.tp}°C</td></tr>`).join('');
+  const jog = logs.find(l=>l.name==='가벼운 조깅');
+  if(jog){
+    const dh = jog.hr - (+$('predHr').value||140), db = jog.br - (+$('predBr').value||30);
+    $('compareMsg').innerHTML = `<strong style="color:var(--mint)">예측 비교 완료!</strong> 조깅 심박수 차이 ${dh>=0?'+':''}${dh}회/분, 호흡수 차이 ${db>=0?'+':''}${db}회/분`;
+  }
+}
+
+$('btnRecord').onclick = ()=>{
+  logs.push({name:target.name, hr:Math.round(curHr), br:Math.round(curBr), tp:curTp.toFixed(1)});
+  renderLogs(); toast(`${target.name} 측정값을 기록했습니다`);
+};
+$('btnReset').onclick = ()=>{ logs=[]; target=STAGES[0]; document.querySelectorAll('.lvl').forEach((x,i)=>x.classList.toggle('active',i===0)); $('compareMsg').textContent='4단계 조깅을 측정해 기록하면 예측과 차이를 자동 계산합니다.'; renderLogs(); };
+$('btnTheme').onclick = ()=>{ const on=document.body.classList.toggle('light'); $('btnTheme').textContent=on?'어두운 화면 전환':'밝은 화면 전환'; };
+$('btnCopyReport').onclick = ()=>{
+  const lines = [
+    '[도윤랩 움직임과 몸 가상 실험 보고서]',
+    `가설(4단계 조깅): 예상 심박수 ${$('predHr').value}회/분, 예상 호흡수 ${$('predBr').value}회/분`,
+    '측정 기록:',
+    ...(logs.length ? logs.map((l,i)=>`${i+1}. ${l.name} — 심박 ${l.hr}회/분, 호흡 ${l.br}회/분, 체온 ${l.tp}°C`) : ['(기록 없음)']),
+    '※ 가상 시뮬레이션 학습 자료 (의학 정보 아님)'
+  ];
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('실험 보고서를 복사했습니다'));
+};
+
+loop();
+</script>
+</body>
+</html>
