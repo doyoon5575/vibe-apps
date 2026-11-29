@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만든 사람 | 도윤랩 (김도윤)</title>
+<meta name="description" content="특수체육 박사 · 영남대 객원교수 김도윤. 연구와 교육 현장을 바이브 코딩으로 잇는 도윤랩 소개 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --crimson:#8B0029;--crimson-soft:#FDF2F5;--crimson-border:#F1C8D4;
+  --blue:#003876;--blue-deep:#0E223D;--blue-soft:#EEF4FA;--blue-border:#C7D9EC;
+  --bg:#FAF9F6;--surface:#FFFFFF;--ink:#1A1D24;--muted:#4B5565;--line:#E6E2DA;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.65}
+.header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--crimson) 48%,var(--blue) 52%);color:#fff;display:grid;place-items:center;font-size:14px}
+.back{text-decoration:none;font-size:14px;font-weight:800;color:var(--blue);padding:8px 14px;border-radius:10px;background:var(--blue-soft)}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+.hero-card{background:linear-gradient(145deg,var(--blue-deep) 0%,var(--blue) 70%,#3A1328 100%);color:#fff;border-radius:26px;padding:34px 30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.hero-card .eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.15);font-size:12.5px;font-weight:800;margin-bottom:10px}
+.hero-card h1{margin:0 0 6px;font-size:clamp(26px,4vw,36px);font-weight:900}
+.hero-card .role{font-size:16px;color:rgba(255,255,255,.9);font-weight:700;margin-bottom:14px}
+.hero-card p{margin:0;color:rgba(255,255,255,.86);max-width:38em;font-size:15px}
+.hero-actions{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.btn{text-decoration:none;text-align:center;font-size:14px;font-weight:800;padding:11px 16px;border-radius:12px;background:#fff;color:var(--blue-deep)}
+.btn.crimson{background:var(--crimson);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h2{margin:0 0 14px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px}
+.panel h2::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--crimson),var(--blue))}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card-mini{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card-mini h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--blue-deep)}
+.card-mini p{margin:0;font-size:14px;color:var(--muted)}
+.card-mini a{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--crimson);text-decoration:none}
+.list{margin:0;padding-left:18px;font-size:15px}
+.list li{margin-bottom:8px}
+.timeline{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
+.trow strong{color:var(--crimson)}
+@media(max-width:760px){.hero-card,.cols,.trow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="mark">DL</span>도윤랩 · 만든 사람</a>
+    <a class="back" href="index.html">← 앱 목록으로</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-card">
+    <div>
+      <div class="eyebrow">DoyoonLab · Body &amp; Mind Research Lab</div>
+      <h1>김도윤</h1>
+      <div class="role">특수체육 박사 · 영남대 객원교수</div>
+      <p>이론과 연구가 논문 안에만 머물지 않고 교육 현장에서 바로 쓰이길 바라는 마음으로, 바이브 코딩을 활용해 누구나 무료로 쓸 수 있는 교육·움직임 웹앱을 만들고 있습니다.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn crimson" href="index.html#request">앱 요청 · 협업 문의</a>
+      <a class="btn" href="https://doyoonlab.xyz/ko" target="_blank" rel="noopener">몸과 마음연구소 ↗</a>
+      <a class="btn ghost" href="https://www.youtube.com/@김도윤몸과마음연구소" target="_blank" rel="noopener">유튜브 채널 ↗</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>도윤랩이 지키는 3가지 원칙</h2>
+    <ul class="list">
+      <li><strong>현장의 문제에서 출발합니다:</strong> 화려한 기술보다 수업·행사·활동 현장에서 실제로 반복되는 불편 하나를 덜어 주는 데 집중합니다.</li>
+      <li><strong>누구나 참여할 수 있게 설계합니다:</strong> 보편적 학습설계(UDL) 관점에서 큰 글씨, 고대비, 속도 조절, 앉아서/서서 전환, 안전 고지를 기본으로 담습니다.</li>
+      <li><strong>연구와 도구를 연결합니다:</strong> 앱의 배경이 되는 학술 이론을 연구노트로 쉽게 정리하고, 현장의 피드백을 다시 연구와 개선으로 이어 갑니다.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>핵심 연구 축 (몸과 마음연구소 연계)</h2>
+    <div class="cols">
+      <div class="card-mini">
+        <h3>특수교육 · 맞춤형 지원</h3>
+        <p>시각 구조화, 개별화 목표, 감각·인지 접근성을 고려한 교육 현장 지원 도구를 연구합니다.</p>
+        <a href="https://doyoonlab.xyz/ko/special-pe" target="_blank" rel="noopener">연구 페이지 보기 ↗</a>
+      </div>
+      <div class="card-mini">
+        <h3>통합 활동 · STEP 모델</h3>
+        <p>공간·과제·도구·역할 변형을 통해 다양한 능력 수준의 참여자가 함께 어울리는 수업을 설계합니다.</p>
+        <a href="https://doyoonlab.xyz/ko/inclusive-pe" target="_blank" rel="noopener">연구 페이지 보기 ↗</a>
+      </div>
+      <div class="card-mini">
+        <h3>피지컬 리터러시 (학생 · 시니어)</h3>
+        <p>생애주기 전반에 걸쳐 즐겁고 자신 있게 몸을 움직이는 신체이해력과 동기를 연구합니다.</p>
+        <a href="https://doyoonlab.xyz/ko/physical-literacy" target="_blank" rel="noopener">연구 페이지 보기 ↗</a>
+      </div>
+      <div class="card-mini">
+        <h3>마이크로 운동 (움직임 스낵)</h3>
+        <p>일상의 짧은 틈새에 안전하게 실천하는 1~3분 신체활동 루틴과 디지털 코칭을 탐구합니다.</p>
+        <a href="https://doyoonlab.xyz/ko/micro-exercise" target="_blank" rel="noopener">연구 페이지 보기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>학술 · 강의 주요 활동</h2>
+    <div class="timeline">
+      <div class="trow"><strong>학위 · 전문성</strong><span>이학 박사 (특수체육 전공) · KCI 등재 논문 다수 게재 · 한국연구재단(NRF) 연구 수행</span></div>
+      <div class="trow"><strong>대학 강의</strong><span>영남대학교 객원교수 · 특수체육·통합체육·스포츠산업 분야 대학 강의</span></div>
+      <div class="trow"><strong>디지털 확산</strong><span>도윤랩(edu.doyoonlab.xyz) 운영 · 교육 현장용 무료 웹앱 제작 및 유튜브 「김도윤몸과마음연구소」 운영</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>강의 · 연수 · 공동 연구 문의</h2>
+    <p style="margin:0 0 14px;color:var(--muted)">교육청·학교·기관 연수(바이브 코딩 교육앱 제작, 통합·특수 활동 설계, 시니어 피지컬 리터러시) 및 공동 연구 문의는 아래로 편하게 연락해 주세요.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn crimson" href="mailto:doyoon5575@gmail.com?subject=%5B%EB%8F%84%EC%9C%A4%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20">이메일 문의하기</a>
+      <a class="btn" style="border:1.5px solid var(--line)" href="https://doyoonlab.xyz/ko/contact" target="_blank" rel="noopener">연구소 문의 페이지 ↗</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

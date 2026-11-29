@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모두의 점수판 · 규칙 변형 카드 | 도윤랩</title>
+<meta name="description" content="초고대비 큰 버튼 점수판과 STEP 원리 기반 통합 활동 규칙 변형 카드 24종">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --crimson:#8B0029;--crimson-soft:#FDF2F5;--blue:#003876;--blue-soft:#EEF4FA;
+  --green:#2A7B5B;--amber:#C97A16;--bg:#FAF9F6;--card:#FFFFFF;--ink:#1A1D24;--muted:#525B6B;--line:#E5E1D8;
+}
+body.hc{
+  --bg:#0A0D12;--card:#131922;--ink:#FFFFFF;--muted:#CBD5E1;--line:#334155;
+  --crimson:#FB7185;--blue:#60A5FA;--crimson-soft:#3B1220;--blue-soft:#10253F;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.5}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--blue))}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.chip-btn[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:20px}
+.pinned-rule{background:linear-gradient(135deg,var(--blue),#0E223D);color:#fff;border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pinned-rule .badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;margin-right:8px}
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.team-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;box-shadow:0 8px 24px rgba(14,34,61,.05)}
+.team-head{display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.team-icon{font-size:28px}
+.team-name{font:inherit;font-size:20px;font-weight:900;text-align:center;border:1.5px dashed transparent;background:transparent;color:var(--ink);border-radius:8px;padding:4px 8px;width:150px}
+.team-name:focus{outline:none;border-color:var(--blue);background:var(--bg)}
+.score{font-size:clamp(58px,8vw,86px);font-weight:900;line-height:1.05;margin:10px 0;font-variant-numeric:tabular-nums}
+.score-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.sbtn{font:inherit;font-size:18px;font-weight:900;padding:13px 6px;border-radius:14px;border:none;cursor:pointer;min-height:52px;color:#fff}
+.sbtn.sub{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.badges-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.cheer-btn{font:inherit;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cheer-btn.got{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.panel h2{margin:0 0 8px;font-size:18px;font-weight:900}
+.subtxt{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.step-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.step-tab{font:inherit;font-size:13px;font-weight:800;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.step-tab.active{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.rule-stage{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:20px;min-height:165px;display:flex;flex-direction:column;justify-content:center}
+.rule-cat{font-size:12px;font-weight:900;color:var(--crimson);letter-spacing:.03em;margin-bottom:6px}
+.rule-title{font-size:22px;font-weight:900;margin:0 0 8px}
+.rule-desc{font-size:15px;color:var(--muted);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-size:15px;font-weight:800;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:46px}
+.btn.primary{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mini-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.mini-clock{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--blue)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0E223D;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../"><span class="brand-dot"></span>도윤랩 · 모두의 점수판 & 규칙 변형 카드</a>
+  <div class="top-actions">
+    <button class="chip-btn" id="btnAddTeam">팀 추가 (2~4팀)</button>
+    <button class="chip-btn" id="btnResetScore">점수 초기화</button>
+    <button class="chip-btn" id="btnHC" aria-pressed="false">고대비</button>
+    <button class="chip-btn" id="btnFull">전체화면</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="pinned-rule" id="pinnedRule">
+    <div>
+      <span class="badge">오늘의 함께 규칙</span>
+      <strong id="pinnedText">아래에서 STEP 규칙 변형 카드를 뽑아 고정해 보세요!</strong>
+    </div>
+    <button class="chip-btn" id="btnClearPin" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)">규칙 해제</button>
+  </div>
+
+  <section class="teams-grid" id="teamsGrid"></section>
+
+  <section class="two-col">
+    <div class="panel">
+      <h2>STEP 규칙 변형 카드 (24종)</h2>
+      <p class="subtxt">사람을 바꾸지 않고 <strong>공간(S)·과제(T)·도구(E)·역할(P)</strong>을 살짝 바꿔 모두가 참여하게 합니다.</p>
+      <div class="step-tabs" id="stepTabs">
+        <button class="step-tab active" data-k="all">전체 (24)</button>
+        <button class="step-tab" data-k="S">S 공간</button>
+        <button class="step-tab" data-k="T">T 과제</button>
+        <button class="step-tab" data-k="E">E 도구</button>
+        <button class="step-tab" data-k="P">P 역할</button>
+      </div>
+      <div class="rule-stage" aria-live="polite">
+        <div class="rule-cat" id="ruleCat">STEP 통합 활동 카드</div>
+        <h3 class="rule-title" id="ruleTitle">변형 카드를 한 장 뽑아 보세요</h3>
+        <p class="rule-desc" id="ruleDesc">참여자 수준 차이가 클 때, 아래 버튼으로 바로 적용할 수 있는 규칙 아이디어를 제안합니다.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btnDraw">규칙 카드 뽑기</button>
+        <button class="btn blue" id="btnPin" disabled>상단 점수판에 고정</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>라운드 타이머 & 활동 요약</h2>
+      <p class="subtxt">점수뿐 아니라 응원·협동 배지까지 한 번에 기록해 복사할 수 있습니다.</p>
+      <div class="mini-timer">
+        <div class="mini-clock" id="miniClock">03:00</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="chip-btn" id="mtStart">시작</button>
+          <button class="chip-btn" id="mtPlus">+1분</button>
+          <button class="chip-btn" id="mtReset">리셋</button>
+        </div>
+      </div>
+      <button class="btn blue" id="btnCopySummary" style="width:100%">오늘 활동 결과 요약 복사</button>
+      <p style="font-size:13px;color:var(--muted);margin:14px 0 0">
+        ※ 팀 이름은 가상 팀명(예: 파랑팀, 별빛팀) 사용을 권장합니다. 모든 점수는 기기 안에서만 처리되며 외부로 전송되지 않습니다.
+      </p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = ['#8B0029','#003876','#2A7B5B','#C97A16'];
+const ICONS = ['🦁','🐬','🦊','🦉'];
+const CHEERS = ['🤝 협동왕','👏 응원상','💡 배려상'];
+
+const CARDS = [
+  ['S','공간 (Space)','개인별 출발선 선택','참여자마다 자신에게 맞는 거리(가까움·보통·멀리)의 출발선이나 목표선을 스스로 고릅니다.'],
+  ['S','공간 (Space)','안전 지대(세이프 존) 만들기','3초간 숨 고르거나 전략을 짤 수 있는 안전 구역을 코트 양쪽에 둡니다.'],
+  ['S','공간 (Space)','목표 크기 2배 넓히기','골대나 표적 영역을 넓히고, 안쪽과 바깥쪽 점수를 다르게 부여해 성공 경험을 늘립니다.'],
+  ['S','공간 (Space)','구역별 역할 지정','이동이 부담스러운 참여자는 수비·패스 전용 구역에서 핵심 역할을 맡습니다.'],
+  ['S','공간 (Space)','앉아서 참여하는 전용 존','의자나 매트에 앉아 공을 굴리거나 패스하면 보너스 1점을 추가합니다.'],
+  ['S','공간 (Space)','경계선 뚜렷하게 표시','시각 접근성을 위해 밝은 콘이나 테이프로 활동 구역을 한눈에 보이게 구분합니다.'],
+  ['T','과제 (Task)','전원 1회 터치 보너스','팀원 모두가 한 번씩 공이나 도구를 거친 뒤 득점하면 +2점을 얻습니다.'],
+  ['T','과제 (Task)','2바운드 허용 규칙','공을 한 번에 잡기 어렵다면 바닥에 두 번 튀긴 뒤 잡아도 성공으로 인정합니다.'],
+  ['T','과제 (Task)','속도 조절 라운드','이번 라운드는 모두 빠르게 뛰기 대신 '큰 걸음 걷기'로만 이동합니다.'],
+  ['T','과제 (Task)','두 가지 방법 중 선택','던지기 대신 굴리기·밀기·치기 등 본인이 편한 방식으로 과제를 수행합니다.'],
+  ['T','과제 (Task)','협력 목표 점수제','팀끼리 이기는 대신 모든 팀 합계 점수가 목표(예: 20점)를 넘으면 전원 성공!'],
+  ['T','과제 (Task)','찬스 카드 1회 사용','라운드 중 1회, 30초 동안 방해 없이 도전할 수 있는 찬스 타임을 씁니다.'],
+  ['E','도구 (Equipment)','크고 가벼운 공으로 교체','비치볼·풍선·스펀지공처럼 천천히 날아오는 도구로 바꾸어 반응 시간을 늘립니다.'],
+  ['E','도구 (Equipment)','소리 나는 공·표적 활용','방울 공이나 종이 울리는 표적을 사용해 청각 단서를 함께 제공합니다.'],
+  ['E','도구 (Equipment)','경사로(램프) 보조 도구','손으로 던지기 어려울 때는 경사로를 따라 굴리는 방식을 허용합니다.'],
+  ['E','도구 (Equipment)','색상 대비가 뚜렷한 도구','바닥 색과 확실히 구분되는 선명한 색상의 표적과 공을 사용합니다.'],
+  ['E','도구 (Equipment)','큰 손잡이·넓은 라켓','좁은 라켓 대신 면적이 넓고 가벼운 라켓이나 손바닥 터치를 허용합니다.'],
+  ['E','도구 (Equipment)','고정된 표적에서 시작','움직이는 목표 대신 멈춰 있는 콘·바구니 맞히기로 자신감을 먼저 쌓습니다.'],
+  ['P','역할 (People)','2인 1조 짝꿍 미션','두 명이 한 팀이 되어 한 명은 안내·응원, 한 명은 실행을 번갈아 맡습니다.'],
+  ['P','역할 (People)','순환 역할 배정','공격·수비·신호수·응원단장 역할을 2분마다 돌려 모두가 주인공이 됩니다.'],
+  ['P','역할 (People)','실력 균형 섞기','라운드가 끝날 때마다 각 팀에서 1명씩 교류해 새로운 팀을 만듭니다.'],
+  ['P','역할 (People)','도우미 파트너 지정','원하는 참여자는 옆에서 시각 신호나 방향을 함께 확인해 주는 파트너와 움직입니다.'],
+  ['P','역할 (People)','응원 점수도 득점 반영','상대 팀의 멋진 도전에 박수를 보낸 팀에게 '배려 1점'을 부여합니다.'],
+  ['P','역할 (People)','작전 타임 30초','모든 팀원이 한 마디씩 의견을 내는 30초 작전 회의를 필수 진행합니다.']
+];
+
+let teams = [
+  {name:'크림슨팀', score:0, cheers:[]},
+  {name:'블루팀', score:0, cheers:[]}
+];
+let curFilter = 'all', curCard = null;
+let audioCtx = null;
+
+function beep(freq=660){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=freq; g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.14);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+0.14);
+  }catch(e){}
+}
+
+function showToast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function renderTeams(){
+  $('teamsGrid').innerHTML = teams.map((tm, i)=>`
+    <article class="team-card" style="border-top:6px solid ${COLORS[i]}">
+      <div class="team-head">
+        <span class="team-icon">${ICONS[i]}</span>
+        <input class="team-name" value="${tm.name}" data-i="${i}" aria-label="팀 이름">
+      </div>
+      <div class="score" style="color:${COLORS[i]}">${tm.score}</div>
+      <div class="score-btns">
+        <button class="sbtn sub" data-act="add" data-i="${i}" data-v="-1">-1</button>
+        <button class="sbtn" style="background:${COLORS[i]}" data-act="add" data-i="${i}" data-v="1">+1</button>
+        <button class="sbtn" style="background:${COLORS[i]};opacity:.88" data-act="add" data-i="${i}" data-v="2">+2</button>
+      </div>
+      <div class="badges-row">
+        ${CHEERS.map(c=>`<button class="cheer-btn ${tm.cheers.includes(c)?'got':''}" data-act="cheer" data-i="${i}" data-c="${c}">${c}</button>`).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+$('teamsGrid').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const i = +b.dataset.i;
+  if(b.dataset.act === 'add'){
+    const v = +b.dataset.v;
+    teams[i].score = Math.max(0, teams[i].score + v);
+    beep(v > 0 ? 740 : 380);
+    renderTeams();
+  } else if(b.dataset.act === 'cheer'){
+    const c = b.dataset.c;
+    const idx = teams[i].cheers.indexOf(c);
+    if(idx >= 0) teams[i].cheers.splice(idx, 1); else { teams[i].cheers.push(c); beep(880); }
+    renderTeams();
+  }
+};
+$('teamsGrid').oninput = e => {
+  if(e.target.classList.contains('team-name')) teams[+e.target.dataset.i].name = e.target.value;
+};
+
+$('btnAddTeam').onclick = ()=>{
+  if(teams.length < 4){
+    const defaults = ['크림슨팀','블루팀','그린팀','골드팀'];
+    teams.push({name:defaults[teams.length], score:0, cheers:[]});
+  } else {
+    teams = teams.slice(0,2);
+  }
+  $('btnAddTeam').textContent = teams.length < 4 ? `팀 추가 (현재 ${teams.length}팀)` : '2팀으로 되돌리기';
+  renderTeams();
+};
+$('btnResetScore').onclick = ()=>{ teams.forEach(t=>{t.score=0;t.cheers=[]}); renderTeams(); showToast('점수가 초기화되었습니다'); };
+$('btnHC').onclick = ()=>{ const on=document.body.classList.toggle('hc'); $('btnHC').setAttribute('aria-pressed', on); };
+$('btnFull').onclick = ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+};
+
+$('stepTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  curFilter = b.dataset.k;
+  document.querySelectorAll('.step-tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+};
+
+$('btnDraw').onclick = ()=>{
+  const pool = curFilter === 'all' ? CARDS : CARDS.filter(c=>c[0]===curFilter);
+  let pick;
+  do { pick = pool[Math.floor(Math.random()*pool.length)]; } while(pool.length > 1 && curCard && pick[2] === curCard[2]);
+  curCard = pick;
+  $('ruleCat').textContent = `STEP · ${pick[1]}`;
+  $('ruleTitle').textContent = pick[2];
+  $('ruleDesc').textContent = pick[3];
+  $('btnPin').disabled = false;
+  beep(620);
+};
+$('btnPin').onclick = ()=>{
+  if(!curCard) return;
+  $('pinnedText').textContent = `[${curCard[1]}] ${curCard[2]} — ${curCard[3]}`;
+  showToast('상단 점수판에 오늘의 규칙을 고정했습니다');
+};
+$('btnClearPin').onclick = ()=>{ $('pinnedText').textContent = '아래에서 STEP 규칙 변형 카드를 뽑아 고정해 보세요!'; };
+
+// Mini round timer
+let mtSec = 180, mtInt = null;
+function drawMt(){
+  const m = Math.floor(mtSec/60), s = mtSec%60;
+  $('miniClock').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+$('mtStart').onclick = ()=>{
+  if(mtInt){ clearInterval(mtInt); mtInt=null; $('mtStart').textContent='시작'; return; }
+  $('mtStart').textContent='정지';
+  mtInt = setInterval(()=>{
+    mtSec = Math.max(0, mtSec-1); drawMt();
+    if(mtSec===0){ clearInterval(mtInt); mtInt=null; $('mtStart').textContent='시작'; beep(523); setTimeout(()=>beep(784),180); }
+  }, 1000);
+};
+$('mtPlus').onclick = ()=>{ mtSec += 60; drawMt(); };
+$('mtReset').onclick = ()=>{ clearInterval(mtInt); mtInt=null; $('mtStart').textContent='시작'; mtSec=180; drawMt(); };
+
+$('btnCopySummary').onclick = ()=>{
+  const rule = $('pinnedText').textContent;
+  const lines = ['[모두의 활동 결과 요약]', ...teams.map(t=>`- ${t.name}: ${t.score}점${t.cheers.length?' ('+t.cheers.join(', ')+')':''}`), `적용 규칙: ${rule}`];
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>showToast('활동 요약을 클립보드에 복사했습니다')).catch(()=>showToast('복사 권한이 필요합니다'));
+};
+
+renderTeams(); drawMt();
+</script>
+</body>
+</html>

@@ -3,64 +3,717 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>바이브코딩 앱 모음</title>
-<meta name="description" content="바이브코딩으로 만든 작은 웹앱을 매일 하나씩 모읍니다.">
+<title>도윤랩 | 교육을 위한 바이브 코딩</title>
+<meta name="description" content="교육에 필요한 것을 바이브 코딩으로 만들어 나눕니다. 수업·행사·통합 활동·시각 지원·시니어 건강 웹앱과 연구노트를 무료로 공개합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도윤랩 | 교육을 위한 바이브 코딩">
+<meta property="og:description" content="교육 현장의 불편을 바이브 코딩과 연구 근거로 풀어내는 무료 웹앱 랩 (edu.doyoonlab.xyz)">
+<meta property="og:url" content="https://edu.doyoonlab.xyz/">
+<meta name="theme-color" content="#8B0029">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#1f2430;--paper:#f6f1ea;--line:#e4dccf;--red:#b5301f}
+:root{
+  /* 고려대 크림슨 × 영남대 로열 블루 고대비 브랜드 팔레트 */
+  --crimson:#8B0029;
+  --crimson-hover:#6D0020;
+  --crimson-soft:#FDF2F5;
+  --crimson-border:#F1C8D4;
+  --blue:#003876;
+  --blue-deep:#0E223D;
+  --blue-soft:#EEF4FA;
+  --blue-border:#C7D9EC;
+  --sage:#236B50;
+  --sage-soft:#ECF6F1;
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --ink:#1A1D24;
+  --muted:#4B5565;
+  --line:#E6E2DA;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(14,34,61,.06);
+}
+body.large{font-size:18px}
+body.hc{
+  --bg:#0A0E14;--surface:#131A24;--ink:#FFFFFF;--muted:#CBD5E1;--line:#334155;
+  --crimson:#FB7185;--crimson-hover:#F43F5E;--crimson-soft:#381220;--crimson-border:#881337;
+  --blue:#60A5FA;--blue-deep:#0F172A;--blue-soft:#10253F;--blue-border:#1E3A8A;
+  --sage:#34D399;--sage-soft:#0F2E24;
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.5}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
-header{padding:26px 0 8px}
-h1{margin:0;font-size:clamp(26px,6vw,40px);letter-spacing:-.02em;font-weight:900}
-header p{margin:8px 0 0;color:#5b5448;max-width:34em}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 0 rgba(31,36,48,.12);outline:none}
-a.card:focus-visible{box-shadow:0 0 0 4px #ffc83d}
-.th{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;font-weight:900}
-.bd{padding:12px 14px 16px}
-.bd b{display:block;font-size:18px}
-.bd span{display:block;color:#5b5448;font-size:14px;margin-top:4px}
-.tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;background:#f1e9dc;border-radius:999px;padding:2px 10px}
-footer{margin-top:30px;font-size:12px;color:#7a7264}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(250,249,246,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body.hc .site-header{background:rgba(10,14,20,.92)}
+.header-inner{max-width:1140px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--crimson) 0%,var(--crimson) 48%,var(--blue) 52%,var(--blue) 100%);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.04em;box-shadow:0 4px 12px rgba(139,0,41,.22)}
+.logo-text strong{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.logo-text span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px;color:var(--ink)}
+.nav a:hover{background:var(--blue-soft);color:var(--blue)}
+.nav a.nav-cta{background:var(--crimson);color:#fff;margin-left:4px}
+.nav a.nav-cta:hover{background:var(--crimson-hover);color:#fff}
+.a11y-tools{display:flex;gap:6px}
+.mini-toggle{font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.mini-toggle[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Layout Container */
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:28px 0}
+
+/* Hero */
+.hero{padding:36px 0 24px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:stretch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--crimson-soft);border:1px solid var(--crimson-border);color:var(--crimson);font-size:13px;font-weight:800;margin-bottom:14px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--crimson)}
+.hero h1{margin:0;font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.18}
+.hero h1 .accent-c{color:var(--crimson)}
+.hero h1 .accent-b{color:var(--blue)}
+.hero-lead{margin:14px 0 22px;font-size:16.5px;color:var(--muted);max-width:34em}
+
+.search-box{position:relative;display:flex;align-items:center;background:var(--surface);border:2px solid var(--blue-border);border-radius:16px;padding:6px 8px 6px 16px;box-shadow:var(--shadow);transition:border-color .15s}
+.search-box:focus-within{border-color:var(--crimson)}
+.search-box input{flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 0;min-width:0}
+.search-box button{font:inherit;font-size:14px;font-weight:800;padding:10px 18px;border-radius:11px;border:none;background:var(--crimson);color:#fff;cursor:pointer;min-height:42px}
+.search-box button:hover{background:var(--crimson-hover)}
+.quick-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick-label{font-size:12.5px;font-weight:800;color:var(--muted)}
+.qchip{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.qchip:hover{border-color:var(--crimson);color:var(--crimson);background:var(--crimson-soft)}
+
+/* Operator Card */
+.op-card{background:linear-gradient(155deg,var(--blue-deep) 0%,var(--blue) 75%,#2A1634 100%);color:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(14,34,61,.18)}
+.op-card::after{content:"";position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(139,0,41,.55),transparent 70%)}
+.op-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.op-avatar{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);display:grid;place-items:center;font-weight:900;font-size:20px}
+.op-name{font-size:19px;font-weight:900;line-height:1.2}
+.op-role{font-size:13px;color:rgba(255,255,255,.82);margin-top:3px}
+.op-quote{margin:16px 0;font-size:14.5px;color:rgba(255,255,255,.92);line-height:1.55;position:relative;z-index:1}
+.op-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;position:relative;z-index:1}
+.stat-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 8px;text-align:center}
+.stat-box strong{display:block;font-size:20px;font-weight:900}
+.stat-box span{font-size:11.5px;color:rgba(255,255,255,.8)}
+.op-links{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.op-btn{text-decoration:none;font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px;background:#fff;color:var(--blue-deep)}
+.op-btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
+
+/* Featured App */
+.featured-card{background:var(--surface);border:1.5px solid var(--blue-border);border-left:6px solid var(--crimson);border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:1.3fr .9fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
+.feat-tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.featured-card h2{margin:0 0 8px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.featured-card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.feat-list{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.feat-list li::before{content:"✓";color:var(--crimson);font-weight:900;margin-right:8px}
+.feat-visual{background:linear-gradient(135deg,var(--blue-soft),var(--crimson-soft));border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:inherit;font-size:14.5px;font-weight:800;padding:11px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.btn.primary{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.btn.primary:hover{background:var(--crimson-hover)}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Trust Badges */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.trust-ico{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.trust-item:nth-child(2) .trust-ico{background:var(--crimson-soft);color:var(--crimson)}
+.trust-item:nth-child(3) .trust-ico{background:var(--sage-soft);color:var(--sage)}
+.trust-item strong{display:block;font-size:15px;font-weight:800;margin-bottom:3px}
+.trust-item span{font-size:13.5px;color:var(--muted)}
+
+/* Section Header */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.sec-head p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+
+/* Top 3 */
+.top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.top-card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;display:flex;flex-direction:column;justify-content:space-between}
+.top-card:hover{transform:translateY(-3px);border-color:var(--crimson);box-shadow:var(--shadow)}
+.top-rank{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:var(--crimson);margin-bottom:10px}
+.top-card h3{margin:0 0 6px;font-size:18px;font-weight:900}
+.top-card p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.top-foot{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--blue)}
+
+/* Category Filter + App Grid */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cat-btn{font:inherit;font-size:14px;font-weight:800;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:42px}
+.cat-btn .cnt{font-size:12px;padding:1px 7px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.cat-btn[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cat-btn[aria-pressed="true"] .cnt{background:rgba(255,255,255,.22);color:#fff}
+
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.app-card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.app-card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cat-pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.badge-pill{font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--crimson-soft);color:var(--crimson)}
+.app-card h3{margin:0 0 6px;font-size:18.5px;font-weight:900;letter-spacing:-.01em}
+.app-problem{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.card-tags span{font-size:12px;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:8px}
+.card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.card-meta strong{color:var(--crimson);font-weight:800}
+
+/* Research Section */
+.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res-card{background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--blue);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.res-tag{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.res-card h3{margin:0 0 8px;font-size:17.5px;font-weight:900;line-height:1.35}
+.res-sum{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.res-tips{margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--ink)}
+.res-tips li{margin-bottom:4px}
+.res-actions{display:flex;flex-direction:column;gap:8px}
+
+/* Request Board */
+.req-wrap{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start;box-shadow:var(--shadow)}
+.req-form{display:grid;gap:12px}
+.req-form label{display:grid;gap:5px;font-size:13.5px;font-weight:800}
+.req-form input,.req-form select,.req-form textarea{font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.req-form textarea{min-height:105px;resize:vertical}
+.req-form input:focus,.req-form select:focus,.req-form textarea:focus{outline:none;border-color:var(--crimson)}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(14,34,61,.58);backdrop-filter:blur(4px);z-index:100;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;max-width:620px;width:100%;max-height:88vh;overflow-y:auto;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.25);position:relative}
+.modal-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.modal h3{margin:8px 0 10px;font-size:24px;font-weight:900;padding-right:42px}
+.modal-problem{background:var(--crimson-soft);border-left:4px solid var(--crimson);padding:12px 14px;border-radius:10px;font-size:14.5px;font-weight:700;margin-bottom:14px}
+.modal-research{background:var(--blue-soft);border:1px solid var(--blue-border);padding:13px 15px;border-radius:14px;font-size:13.5px;margin:14px 0}
+.modal-research strong{display:block;color:var(--blue);margin-bottom:4px}
+.modal-list{margin:8px 0 14px;padding-left:18px;font-size:14.5px}
+.modal-log{font-size:13px;color:var(--muted);background:var(--bg);padding:10px 14px;border-radius:12px;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Footer */
+footer{margin-top:36px;border-top:1px solid var(--line);background:var(--surface);padding:28px 0 40px;font-size:13.5px;color:var(--muted)}
+.footer-inner{max-width:1140px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a{text-decoration:none;font-weight:700;color:var(--ink)}
+.footer-links a:hover{color:var(--crimson)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--blue-deep);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:150}
+.toast.show{opacity:1}
+
+@media(max-width:920px){
+  .hero-grid,.featured-card,.req-wrap{grid-template-columns:1fr}
+  .trust-grid,.top-grid,.research-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
- <h1>바이브코딩 앱 모음</h1>
- <p>바이브코딩으로 작은 웹앱을 하루에 하나씩 만들어 모읍니다. 설치 없이 링크만 열면 됩니다.</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">DL</span>
+      <span class="logo-text">
+        <strong>도윤랩</strong>
+        <span>교육을 위한 바이브 코딩</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#apps">앱</a>
+      <a href="#research">연구노트</a>
+      <a href="#request">요청하기</a>
+      <a href="about.html">만든 사람</a>
+      <a class="nav-cta" href="https://doyoonlab.xyz/ko" target="_blank" rel="noopener">몸과 마음연구소 ↗</a>
+    </nav>
+    <div class="a11y-tools">
+      <button class="mini-toggle" id="btnLarge" aria-pressed="false">큰 글씨</button>
+      <button class="mini-toggle" id="btnHC" aria-pressed="false">고대비</button>
+    </div>
+  </div>
 </header>
-<div class="tabs" id="tabs">
- <button data-c="all" aria-pressed="true">전체</button>
- <button data-c="game" aria-pressed="false">게임·연습</button>
- <button data-c="class" aria-pressed="false">생활·행사 도구</button>
-</div>
-<main class="grid" id="list">
- <a class="card" data-c="game" href="d01/">
-  <div class="th" style="background:linear-gradient(135deg,#1d1a16,#c33a2b)">運</div>
-  <div class="bd"><b>오늘의 사자성어</b><span>입력하면 오늘의 성어와 1분 동작이 나와요. 결과 카드를 이미지로 저장.</span><i class="tag">게임·연습</i></div>
- </a>
- <a class="card" data-c="game" href="d02/">
-  <div class="th" style="background:linear-gradient(135deg,#8f2316,#d9482f)">🏃</div>
-  <div class="bd"><b>시간 맞히기 질주</b><span>시계를 읽으면 내 선수가 달려요. 컴퓨터 선수 3명과 경주.</span><i class="tag">게임·연습</i></div>
- </a>
- <a class="card" data-c="class" href="d03/">
-  <div class="th" style="background:linear-gradient(135deg,#14213d,#c8341b)">📋</div>
-  <div class="bd"><b>행사 안내판 만들기</b><span>종목·시간·장소를 넣으면 모바일 안내 페이지와 QR이 만들어져요.</span><i class="tag">생활·행사 도구</i></div>
- </a>
+
+<main id="top" class="container">
+  <!-- 1. Hero + Operator Card -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">edu.doyoonlab.xyz · 무료 교육 웹앱 &amp; 연구 허브</div>
+        <h1>교육을 위한 <span class="accent-c">바이브</span> <span class="accent-b">코딩</span></h1>
+        <p class="hero-lead">교육 현장에 필요한 도구를 바이브 코딩과 연구 근거로 만들어 나눕니다. 설치도 회원가입도 없이, 누구나 들어와 자신에게 맞는 앱을 바로 쓸 수 있습니다.</p>
+
+        <form class="search-box" id="searchForm" role="search">
+          <input id="searchInput" type="search" placeholder="수업과 현장에서 무엇이 어려우세요? (예: 시각 타이머, 행사 안내, 시니어)" aria-label="앱 검색">
+          <button type="submit">찾기</button>
+        </form>
+        <div class="quick-chips" aria-label="자주 찾는 고민">
+          <span class="quick-label">자주 찾는 고민</span>
+          <button class="qchip" type="button" data-q="시각타이머">시각 타이머</button>
+          <button class="qchip" type="button" data-q="행사안내">행사 안내</button>
+          <button class="qchip" type="button" data-q="규칙변형">규칙 변형</button>
+          <button class="qchip" type="button" data-q="시니어">시니어 3분</button>
+          <button class="qchip" type="button" data-q="수업도입">수업 도입</button>
+        </div>
+      </div>
+
+      <aside class="op-card" aria-label="운영자 소개">
+        <div>
+          <div class="op-top">
+            <div class="op-avatar">김도윤</div>
+            <div>
+              <div class="op-name">김도윤 · 도윤랩</div>
+              <div class="op-role">특수체육 박사 · 영남대 객원교수</div>
+            </div>
+          </div>
+          <p class="op-quote">이론과 연구를 현장에서 바로 쓰는 디지털 도구로 번역합니다. 모든 앱에 큰 글씨·속도 조절·안전 안내를 기본으로 담습니다.</p>
+        </div>
+        <div>
+          <div class="op-stats">
+            <div class="stat-box"><strong id="statApps">-</strong><span>공개 웹앱</span></div>
+            <div class="stat-box"><strong id="statResearch">-</strong><span>연구노트</span></div>
+            <div class="stat-box"><strong>0원</strong><span>무료·비저장</span></div>
+          </div>
+          <div class="op-links">
+            <a class="op-btn" href="about.html">소개 · 연구 이력</a>
+            <a class="op-btn ghost" href="#request">앱 만들기 요청</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Featured App -->
+  <section id="featuredSection" aria-label="대표 앱">
+    <div class="featured-card" id="featuredCard"></div>
+  </section>
+
+  <!-- 3. Trust Badges -->
+  <section aria-label="도윤랩 운영 원칙">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <div>
+          <strong>무료 · 무설치 바로 실행</strong>
+          <span>휴대폰, 태블릿, 교실 TV 브라우저에서 링크만 누르면 즉시 열립니다.</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <strong>개인정보 서버 비저장</strong>
+          <span>학생 이름·진단·건강 정보는 외부 서버로 보내지 않고 이 기기 안에서만 처리합니다.</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div>
+          <strong>연구 근거 · 현장 피드백</strong>
+          <span>UDL·STEP·피지컬 리터러시 근거를 연결하고, 현장 의견으로 꾸준히 다듬습니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Recommended TOP 3 -->
+  <section aria-label="추천 앱">
+    <div class="sec-head">
+      <div>
+        <h2>처음 오셨다면 이 3가지부터</h2>
+        <p>카드를 누르면 상세 설명과 연구 근거가 먼저 열립니다.</p>
+      </div>
+      <a class="btn" href="#apps">전체 앱 보기 ↓</a>
+    </div>
+    <div class="top-grid" id="topGrid"></div>
+  </section>
+
+  <!-- 5. All Apps with Universal 6 Categories -->
+  <section id="apps" aria-label="전체 앱 목록">
+    <div class="sec-head">
+      <div>
+        <h2>전체 웹앱</h2>
+        <p>필요한 상황별로 골라 보세요. 새 앱이 추가되면 목록이 자동으로 갱신됩니다.</p>
+      </div>
+      <div id="resultCount" style="font-size:14px;font-weight:800;color:var(--blue)"></div>
+    </div>
+    <div class="cat-tabs" id="catTabs" role="group" aria-label="앱 분류"></div>
+    <div class="apps-grid" id="appsGrid"></div>
+    <div id="emptyState" hidden style="text-align:center;padding:40px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:20px;color:var(--muted)">
+      <p style="margin:0 0 12px;font-weight:700">조건에 맞는 앱이 아직 없습니다.</p>
+      <a class="btn primary" href="#request">원하는 앱 직접 요청하기</a>
+    </div>
+  </section>
+
+  <!-- 6. Research Notes (Research-to-App Loop) -->
+  <section id="research" aria-label="연구노트">
+    <div class="sec-head">
+      <div>
+        <h2>연구노트 · 앱의 학술적 근거</h2>
+        <p>논문과 이론을 현장용 1쪽 요약으로 풀고, 바로 써 볼 수 있는 웹앱과 연결합니다.</p>
+      </div>
+      <a class="btn blue" href="https://doyoonlab.xyz/ko/blog" target="_blank" rel="noopener">연구소 전체 연구 보기 ↗</a>
+    </div>
+    <div class="research-grid" id="researchGrid"></div>
+  </section>
+
+  <!-- 7. Built-in Request & Feedback Board -->
+  <section id="request" aria-label="앱 요청 및 피드백">
+    <div class="req-wrap">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">현장 수요 창구</div>
+        <h2 style="margin:0 0 10px;font-size:26px;font-weight:900">찾는 앱이 없나요?</h2>
+        <p style="margin:0 0 14px;color:var(--muted)">수업이나 현장에서 번거로웠던 점, 고쳤으면 하는 부분, 사용 후기를 남겨 주세요. 현장의 불편이 다음 도윤랩 앱의 출발점이 됩니다.</p>
+        <ul class="feat-list" style="margin-bottom:16px">
+          <li>개인정보(학생 실명·연락처 등)는 적지 말아 주세요</li>
+          <li>보내 주신 요청은 우선순위를 정해 무료 웹앱으로 제작합니다</li>
+          <li>강의·연수·공동 연구 문의도 함께 남겨 주실 수 있습니다</li>
+        </ul>
+        <a class="btn" href="https://doyoonlab.xyz/ko/contact" target="_blank" rel="noopener">몸과 마음연구소 문의 페이지 ↗</a>
+      </div>
+      <form class="req-form" id="reqForm">
+        <label>분류
+          <select id="reqType">
+            <option value="새 앱 요청">새 앱 요청 (불편한 점 제안)</option>
+            <option value="사용 후기">사용 후기 · 응원</option>
+            <option value="오류 제보">오류 제보 · 개선 요청</option>
+            <option value="강의·협업 문의">강의 · 연수 · 협업 문의</option>
+          </select>
+        </label>
+        <label>어떤 상황인가요? (한 줄 제목)
+          <input id="reqTitle" type="text" required placeholder="예: 소그룹 활동 때 역할 뽑기 도구가 필요해요">
+        </label>
+        <label>자세한 내용
+          <textarea id="reqBody" required placeholder="누구와 어떤 상황에서 쓰실지 적어 주시면 딱 맞게 설계하는 데 큰 도움이 됩니다."></textarea>
+        </label>
+        <label>답변 받을 이메일 (선택)
+          <input id="reqEmail" type="email" placeholder="선택 입력">
+        </label>
+        <div class="btn-row" style="justify-content:flex-start">
+          <button class="btn primary" type="submit" id="reqSubmitBtn">이메일로 바로 보내기</button>
+          <button class="btn" type="button" id="reqCopyBtn">요청 내용 복사</button>
+        </div>
+      </form>
+    </div>
+  </section>
 </main>
-<footer>새 앱은 매일 추가됩니다. 앱은 모두 기기 안에서만 동작하고, 입력한 내용은 서버로 보내지 않아요.</footer>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--ink)">도윤랩 (DoyoonLab) · 교육을 위한 바이브 코딩</strong>
+      <div style="margin-top:4px">© 2026 김도윤 (특수체육 박사 · 영남대 객원교수) · 모든 웹앱은 개인정보를 서버에 저장하지 않습니다.</div>
+      <div style="margin-top:4px;font-size:12.5px">움직임·건강 앱 이용 시 통증, 어지러움, 숨참이 있으면 즉시 중단하세요.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#apps">전체 앱</a>
+      <a href="#research">연구노트</a>
+      <a href="#request">요청하기</a>
+      <a href="about.html">만든 사람</a>
+      <a href="https://doyoonlab.xyz/ko" target="_blank" rel="noopener">몸과 마음연구소</a>
+    </div>
+  </div>
+</footer>
+
+<!-- App Detail Modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="cat-pill" id="mCat"></span>
+      <span class="badge-pill" id="mCode"></span>
+      <span style="font-size:12.5px;color:var(--muted)" id="mDate"></span>
+    </div>
+    <h3 id="mTitle"></h3>
+    <div class="modal-problem" id="mProblem"></div>
+    <p id="mSummary" style="margin:0 0 12px;font-size:15px;color:var(--muted)"></p>
+    <strong style="font-size:14px">주요 기능</strong>
+    <ul class="modal-list" id="mFeatures"></ul>
+    <div class="modal-research" id="mResearchBox">
+      <strong>이 앱의 연구 근거</strong>
+      <div id="mResearchText"></div>
+    </div>
+    <div class="modal-log" id="mChangelog"></div>
+    <div class="modal-actions">
+      <a class="btn primary" id="mLaunch" target="_blank" rel="noopener">앱 바로 열기 ↗</a>
+      <button class="btn blue" id="mCopy" type="button">앱 링크 복사</button>
+    </div>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status">알림</div>
+
+<!-- Fallback bundle for file:// offline preview + live JSON fetch -->
+<script src="data/catalog.js"></script>
 <script>
-document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
- document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
- document.querySelectorAll('#list .card').forEach(function(c){c.hidden=!(b.dataset.c==='all'||c.dataset.c===b.dataset.c)})}});
+// 추후 구글 시트 웹앱(scripts/feedback_gas.gs) 또는 Supabase 엔드포인트를 연결하려면 아래 1줄만 채우세요.
+const FEEDBACK_ENDPOINT = "";
+const CONTACT_EMAIL = "doyoon5575@gmail.com";
+
+const CATEGORIES = [
+  {id:'all', label:'전체'},
+  {id:'class', label:'수업·활동'},
+  {id:'ops', label:'행사·운영'},
+  {id:'inclusive', label:'함께하는 활동'},
+  {id:'support', label:'맞춤형·시각 지원'},
+  {id:'literacy', label:'움직임·신체이해력'},
+  {id:'senior', label:'시니어·건강'}
+];
+
+const $ = id => document.getElementById(id);
+let APPS = [];
+let RESEARCH = [];
+let activeCat = 'all';
+let searchQuery = '';
+let currentModalApp = null;
+
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function fullAppUrl(rel){
+  if(/^https?:\/\//.test(rel)) return rel;
+  try { return new URL(rel, window.location.href).href; } catch(e){ return rel; }
+}
+
+async function loadData(){
+  try {
+    const [aRes, rRes] = await Promise.all([
+      fetch('data/apps.json', {cache:'no-cache'}),
+      fetch('data/research.json', {cache:'no-cache'})
+    ]);
+    if(aRes.ok && rRes.ok){
+      APPS = await aRes.json();
+      RESEARCH = await rRes.json();
+    }
+  } catch(e){}
+  if(!APPS.length && window.DOYOON_CATALOG){
+    APPS = window.DOYOON_CATALOG.apps || [];
+    RESEARCH = window.DOYOON_CATALOG.research || [];
+  }
+  renderAll();
+}
+
+function renderFeatured(){
+  const feat = APPS.find(a=>a.featured) || APPS[0];
+  if(!feat) return;
+  $('featuredCard').innerHTML = `
+    <div>
+      <span class="feat-tag">대표 앱 · ${esc(feat.categoryLabel)}</span>
+      <h2>${esc(feat.title)}</h2>
+      <p>${esc(feat.problem)} ${esc(feat.summary)}</p>
+      <ul class="feat-list">${(feat.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    </div>
+    <div class="feat-visual">
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="6" y="10" width="52" height="44" rx="12" fill="#003876"/>
+        <rect x="14" y="18" width="24" height="6" rx="3" fill="#FFFFFF"/>
+        <rect x="14" y="30" width="36" height="5" rx="2.5" fill="#93C5FD"/>
+        <rect x="14" y="40" width="20" height="5" rx="2.5" fill="#F9A8D4"/>
+        <circle cx="46" cy="42" r="7" fill="#8B0029"/>
+      </svg>
+      <div style="font-size:13px;font-weight:800;color:var(--blue-deep)">무료 · 설치 없음 · 즉시 실행</div>
+      <div class="btn-row">
+        <a class="btn primary" href="${esc(feat.url)}" target="_blank" rel="noopener">바로 열기 ↗</a>
+        <button class="btn" type="button" onclick="openModal('${esc(feat.id)}')">소개 · 연구 근거</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTop(){
+  const picks = APPS.filter(a=>a.topPick).slice(0,3);
+  $('topGrid').innerHTML = picks.map((a,i)=>`
+    <article class="top-card" tabindex="0" onclick="openModal('${esc(a.id)}')" onkeydown="if(event.key==='Enter')openModal('${esc(a.id)}')">
+      <div>
+        <div class="top-rank">TOP ${i+1} · ${esc(a.categoryLabel)}</div>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.problem)}</p>
+      </div>
+      <div class="top-foot">
+        <span>업데이트 ${esc(a.updated)}</span>
+        <span>소개 보기 →</span>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderTabs(){
+  $('catTabs').innerHTML = CATEGORIES.map(c=>{
+    const count = c.id === 'all' ? APPS.length : APPS.filter(a=>a.category===c.id).length;
+    return `<button class="cat-btn" type="button" data-cat="${c.id}" aria-pressed="${activeCat===c.id}">${esc(c.label)} <span class="cnt">${count}</span></button>`;
+  }).join('');
+}
+
+function renderApps(){
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = APPS.filter(a=>{
+    if(activeCat !== 'all' && a.category !== activeCat) return false;
+    if(!q) return true;
+    const hay = [a.title, a.problem, a.summary, a.categoryLabel, ...(a.tags||[])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  $('resultCount').textContent = `총 ${filtered.length}개 표시 중`;
+  $('emptyState').hidden = filtered.length > 0;
+  $('appsGrid').innerHTML = filtered.map(a=>`
+    <article class="app-card" tabindex="0" onclick="openModal('${esc(a.id)}')" onkeydown="if(event.key==='Enter')openModal('${esc(a.id)}')">
+      <div>
+        <div class="card-top">
+          <span class="cat-pill">${esc(a.categoryLabel)}</span>
+          ${a.badge ? `<span class="badge-pill">${esc(a.badge)}</span>` : ''}
+        </div>
+        <h3>${esc(a.title)}</h3>
+        <p class="app-problem">${esc(a.problem)}</p>
+        <div class="card-tags">${(a.tags||[]).slice(0,4).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+      </div>
+      <div class="card-meta">
+        <span>${esc(a.code)} · ${esc(a.updated)}</span>
+        <strong>상세 보기 →</strong>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderResearch(){
+  $('researchGrid').innerHTML = RESEARCH.map(r=>`
+    <article class="res-card" id="res-${esc(r.id)}">
+      <div>
+        <span class="res-tag">${esc(r.tag)}</span>
+        <h3>${esc(r.title)}</h3>
+        <p class="res-sum">${esc(r.summary)}</p>
+        <ul class="res-tips">${(r.tips||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      </div>
+      <div class="res-actions">
+        <a class="btn primary" href="${esc(r.relatedAppUrl)}" target="_blank" rel="noopener">${esc(r.relatedAppTitle)} ↗</a>
+        <a class="btn" href="${esc(r.labUrl)}" target="_blank" rel="noopener">${esc(r.labLabel)} ↗</a>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderAll(){
+  $('statApps').textContent = APPS.length;
+  $('statResearch').textContent = RESEARCH.length;
+  renderFeatured();
+  renderTop();
+  renderTabs();
+  renderApps();
+  renderResearch();
+}
+
+window.openModal = function(id){
+  const app = APPS.find(a=>a.id===id);
+  if(!app) return;
+  currentModalApp = app;
+  $('mCat').textContent = app.categoryLabel;
+  $('mCode').textContent = app.code;
+  $('mDate').textContent = `최근 업데이트 ${app.updated}`;
+  $('mTitle').textContent = app.title;
+  $('mProblem').textContent = app.problem;
+  $('mSummary').textContent = app.summary;
+  $('mFeatures').innerHTML = (app.features||[]).map(f=>`<li>${esc(f)}</li>`).join('');
+  $('mResearchText').textContent = app.researchNote || '보편적 학습설계(UDL)와 현장 사용성 원칙을 적용해 제작했습니다.';
+  $('mChangelog').innerHTML = '<strong>업데이트 기록</strong><br>' + (app.changelog||[]).map(c=>`• ${esc(c)}`).join('<br>');
+  $('mLaunch').href = app.url;
+  $('modalBackdrop').hidden = false;
+  document.body.style.overflow = 'hidden';
+};
+
+function closeModal(){
+  $('modalBackdrop').hidden = true;
+  document.body.style.overflow = '';
+}
+$('modalClose').onclick = closeModal;
+$('modalBackdrop').onclick = e => { if(e.target === $('modalBackdrop')) closeModal(); };
+window.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('modalBackdrop').hidden) closeModal(); });
+
+$('mCopy').onclick = ()=>{
+  if(!currentModalApp) return;
+  const url = fullAppUrl(currentModalApp.url);
+  navigator.clipboard.writeText(url).then(()=>showToast('앱 링크가 복사되었습니다')).catch(()=>showToast(url));
+};
+
+$('catTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  activeCat = b.dataset.cat;
+  renderTabs();
+  renderApps();
+};
+
+$('searchForm').onsubmit = e => {
+  e.preventDefault();
+  searchQuery = $('searchInput').value;
+  renderApps();
+  $('apps').scrollIntoView({behavior:'smooth'});
+};
+$('searchInput').oninput = e => {
+  searchQuery = e.target.value;
+  renderApps();
+};
+document.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{
+  $('searchInput').value = c.dataset.q;
+  searchQuery = c.dataset.q;
+  activeCat = 'all';
+  renderTabs();
+  renderApps();
+  $('apps').scrollIntoView({behavior:'smooth'});
+});
+
+// Request form handler (supports optional GAS/Supabase endpoint + instant mailto/copy fallback)
+function buildRequestText(){
+  const type = $('reqType').value;
+  const title = $('reqTitle').value.trim();
+  const body = $('reqBody').value.trim();
+  const email = $('reqEmail').value.trim();
+  return `[도윤랩 ${type}] ${title}\n\n${body}${email ? `\n\n회신 이메일: ${email}` : ''}`;
+}
+
+$('reqForm').onsubmit = async e => {
+  e.preventDefault();
+  const payload = {
+    type: $('reqType').value,
+    title: $('reqTitle').value.trim(),
+    body: $('reqBody').value.trim(),
+    email: $('reqEmail').value.trim(),
+    timestamp: new Date().toISOString()
+  };
+  if(FEEDBACK_ENDPOINT){
+    try{
+      $('reqSubmitBtn').disabled = true;
+      await fetch(FEEDBACK_ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+      showToast('요청이 정상 접수되었습니다. 감사합니다!');
+      $('reqForm').reset();
+    } catch(err){
+      showToast('전송 중 오류가 발생했습니다. 이메일로 보내 주세요.');
+    } finally {
+      $('reqSubmitBtn').disabled = false;
+    }
+    return;
+  }
+  const subj = encodeURIComponent(`[도윤랩 ${payload.type}] ${payload.title}`);
+  const body = encodeURIComponent(buildRequestText());
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subj}&body=${body}`;
+  showToast('이메일 작성 창을 열었습니다');
+};
+
+$('reqCopyBtn').onclick = ()=>{
+  if(!$('reqTitle').value.trim() && !$('reqBody').value.trim()){
+    showToast('먼저 제목이나 내용을 입력해 주세요'); return;
+  }
+  navigator.clipboard.writeText(buildRequestText()).then(()=>showToast('요청 내용을 복사했습니다')).catch(()=>showToast('복사 권한이 필요합니다'));
+};
+
+$('btnLarge').onclick = ()=>{ const on=document.body.classList.toggle('large'); $('btnLarge').setAttribute('aria-pressed', on); };
+$('btnHC').onclick = ()=>{ const on=document.body.classList.toggle('hc'); $('btnHC').setAttribute('aria-pressed', on); };
+
+loadData();
 </script>
 </body>
 </html>
