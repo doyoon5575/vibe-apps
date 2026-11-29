@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 사자성어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ead3;--paper2:#eadfc3;--ink:#1d1a16;--soft:#5a5246;--red:#c33a2b;--line:#cdbf9c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(16px,2.4vw,24px)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Serif KR','Nanum Myeongjo','Batang',serif;
+background:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");}
+main{max-width:30rem;margin:0 auto;padding:1.2rem 1.1rem 3rem}
+@media(min-width:900px){main{max-width:44rem}}
+header{text-align:center;padding-top:.6rem}
+.seal{display:inline-block;width:2.6rem;height:2.6rem;background:var(--red);color:#f8e9d8;border-radius:.3rem;font-weight:900;line-height:1.15;font-size:.95rem;padding:.25rem;transform:rotate(-4deg);margin-bottom:.4rem}
+h1{margin:.1rem 0 .3rem;font-size:1.9rem;font-weight:900;letter-spacing:.06em}
+.sub{margin:0;color:var(--soft);font-size:.95rem;line-height:1.6}
+.panel{background:rgba(255,252,242,.65);border:1.5px solid var(--line);border-radius:.9rem;padding:1.1rem;margin-top:1.1rem}
+label{display:block;font-weight:700;margin:.2rem 0 .35rem}
+input[type=date],input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:.75rem .8rem;border:1.5px solid var(--ink);border-radius:.6rem;background:#fffdf5;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--soft);margin:.35rem 0 .9rem;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:.9rem 1rem;font-size:1.15rem;font-weight:800;border-radius:.7rem;border:2px solid var(--ink);background:var(--ink);color:#f7efdc;letter-spacing:.05em;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:.6rem;margin-top:.7rem}.row>*{flex:1}
+.tools{display:flex;justify-content:flex-end;gap:.4rem;margin-top:.8rem}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:2rem;padding:.3rem .8rem;font-size:.85rem;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#f7efdc}
+.hidden{display:none!important}
+/* card */
+.scene{perspective:1200px;margin:1.2rem auto 0;width:min(86%,22rem);aspect-ratio:3/4.1}
+.card{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1rem;border:2px solid var(--ink);box-shadow:0 .6rem 1.4rem rgba(60,40,10,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2rem;background:#fbf4de}
+.face::before{content:"";position:absolute;inset:.55rem;border:1.5px solid var(--red);border-radius:.6rem;pointer-events:none}
+.front .big{font-size:5.5rem;font-weight:900;color:var(--red);line-height:1}
+.front p{margin:.8rem 0 0;color:var(--soft);font-size:.95rem}
+.back{transform:rotateY(180deg)}
+.back .han{font-size:2.6rem;font-weight:900;letter-spacing:.12em;margin:0}
+.back .hg{font-size:1.9rem;font-weight:900;margin:.2rem 0 .6rem;color:var(--red)}
+.back .mean{font-size:1rem;line-height:1.6;margin:0 0 .7rem}
+.back .say{font-size:.95rem;color:var(--soft);line-height:1.6;margin:0;border-top:1px dashed var(--line);padding-top:.7rem}
+.stamp{position:absolute;right:1.1rem;bottom:1.1rem;width:2rem;height:2rem;background:var(--red);color:#f8e9d8;font-size:.7rem;font-weight:900;line-height:1.1;padding:.2rem;border-radius:.2rem;transform:rotate(6deg)}
+.meters{margin-top:1rem}
+.m{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}
+.m b{width:3.2rem;font-size:.9rem}
+.bar{flex:1;height:.6rem;background:var(--paper2);border-radius:1rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .9s ease .5s}
+/* workout */
+.move h2,.panel h2{margin:.1rem 0 .3rem;font-size:1.25rem}
+.stepbox{text-align:center;padding:1rem .4rem}
+.stepno{font-size:.85rem;color:var(--soft)}
+.steptitle{font-size:1.5rem;font-weight:900;margin:.2rem 0}
+.stepdesc{font-size:1.05rem;line-height:1.65;margin:.2rem 0 1rem}
+.ring{position:relative;width:9rem;height:9rem;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--paper2)}
+.ring .fg{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900}
+.dots{display:flex;justify-content:center;gap:.5rem;margin:.9rem 0 0}
+.dots i{width:.7rem;height:.7rem;border-radius:50%;background:var(--paper2);border:1.5px solid var(--ink)}
+.dots i.on{background:var(--red);border-color:var(--red)}
+.safe{font-size:.8rem;color:var(--soft);line-height:1.6;margin-top:1.2rem;text-align:center}
+/* dogam */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.4rem,1fr));gap:.5rem;margin-top:.8rem}
+.cell{aspect-ratio:1;border:1.5px solid var(--ink);border-radius:.5rem;background:#fbf4de;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;text-align:center;line-height:1.2;padding:.2rem;color:var(--ink)}
+.cell.lock{background:var(--paper2);color:#9b917c;border-style:dashed;font-size:1.3rem}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,15,8,.75);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:9}
+.modal .box{background:var(--paper);border-radius:1rem;padding:1rem;max-width:26rem;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.modal img{width:100%;border-radius:.5rem;border:1.5px solid var(--ink)}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--ink);color:#f7efdc;padding:.6rem 1.1rem;border-radius:2rem;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10}
+.toast.on{opacity:1}
+.confetti{position:fixed;top:-1rem;width:.6rem;height:1rem;z-index:8;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.bar i{transition:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="seal" aria-hidden="true">四字<br>成語</div>
+  <h1>오늘의 사자성어</h1>
+  <p class="sub">생년월일과 이름 첫 글자를 넣으면<br>오늘 나를 응원하는 사자성어와 1분 동작이 나와요.</p>
+  <div class="tools">
+    <button class="chip" id="snd" aria-pressed="true">소리 켬</button>
+    <button class="chip" id="vib" aria-pressed="true">진동 켬</button>
+  </div>
+</header>
+
+<section id="start" class="panel">
+  <label for="birth">생년월일</label>
+  <input type="date" id="birth" min="1930-01-01" max="2026-12-31" value="">
+  <label for="ini" style="margin-top:.9rem">이름 첫 글자</label>
+  <input type="text" id="ini" maxlength="1" inputmode="text" autocomplete="off" placeholder="예: 가">
+  <p class="hint">입력한 정보는 이 기기 안에서 결과를 정하는 데만 쓰이고, 저장되거나 전송되지 않아요. 같은 날 같은 입력이면 같은 성어가 나와요. 재미로 보는 풀이이며 의학적 조언이 아니에요.</p>
+  <button class="btn red" id="draw">오늘의 성어 뽑기</button>
+  <div class="row"><button class="btn ghost" id="openDogam">성어 도감</button></div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-label="카드를 눌러 뒤집기">
+    <div class="face front"><div class="big">運</div><p>카드를 눌러 뒤집어 보세요</p></div>
+    <div class="face back" aria-live="polite">
+      <p class="han" id="rHan"></p><p class="hg" id="rHg"></p>
+      <p class="mean" id="rMean"></p><p class="say" id="rSay"></p>
+      <div class="stamp" aria-hidden="true">오늘<br>의 운</div>
+    </div>
+  </div></div>
+  <div id="after" class="hidden">
+    <div class="panel meters" aria-label="오늘의 기운">
+      <div class="m"><b>체력</b><div class="bar"><i id="b1"></i></div></div>
+      <div class="m"><b>마음</b><div class="bar"><i id="b2"></i></div></div>
+      <div class="m"><b>어울림</b><div class="bar"><i id="b3"></i></div></div>
+    </div>
+    <div class="panel move">
+      <h2>오늘의 1분 동작: <span id="mvName"></span></h2>
+      <div class="row" style="margin-top:.4rem">
+        <button class="chip" id="mStand" aria-pressed="true">서서</button>
+        <button class="chip" id="mSit" aria-pressed="false">앉아서</button>
+      </div>
+      <div class="stepbox" id="stepbox">
+        <div class="stepno" id="stepNo">1 / 3 단계 · 20초씩</div>
+        <div class="steptitle" id="stepTitle"></div>
+        <div class="stepdesc" id="stepDesc"></div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><span id="sec">20</span></div>
+        <div class="dots"><i id="d0"></i><i id="d1"></i><i id="d2"></i></div>
+      </div>
+      <button class="btn red" id="go">1분 동작 시작</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="save">결과 이미지 저장</button>
+      <button class="btn ghost" id="copy">문구 복사</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="openDogam2">성어 도감</button>
+      <button class="btn ghost" id="again">다시 입력</button>
+    </div>
+  </div>
+</section>
+
+<section id="dogam" class="panel hidden">
+  <h2>성어 도감 <small id="dgCount" style="font-weight:500;color:var(--soft)"></small></h2>
+  <p class="hint" style="margin:.2rem 0 0">뽑아서 만난 성어만 열려요. (이 기기에만 기록돼요)</p>
+  <div class="grid" id="grid"></div>
+  <div class="row"><button class="btn ghost" id="closeDogam">돌아가기</button></div>
+</section>
+
+<p class="safe">운동 중 통증, 어지러움, 숨참이 있으면 바로 멈추세요. 질환이 있거나 균형이 불안하면 전문가와 상의하고 보호자와 함께 하세요. 이 앱의 풀이는 재미용입니다.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- 데이터 ---------- */
+const CATS=['끈기','도전','함께','평온','균형','기세'];
+const RAW=`일취월장|日就月將|날마다 달마다 자라고 나아간다|오늘의 한 걸음이 내일의 기록이 돼요.|1
+우공이산|愚公移山|꾸준히 하면 큰 산도 옮긴다|작은 반복을 믿어 보세요.|0
+칠전팔기|七顚八起|일곱 번 넘어져도 여덟 번 일어난다|넘어짐도 기록의 일부예요.|1
+절차탁마|切磋琢磨|옥을 갈고 닦듯 끊임없이 닦는다|어제의 나와 조금만 겨뤄 보세요.|0
+대기만성|大器晩成|큰 그릇은 늦게 이루어진다|서두르지 않아도 괜찮아요.|3
+수적천석|水滴穿石|물방울이 돌을 뚫는다|작은 힘도 쌓이면 달라져요.|0
+백절불굴|百折不屈|백 번 꺾여도 굽히지 않는다|오늘도 딱 한 번 더.|1
+초지일관|初志一貫|처음 뜻을 끝까지 밀고 간다|시작한 마음을 떠올려 봐요.|0
+유비무환|有備無患|미리 준비하면 걱정이 없다|준비운동부터 천천히.|4
+호연지기|浩然之氣|넓고 큰 기운|가슴을 활짝 펴 보세요.|5
+동고동락|同苦同樂|괴로움도 즐거움도 함께한다|옆 사람에게 눈인사부터.|2
+이심전심|以心傳心|마음에서 마음으로 전한다|말없이도 통하는 팀워크예요.|2
+상부상조|相扶相助|서로서로 돕는다|오늘 한 사람에게 손을 내밀어요.|2
+불철주야|不撤晝夜|밤낮을 가리지 않고 힘쓴다|오늘은 쉬는 것도 실력이에요.|0
+전화위복|轉禍爲福|재앙이 바뀌어 복이 된다|아쉬운 순간이 배움이 돼요.|3
+새옹지마|塞翁之馬|좋고 나쁨은 알 수 없다|결과보다 과정을 봐요.|3
+온고지신|溫故知新|옛것을 익혀 새것을 안다|기본 동작을 다시 다듬어요.|4
+십시일반|十匙一飯|열 숟가락이 한 그릇이 된다|조금씩 모이면 큰 힘이 돼요.|2
+고진감래|苦盡甘來|고생 끝에 즐거움이 온다|땀 흘린 뒤 물 한 잔처럼요.|1
+자강불식|自彊不息|스스로 힘쓰며 쉬지 않는다|쉬어 가며 계속해요.|0
+파죽지세|破竹之勢|대나무를 쪼개는 기세|좋은 흐름을 타 보세요.|5
+일사천리|一瀉千里|물이 천 리를 단숨에 흐른다|막힘 없이 술술 가요.|5
+선공후사|先公後私|공적인 일을 먼저 한다|나보다 팀을 먼저 생각해요.|2
+역지사지|易地思之|처지를 바꾸어 생각한다|상대 입장에서 한 번 더.|2
+화이부동|和而不同|어울리되 휩쓸리지 않는다|나다움을 지키며 함께해요.|4
+일심동체|一心同體|한마음 한 몸|호흡을 맞춰 보세요.|2
+심기일전|心機一轉|마음을 완전히 새로 먹는다|오늘이 새 시작이에요.|1
+위풍당당|威風堂堂|위엄 있고 당당하다|어깨를 펴고 걸어요.|5
+용호상박|龍虎相搏|강한 둘이 맞붙는다|좋은 라이벌은 큰 힘이에요.|5
+사필귀정|事必歸正|모든 일은 반드시 바른길로 돌아간다|정직하게 최선을 다해요.|4
+정정당당|正正堂堂|태도가 바르고 떳떳하다|규칙을 지키는 멋진 선수예요.|4
+권토중래|捲土重來|한 번 졌다가 다시 힘을 모아 온다|다시 시작해도 늦지 않아요.|1
+와신상담|臥薪嘗膽|목표를 위해 괴로움을 참는다|목표를 떠올려 봐요.|0
+타산지석|他山之石|남의 허물도 나의 거울이 된다|다른 선수에게서도 배워요.|4
+괄목상대|刮目相對|눈을 비비고 볼 만큼 달라졌다|조금씩 늘고 있어요.|1
+선견지명|先見之明|앞일을 내다보는 지혜|오늘의 준비가 내일을 지켜요.|4
+주경야독|晝耕夜讀|낮에는 일하고 밤에는 공부한다|바쁜 날에도 짬 운동!|0
+마부작침|磨斧作針|도끼를 갈아 바늘을 만든다|끈기가 답이에요.|0
+개과천선|改過遷善|잘못을 고쳐 착해진다|자세를 고치면 몸이 편해요.|4
+청출어람|靑出於藍|제자가 스승보다 낫다|배운 것을 나눠 봐요.|2
+동분서주|東奔西走|이리저리 바쁘게 뛴다|잠깐 멈춰 숨 쉬어요.|3
+신출귀몰|神出鬼沒|나타났다 사라지는 재빠름|민첩하게 한 걸음.|5
+명불허전|名不虛傳|이름난 데는 까닭이 있다|기본기가 빛나는 날이에요.|4
+백전백승|百戰百勝|싸울 때마다 이긴다|이기고 지기보다 즐겁게!|5
+호시우보|虎視牛步|호랑이처럼 보고 소처럼 걷는다|날카롭게 보고 차분하게 가요.|3
+금상첨화|錦上添花|좋은 일에 좋은 일이 더해진다|좋은 날에 운동 하나 더.|3
+점입가경|漸入佳境|갈수록 재미가 깊어진다|할수록 재밌어져요.|1
+안분지족|安分知足|분수를 알고 만족한다|오늘 한 만큼이면 충분해요.|3
+다다익선|多多益善|많을수록 좋다|웃음은 많을수록 좋아요.|2
+청풍명월|淸風明月|맑은 바람과 밝은 달|가볍게 산책해 볼까요?|3
+우보천리|牛步千里|소걸음으로 천 리를 간다|느려도 멀리 가요.|0
+환골탈태|換骨奪胎|몰라보게 달라진다|꾸준함이 변화를 만들어요.|1
+극기복례|克己復禮|자신을 이기고 예를 지킨다|나와의 약속을 지켜요.|0
+인자무적|仁者無敵|어진 사람에게는 적이 없다|다정함이 가장 강해요.|2
+일일삼성|一日三省|하루에 세 번 돌아본다|몸 상태를 살펴보세요.|3
+학수고대|鶴首苦待|학의 목처럼 간절히 기다린다|경기 날을 기다리는 설렘!|3
+대동단결|大同團結|크게 하나로 뭉친다|팀 응원 구호처럼 힘차게.|2
+산전수전|山戰水戰|온갖 어려움을 다 겪었다|경험은 몸이 기억해요.|1`;
+const IDI=RAW.split('\n').map((l,i)=>{const p=l.split('|');return{id:i,hg:p[0],han:p[1],mean:p[2],say:p[3],cat:+p[4]}});
+/* [이름, 서서(3단계), 앉아서(없으면 같은 안내)] */
+const MV={
+0:[['물방울 앉았다 일어나기',[['숨 고르기','발을 어깨너비로 벌리고 코로 마시고 입으로 내쉬어요.'],['천천히 앉기','무릎을 편한 만큼만 굽혔다 천천히 펴요.'],['한 번 더 느리게','같은 동작을 더 느리게, 숨은 멈추지 않아요.']],[['허리 펴기','의자 끝에 앉아 허리를 곧게 세워요.'],['무릎 펴기','한쪽 무릎을 천천히 펴고 내려요. 번갈아 해요.'],['더 느리게','같은 동작을 아주 천천히 이어요.']]],
+['소걸음 걷기',[['천천히 제자리 걷기','발바닥 전체로 땅을 느끼며 걸어요.'],['무릎 조금 더 올리기','편한 높이까지 무릎을 올려요.'],['팔도 함께','팔을 크게 흔들며 같은 속도로 걸어요.']],[['앉아서 걷기','의자에 앉아 발을 번갈아 들어요.'],['조금 더 높이','무릎을 조금 더 높이 들어요.'],['팔도 함께','팔도 같이 흔들어요.']]]],
+1:[['일어서는 연습',[['팔 풀기','양팔을 크게 돌려요.'],['벽 밀기','벽에 손을 대고 팔을 굽혔다 펴요.'],['발끝 서기','뒤꿈치를 들었다 내려요. 의자를 잡아도 좋아요.']],[['어깨 돌리기','어깨를 뒤로 크게 돌려요.'],['책상 누르기','책상을 손으로 눌렀다 힘을 빼요.'],['발끝 올리기','앉은 채 발끝을 들었다 내려요.']]],
+['다시 일어나 박수',[['팔 쭉','양팔을 위로 쭉 뻗어요.'],['옆으로 한 걸음','좌우로 한 걸음씩 오가요.'],['힘차게 박수','리듬을 맞춰 손뼉을 쳐요.']],[['팔 쭉','앉은 채 양팔을 위로 뻗어요.'],['상체 옆으로','상체를 천천히 좌우로 기울여요.'],['힘차게 박수','리듬을 맞춰 손뼉을 쳐요.']]]],
+2:[['거울 동작 놀이',[['마주 보기','짝과 마주 서서 눈인사해요. 혼자라면 거울을 봐요.'],['거울처럼 따라 하기','한 사람이 천천히 팔을 움직이면 따라 해요.'],['역할 바꾸기','이번엔 반대로 이끌어요.']],null],
+['함께 박자 맞추기',[['박자 정하기','같은 박자로 무릎을 가볍게 쳐요.'],['손뼉 이어치기','한 명씩 이어서 손뼉을 쳐요.'],['다 같이 하나','모두 같은 박자로 마무리해요.']],null]],
+3:[['구름 호흡',[['어깨 내리기','어깨의 힘을 빼고 눈을 부드럽게 해요.'],['4초 마시고 6초 내쉬기','코로 마시고 입으로 길게 내쉬어요.'],['목 천천히 기울이기','목을 좌우로 천천히 기울여요.']],null],
+['달빛 스트레칭',[['팔 위로','깍지를 끼고 위로 쭉 뻗어요.'],['옆구리 늘리기','상체를 좌우로 천천히 기울여요.'],['손목 발목 풀기','손목과 발목을 돌려 풀어요.']],null]],
+4:[['저울 서기',[['두 발 균형','두 발로 서서 시선을 한 곳에 둬요.'],['한 발 들기','의자를 잡고 한 발을 살짝 들어요.'],['반대 발','반대쪽도 같은 방법으로 해요.']],[['자세 바르게','엉덩이를 의자 깊이 넣고 앉아요.'],['한쪽 발 들기','발을 바닥에서 살짝 들어요.'],['반대쪽','반대 발도 해요.']]],
+['옆으로 한 걸음',[['가슴 펴기','어깨를 뒤로 모아요.'],['좌우 한 걸음','옆으로 한 걸음씩 천천히 오가요.'],['팔 벌려 멈추기','팔을 옆으로 펴고 균형을 잡아요.']],[['가슴 펴기','어깨를 뒤로 모아요.'],['좌우 체중 이동','엉덩이를 살짝 옮기며 몸을 기울여요.'],['팔 벌리기','팔을 옆으로 펴고 멈춰요.']]]],
+5:[['승리의 팔 흔들기',[['팔 크게 흔들기','양팔을 앞뒤로 크게 흔들어요.'],['빠르게 걷듯 움직이기','조금 빠르게 제자리 걷기를 해요.'],['어깨 펴고 숨 고르기','양팔을 올리고 크게 숨을 쉬어요.']],[['팔 앞뒤','앉아서 팔을 크게 흔들어요.'],['발 빠르게 두드리기','발을 번갈아 빠르게 두드려요.'],['양팔 올리기','양팔을 올리고 크게 숨을 쉬어요.']]],
+['그림자 주먹',[['주먹 앞으로','주먹을 번갈아 천천히 뻗어요. 닿는 물건이 없게 해요.'],['조금 더 빠르게','리듬을 조금 올려요.'],['어깨 힘 빼기','팔을 털며 마무리해요.']],null]]
+};
+const STEP_SEC=location.hash==='#fast'?2:20;
+
+/* ---------- 도우미 ---------- */
+const $=id=>document.getElementById(id);
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let sndOn=true,vibOn=true,ac=null;
+function tone(f,d,t='sine',v=.12,delay=0){if(!sndOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime+delay);g.gain.linearRampToValueAtTime(v,ac.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+delay+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+delay);o.stop(ac.currentTime+delay+d+.05)}catch(e){}}
+const sfx={flip(){tone(220,.18,'triangle',.15);tone(330,.25,'triangle',.1,.12)},tick(){tone(880,.08,'square',.05)},step(){tone(523,.18,'sine',.15);tone(659,.25,'sine',.12,.12)},done(){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'sine',.14,i*.14))}};
+function vib(p){if(vibOn&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function show(id){['start','result','dogam'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+$('snd').onclick=e=>{sndOn=!sndOn;e.target.setAttribute('aria-pressed',sndOn);e.target.textContent=sndOn?'소리 켬':'소리 끔'};
+$('vib').onclick=e=>{vibOn=!vibOn;e.target.setAttribute('aria-pressed',vibOn);e.target.textContent=vibOn?'진동 켬':'진동 끔'};
+
+/* ---------- 결과 ---------- */
+let cur=null,sit=false,timer=null;
+function compute(birth,ini){
+  const key=todayStr()+'|'+birth+'|'+ini;
+  const h=fnv(key);
+  const idi=IDI[h%IDI.length];
+  const mvs=MV[idi.cat];const mv=mvs[fnv(key+'m')%mvs.length];
+  return{idi,mv,key,m:[1+fnv(key+'a')%5,1+fnv(key+'b')%5,1+fnv(key+'c')%5]};
+}
+$('draw').onclick=()=>{
+  const b=$('birth').value,i=$('ini').value.trim();
+  if(!b||!i){toast('생년월일과 이름 첫 글자를 넣어 주세요');(!b?$('birth'):$('ini')).focus();return}
+  cur=compute(b,i);
+  resetMove();
+  $('card').classList.remove('flip');$('after').classList.add('hidden');
+  ['b1','b2','b3'].forEach(x=>$(x).style.width='0');
+  $('rHan').textContent=cur.idi.han;$('rHg').textContent=cur.idi.hg;$('rMean').textContent=cur.idi.mean;$('rSay').textContent=cur.idi.say;
+  $('mvName').textContent=cur.mv[0];
+  show('result');sfx.tick();vib(20);
+  $('card').focus();
+};
+function flip(){
+  if($('card').classList.contains('flip'))return;
+  $('card').classList.add('flip');sfx.flip();vib([30,40,30]);
+  setTimeout(()=>{$('after').classList.remove('hidden');
+    [['b1',0],['b2',1],['b3',2]].forEach(([id,k])=>$(id).style.width=(cur.m[k]*20)+'%');
+    collect(cur.idi.id);confetti();
+    $('after').scrollIntoView({behavior:'smooth',block:'start'});
+  },900);
+}
+$('card').onclick=flip;
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#c33a2b','#1d1a16','#d9a441','#7a8f5a'];for(let i=0;i<26;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%4];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+
+/* ---------- 1분 동작 ---------- */
+function steps(){const a=cur.mv[1],b=cur.mv[2];return sit?(b||a.map((s,i)=>i===0?[s[0],'앉아서 해도 좋아요. '+s[1]]:s)):a}
+function paint(i){const s=steps()[i];$('stepNo').textContent=(i+1)+' / 3 단계 · '+STEP_SEC+'초씩';$('stepTitle').textContent=s[0];$('stepDesc').textContent=s[1];[0,1,2].forEach(k=>$('d'+k).classList.toggle('on',k<=i))}
+function resetMove(){clearInterval(timer);timer=null;$('go').disabled=false;$('go').textContent='1분 동작 시작';$('sec').textContent=STEP_SEC;$('fg').style.strokeDashoffset=0;if(cur){paint(0);[1,2].forEach(k=>$('d'+k).classList.remove('on'))}}
+function setSit(v){sit=v;$('mSit').setAttribute('aria-pressed',v);$('mStand').setAttribute('aria-pressed',!v);resetMove()}
+$('mStand').onclick=()=>setSit(false);$('mSit').onclick=()=>setSit(true);
+$('go').onclick=()=>{
+  if(timer)return;$('go').disabled=true;$('go').textContent='진행 중…';sfx.step();vib(40);
+  let step=0,end=Date.now()+STEP_SEC*1000,lastSec=-1;paint(0);
+  timer=setInterval(()=>{
+    const left=Math.max(0,(end-Date.now())/1000);
+    const s=Math.ceil(left);$('sec').textContent=s;
+    $('fg').style.strokeDashoffset=276.5*(1-left/STEP_SEC);
+    if(s!==lastSec&&s<=3&&s>0){sfx.tick();lastSec=s}
+    if(left<=0){
+      step++;
+      if(step>=3){clearInterval(timer);timer=null;$('sec').textContent='✓';$('go').disabled=false;$('go').textContent='한 번 더 하기';$('stepTitle').textContent='잘했어요!';$('stepDesc').textContent='「'+cur.idi.hg+'」의 기운으로 오늘 1분을 움직였어요.';sfx.done();vib([80,60,80,60,160]);confetti();return}
+      end=Date.now()+STEP_SEC*1000;paint(step);sfx.step();vib(40);$('fg').style.strokeDashoffset=0;
+    }
+  },200);
+};
+$('again').onclick=()=>{resetMove();show('start')};
+
+/* ---------- 도감 ---------- */
+function getBook(){try{return JSON.parse(localStorage.getItem('sj_book')||'[]')}catch(e){return[]}}
+let mem=[];
+function collect(id){const b=getBook().concat(mem);if(!b.includes(id)){mem.push(id);try{localStorage.setItem('sj_book',JSON.stringify(getBook().concat([id])))}catch(e){}}}
+function renderBook(){const b=new Set(getBook().concat(mem));$('dgCount').textContent=b.size+' / '+IDI.length;
+  $('grid').innerHTML='';IDI.forEach(x=>{const d=document.createElement('div');d.className='cell'+(b.has(x.id)?'':' lock');d.textContent=b.has(x.id)?x.hg:'?';if(b.has(x.id)){d.title=x.han+' · '+x.mean;d.onclick=()=>toast(x.han+' · '+x.mean)}$('grid').appendChild(d)})}
+let back='start';
+function openBook(){back=$('result').classList.contains('hidden')?'start':'result';renderBook();show('dogam')}
+$('openDogam').onclick=openBook;$('openDogam2').onclick=openBook;$('closeDogam').onclick=()=>show(back);
+
+/* ---------- 문구 복사 ---------- */
+function shareText(){return `오늘의 사자성어는 「${cur.idi.hg}(${cur.idi.han})」!\n${cur.idi.mean}\n"${cur.idi.say}"\n오늘의 1분 동작: ${cur.mv[0]}`}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast('문구를 복사했어요')}catch(e){toast('복사가 막혀 있어요. 길게 눌러 복사해 주세요')}};
+
+/* ---------- 이미지 저장 ---------- */
+function wrap(ctx,text,x,y,w,lh){let line='',yy=y;for(const ch of text){const t=line+ch;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line=t}ctx.fillText(line,x,yy);return yy}
+async function makeImage(){
+  try{await document.fonts.load('900 100px "Noto Serif KR"');await document.fonts.load('500 40px "Noto Serif KR"')}catch(e){}
+  const S=1080,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+  g.fillStyle='#f3ead3';g.fillRect(0,0,S,S);
+  for(let i=0;i<2600;i++){g.fillStyle='rgba(120,95,55,'+(Math.random()*.06)+')';g.fillRect(Math.random()*S,Math.random()*S,2,2)}
+  g.strokeStyle='#1d1a16';g.lineWidth=6;g.strokeRect(40,40,S-80,S-80);
+  g.strokeStyle='#c33a2b';g.lineWidth=3;g.strokeRect(64,64,S-128,S-128);
+  const F='"Noto Serif KR","Nanum Myeongjo",serif';g.textAlign='center';
+  g.fillStyle='#5a5246';g.font='500 36px '+F;g.fillText('오늘의 사자성어 · '+todayStr(),S/2,150);
+  g.fillStyle='#1d1a16';g.font='900 190px '+F;g.fillText(cur.idi.han,S/2,370);
+  g.fillStyle='#c33a2b';g.font='900 120px '+F;g.fillText(cur.idi.hg,S/2,520);
+  g.fillStyle='#1d1a16';g.font='500 44px '+F;let y=wrap(g,cur.idi.mean,S/2,615,780,62);
+  g.fillStyle='#5a5246';g.font='500 38px '+F;y=wrap(g,'“'+cur.idi.say+'”',S/2,y+80,780,56);
+  g.strokeStyle='#cdbf9c';g.lineWidth=2;g.setLineDash([10,10]);g.beginPath();g.moveTo(180,830);g.lineTo(S-180,830);g.stroke();g.setLineDash([]);
+  g.fillStyle='#1d1a16';g.font='700 44px '+F;g.fillText('오늘의 1분 동작 · '+cur.mv[0],S/2,905);
+  g.fillStyle='#5a5246';g.font='500 30px '+F;g.fillText('재미로 보는 풀이예요. 통증이 있으면 바로 멈추세요.',S/2,975);
+  g.save();g.translate(880,150);g.rotate(.1);g.fillStyle='#c33a2b';g.fillRect(-45,-45,90,90);g.fillStyle='#f8e9d8';g.font='900 30px '+F;g.fillText('四字',0,-4);g.fillText('成語',0,28);g.restore();
+  return c.toDataURL('image/png');
+}
+$('save').onclick=async()=>{
+  const url=await makeImage();
+  const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><img alt="오늘의 사자성어 결과 이미지"><p class="hint">이미지를 길게 눌러 저장하거나, 아래 버튼을 눌러요.</p><a class="btn red" download="오늘의-사자성어.png" style="display:block;text-decoration:none;text-align:center">이미지 내려받기</a><button class="btn ghost" style="margin-top:.6rem">닫기</button></div>';
+  m.querySelector('img').src=url;m.querySelector('a').href=url;
+  m.querySelector('button').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+  document.body.appendChild(m);m.querySelector('button').focus();
+};
+</script>
+</body>
+</html>
