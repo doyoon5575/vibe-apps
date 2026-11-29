@@ -34,6 +34,43 @@ window.DOYOON_CATALOG = {
         "전광판",
         "약도",
         "운영"
+      ],
+      "thumb": "thumbs/d03.jpg"
+    },
+    {
+      "id": "forest",
+      "code": "LAB-FOREST",
+      "title": "체육성장숲 (PE Growth Forest)",
+      "category": "literacy",
+      "categoryLabel": "움직임·신체이해력",
+      "featured": false,
+      "topPick": true,
+      "badge": "3D 시그니처",
+      "status": "live",
+      "date": "2026-11-13",
+      "updated": "2026-11-29",
+      "url": "https://forest.doyoonlab.xyz/",
+      "icon": "forest",
+      "thumb": "thumbs/forest.jpg",
+      "problem": "학생들의 꾸준한 움직임 성장 과정을 숫자가 아닌 살아 숨 쉬는 3D 나무와 보태니컬 숲으로 시각화합니다.",
+      "summary": "실시간 성장평가, 교사 대시보드(빠른 평가 바텀시트), 학생별 3D·보태니컬 성장 나무를 결합한 시그니처 웹앱입니다.",
+      "features": [
+        "Three.js 3D 성장 나무 및 보태니컬 캔버스 실시간 성장 시각화",
+        "요일·교시 자동 추정 학급 바로가기 & 교사 빠른 평가 바텀시트",
+        "학생별 대시보드·성장 배지 및 학급 시간표 관리 지원"
+      ],
+      "changelog": [
+        "2026-11-29: forest.doyoonlab.xyz 프로덕션 배포 및 도윤랩 허브 연결",
+        "2026-11-13: 3D 나무 및 보태니컬 성장 엔진 구현"
+      ],
+      "researchId": "r03",
+      "researchNote": "경쟁 순위 대신 개인의 성장 과정을 시각적 메타포(자라는 숲)로 돌려주면 피지컬 리터러시의 내적 동기가 크게 향상됩니다.",
+      "tags": [
+        "성장숲",
+        "3D시각화",
+        "성장평가",
+        "보태니컬",
+        "피지컬리터러시"
       ]
     },
     {
@@ -69,7 +106,8 @@ window.DOYOON_CATALOG = {
         "고대비",
         "교실TV",
         "시각지원"
-      ]
+      ],
+      "thumb": "thumbs/u01.jpg"
     },
     {
       "id": "u02",
@@ -78,7 +116,7 @@ window.DOYOON_CATALOG = {
       "category": "inclusive",
       "categoryLabel": "함께하는 활동",
       "featured": false,
-      "topPick": true,
+      "topPick": false,
       "badge": "추천",
       "status": "live",
       "date": "2026-11-29",
@@ -104,7 +142,8 @@ window.DOYOON_CATALOG = {
         "STEP",
         "협동",
         "고대비"
-      ]
+      ],
+      "thumb": "thumbs/u02.jpg"
     },
     {
       "id": "u04",
@@ -138,7 +177,8 @@ window.DOYOON_CATALOG = {
         "8유형도감",
         "카드저장",
         "자가탐색"
-      ]
+      ],
+      "thumb": "thumbs/u04.jpg"
     },
     {
       "id": "u05",
@@ -172,7 +212,8 @@ window.DOYOON_CATALOG = {
         "호흡",
         "과학탐구",
         "보고서"
-      ]
+      ],
+      "thumb": "thumbs/u05.jpg"
     },
     {
       "id": "u06",
@@ -206,7 +247,8 @@ window.DOYOON_CATALOG = {
         "번호기반",
         "교실TV",
         "개인정보보호"
-      ]
+      ],
+      "thumb": "thumbs/u06.jpg"
     },
     {
       "id": "u07",
@@ -240,7 +282,8 @@ window.DOYOON_CATALOG = {
         "풀리그",
         "행사운영",
         "학급리그"
-      ]
+      ],
+      "thumb": "thumbs/u07.jpg"
     },
     {
       "id": "u08",
@@ -274,7 +317,8 @@ window.DOYOON_CATALOG = {
         "그림카드",
         "전환지원",
         "UDL"
-      ]
+      ],
+      "thumb": "thumbs/u08.jpg"
     },
     {
       "id": "u09",
@@ -308,7 +352,8 @@ window.DOYOON_CATALOG = {
         "체크인",
         "정서지원",
         "비저장"
-      ]
+      ],
+      "thumb": "thumbs/u09.jpg"
     },
     {
       "id": "u10",
@@ -342,7 +387,8 @@ window.DOYOON_CATALOG = {
         "수학수업",
         "천천히모드",
         "교실TV"
-      ]
+      ],
+      "thumb": "thumbs/u10.jpg"
     },
     {
       "id": "u11",
@@ -376,7 +422,8 @@ window.DOYOON_CATALOG = {
         "음성호출",
         "단축키",
         "행사진행"
-      ]
+      ],
+      "thumb": "thumbs/u11.jpg"
     },
     {
       "id": "u12",
@@ -410,7 +457,8 @@ window.DOYOON_CATALOG = {
         "시니어",
         "디지털리터러시",
         "음성안내"
-      ]
+      ],
+      "thumb": "thumbs/u12.jpg"
     },
     {
       "id": "u13",
@@ -444,7 +492,8 @@ window.DOYOON_CATALOG = {
         "낙상예방",
         "건강상식",
         "음성지원"
-      ]
+      ],
+      "thumb": "thumbs/u13.jpg"
     },
     {
       "id": "u03",
@@ -479,7 +528,8 @@ window.DOYOON_CATALOG = {
         "건강",
         "음성안내",
         "3분루틴"
-      ]
+      ],
+      "thumb": "thumbs/u03.jpg"
     },
     {
       "id": "d01",
@@ -514,7 +564,8 @@ window.DOYOON_CATALOG = {
         "아침조회",
         "1분동작",
         "카드뽑기"
-      ]
+      ],
+      "thumb": "thumbs/d01.jpg"
     },
     {
       "id": "d02",
@@ -548,7 +599,8 @@ window.DOYOON_CATALOG = {
         "천천히모드",
         "숨고르기",
         "연습"
-      ]
+      ],
+      "thumb": "thumbs/d02.jpg"
     }
   ],
   "research": [

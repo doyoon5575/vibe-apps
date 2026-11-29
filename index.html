@@ -239,17 +239,31 @@ body.hc .op-card{background:var(--card);border:1px solid var(--line2)}
 
 
 .top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.top-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:250px}
+.top-card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;display:flex;flex-direction:column;justify-content:space-between}
 .top-card:hover,.top-card:focus-visible{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:var(--line2);outline:none}
-.top-head{display:flex;align-items:center;justify-content:space-between}
-.top-rank{font-size:44px;font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--line2);transition:color .3s}
-.top-card:hover .top-rank{color:var(--acc)}
-.top-card h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.top-card p{margin:0;font-size:14.5px;color:var(--sub)}
-.top-foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--mute);padding-top:16px;border-top:1px solid var(--line)}
+.top-body{padding:18px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:14px}
+.top-rank-badge{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:10px;background:rgba(11,13,18,.84);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.top-card h3{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.top-card p{margin:0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.top-foot{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
 .top-foot b{color:var(--ink);font-weight:750;display:flex;align-items:center;gap:6px}
 .top-foot b i{font-style:normal;transition:transform .25s var(--ease)}
 .top-card:hover .top-foot b i{transform:translateX(4px)}
+
+/* App Thumbnail Preview (16:10) */
+.thumb-wrap{position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s var(--ease)}
+.app-card:hover .thumb-wrap img,.top-card:hover .thumb-wrap img{transform:scale(1.045)}
+.thumb-badges{position:absolute;inset:12px 12px auto 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.t-cat{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(11,13,18,.12)}
+.t-badge{font-size:11px;font-weight:850;padding:4px 9px;border-radius:999px;background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(61,90,254,.3)}
+.t-badge.new{background:#14B8A6}
+.t-badge.star{background:#0B0D12}
+body.hc .t-cat{background:rgba(15,20,30,.92);color:#fff;border:1px solid var(--line2)}
+.modal-thumb{width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:12px 0 16px;background:var(--bg2)}
+.modal-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.feat-thumb{width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-1);background:var(--card);margin-top:8px}
+.feat-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 
 
 .cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;padding:6px;background:var(--bg2);border-radius:18px;width:fit-content;max-width:100%}
@@ -260,20 +274,18 @@ body.hc .op-card{background:var(--card);border:1px solid var(--line2)}
 .cat-btn[aria-pressed="true"] .cnt{background:var(--acc);color:#fff}
 .result-count{font-size:14px;font-weight:700;color:var(--sub);padding:8px 14px;border-radius:999px;background:var(--bg2)}
 
-.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.app-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;animation:cardIn .5s var(--ease) both}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
+.app-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;animation:cardIn .5s var(--ease) both}
 .app-card:hover,.app-card:focus-visible{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:var(--line2);outline:none}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:18px}
-.cat-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg2);color:var(--sub)}
-.badge-pill{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--acc-soft);color:var(--acc);letter-spacing:.02em}
-.app-card h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.03em}
-.app-problem{margin:0 0 16px;font-size:14.5px;color:var(--sub);line-height:1.65}
-.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.card-tags span{font-size:12px;color:var(--mute);font-weight:600}
-.card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);font-weight:600}
+.card-body{padding:18px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.app-card h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.app-problem{margin:0 0 12px;font-size:13.8px;color:var(--sub);line-height:1.58;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.card-tags span{font-size:11.5px;color:var(--mute);font-weight:600}
+.card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:600}
 .card-meta strong{color:var(--ink);font-weight:750;display:flex;align-items:center;gap:8px}
-.card-meta .go{width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;transition:all .3s var(--ease)}
+.card-meta .go{width:28px;height:28px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;transition:all .3s var(--ease)}
 .app-card:hover .go{background:var(--ink);color:#fff;transform:rotate(-45deg)}
 .empty{text-align:center;padding:56px 16px;background:var(--bg2);border-radius:24px;color:var(--sub)}
 
@@ -649,6 +661,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:48px 0 56px;font
       <span style="font-size:12.5px;color:var(--mute)" id="mDate"></span>
     </div>
     <h3 id="mTitle"></h3>
+    <div class="modal-thumb" id="mThumbWrap" hidden><img id="mThumb" alt=""></div>
     <div class="modal-problem" id="mProblem"></div>
     <p id="mSummary" style="margin:0 0 14px;font-size:15px;color:var(--sub)"></p>
     <strong style="font-size:14px">주요 기능</strong>
@@ -701,6 +714,7 @@ const ICONS = {
   sound:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
   kiosk:'<rect x="5" y="2" width="14" height="16" rx="2"/><path d="M9 6h6M9 10h6M12 18v4M8 22h8"/>',
   quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r=".7"/>',
+  forest:'<path d="M12 2L6 10h4l-3 6h10l-3-6h4L12 2z"/><path d="M12 16v6M9 22h6"/>',
   _default:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>'
 };
 function iconSvg(name){
@@ -747,6 +761,13 @@ async function loadData(){
   renderAll();
 }
 
+function badgeClass(b){
+  if(!b) return '';
+  if(b === 'NEW') return ' new';
+  if(b.includes('대표') || b.includes('3D')) return ' star';
+  return '';
+}
+
 function renderFeatured(){
   const feat = APPS.find(a=>a.featured) || APPS[0];
   if(!feat) return;
@@ -756,6 +777,7 @@ function renderFeatured(){
       <h2>${esc(feat.title)}</h2>
       <p>${esc(feat.problem)} ${esc(feat.summary)}</p>
       <ul class="feat-list">${(feat.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      ${feat.thumb ? `<div class="feat-thumb"><img src="${esc(feat.thumb)}" alt="${esc(feat.title)} 미리보기" loading="eager"></div>` : ''}
     </div>
     <div class="feat-bottom">
       <div class="btn-row">
@@ -771,17 +793,19 @@ function renderTop(){
   const picks = APPS.filter(a=>a.topPick).slice(0,3);
   $('topGrid').innerHTML = picks.map((a,i)=>`
     <article class="top-card spot reveal ${i?'reveal-d'+i:''}" tabindex="0" onclick="openModal('${esc(a.id)}')" onkeydown="if(event.key==='Enter')openModal('${esc(a.id)}')">
-      <div>
-        <div class="top-head" style="margin-bottom:20px">
-          <span class="app-ico c-${esc(a.category)}">${iconSvg(a.icon)}</span>
-          <span class="top-rank">0${i+1}</span>
-        </div>
-        <h3>${esc(a.title)}</h3>
-        <p>${esc(a.problem)}</p>
+      <div class="thumb-wrap">
+        ${a.thumb ? `<img src="${esc(a.thumb)}" alt="${esc(a.title)} 미리보기" loading="lazy">` : ''}
+        <span class="top-rank-badge">${i+1}</span>
       </div>
-      <div class="top-foot">
-        <span>${esc(a.categoryLabel)}</span>
-        <b>소개 보기 <i>→</i></b>
+      <div class="top-body">
+        <div>
+          <h3>${esc(a.title)}</h3>
+          <p>${esc(a.problem)}</p>
+        </div>
+        <div class="top-foot">
+          <span>${esc(a.categoryLabel)}</span>
+          <b>소개 보기 <i>→</i></b>
+        </div>
       </div>
     </article>
   `).join('');
@@ -806,19 +830,24 @@ function renderApps(){
   $('resultCount').textContent = `${filtered.length}개 표시 중`;
   $('emptyState').hidden = filtered.length > 0;
   $('appsGrid').innerHTML = filtered.map((a,i)=>`
-    <article class="app-card spot" style="animation-delay:${Math.min(i,8)*60}ms" tabindex="0" onclick="openModal('${esc(a.id)}')" onkeydown="if(event.key==='Enter')openModal('${esc(a.id)}')">
-      <div>
-        <div class="card-top">
-          <span class="app-ico c-${esc(a.category)}">${iconSvg(a.icon)}</span>
-          ${a.badge ? `<span class="badge-pill">${esc(a.badge)}</span>` : ''}
+    <article class="app-card spot" style="animation-delay:${Math.min(i,8)*45}ms" tabindex="0" onclick="openModal('${esc(a.id)}')" onkeydown="if(event.key==='Enter')openModal('${esc(a.id)}')">
+      <div class="thumb-wrap">
+        ${a.thumb ? `<img src="${esc(a.thumb)}" alt="${esc(a.title)} 미리보기" loading="lazy">` : ''}
+        <div class="thumb-badges">
+          <span class="t-cat">${esc(a.categoryLabel)}</span>
+          ${a.badge ? `<span class="t-badge${badgeClass(a.badge)}">${esc(a.badge)}</span>` : ''}
         </div>
-        <h3>${esc(a.title)}</h3>
-        <p class="app-problem">${esc(a.problem)}</p>
-        <div class="card-tags">${(a.tags||[]).slice(0,4).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
       </div>
-      <div class="card-meta">
-        <span><span class="cat-pill">${esc(a.categoryLabel)}</span>&nbsp; ${esc(a.code)}</span>
-        <strong><span class="go">${ARROW}</span></strong>
+      <div class="card-body">
+        <div>
+          <h3>${esc(a.title)}</h3>
+          <p class="app-problem">${esc(a.problem)}</p>
+          <div class="card-tags">${(a.tags||[]).slice(0,3).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="card-meta">
+          <span>${esc(a.code)} · ${esc(a.updated)}</span>
+          <strong><span class="go">${ARROW}</span></strong>
+        </div>
       </div>
     </article>
   `).join('');
@@ -874,6 +903,13 @@ window.openModal = function(id){
   $('mCode').textContent = app.code;
   $('mDate').textContent = `최근 업데이트 ${app.updated}`;
   $('mTitle').textContent = app.title;
+  if(app.thumb){
+    $('mThumb').src = app.thumb;
+    $('mThumb').alt = `${app.title} 화면 미리보기`;
+    $('mThumbWrap').hidden = false;
+  } else {
+    $('mThumbWrap').hidden = true;
+  }
   $('mProblem').textContent = app.problem;
   $('mSummary').textContent = app.summary;
   $('mFeatures').innerHTML = (app.features||[]).map(f=>`<li>${esc(f)}</li>`).join('');
