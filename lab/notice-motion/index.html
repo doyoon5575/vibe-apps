@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안내문 쇼츠 프롬프트</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 빈칸만 채우면 끝나는 친절한 제작 도우미
+   IDEA: 학교 게시판에 붙이는 알림장 → 세로 화면 한 장
+   PICTURE: 오른쪽에 9:16 휴대폰 미리보기, 입력하는 대로 바뀜
+   COLOUR/TYPE: 흰 바탕, 먹색 글자, 스타일마다 바뀌는 미리보기 색 / Gothic A1
+   LAYOUT: 왼쪽 빈칸 양식, 오른쪽 미리보기+완성 프롬프트 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--soft:light-dark(#f3f3f1,#1c1e22);--ink:light-dark(#151515,#ededea);--mute:light-dark(#62625e,#a5a5a0);--line:light-dark(#e1e1dc,#2e3036);--acc:#1b5cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:26px max(4vw,14px) 40px}
+h1{font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px;max-width:66ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:26px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--soft);border-radius:16px;padding:18px}
+label{display:block;font-weight:700;margin:14px 0 6px}label:first-child{margin-top:0}
+small{color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#styles button{min-height:64px;border-radius:12px;border:2px solid transparent;color:#fff;font:700 15px/1.3 inherit;font-family:inherit;text-align:left;padding:10px;cursor:pointer}
+#styles button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg) inset}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.side{position:sticky;top:14px}
+.phone{width:min(100%,260px);aspect-ratio:9/16;margin:0 auto 16px;border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.25);overflow:hidden;transition:background .3s}
+.phone.wide{width:100%;aspect-ratio:16/9;padding:16px 20px;border-radius:18px}
+.phone .tg{font-size:12px;font-weight:700;opacity:.8}
+.phone .tt{font-weight:900;font-size:26px;line-height:1.1;margin:6px 0;word-break:keep-all}
+.phone.wide .tt{font-size:22px}
+.phone ol{margin:0;padding-left:1.2em;font-weight:700;font-size:14px}
+.phone .end{font-weight:900;font-size:15px}
+pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;font:14px/1.6 inherit;font-family:inherit;max-height:360px;overflow:auto;margin:0}
+.bar{display:flex;gap:8px;margin:10px 0}
+.bar button{flex:1;min-height:46px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.bar button.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+#msg{min-height:1.4em;color:var(--acc);font-weight:700;margin:0}
+.how{margin-top:28px;max-width:72ch}
+.how h2{font-size:20px;margin:0 0 6px}
+.how ol{padding-left:1.3em;margin:0}
+footer{color:var(--mute);font-size:14px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.phone{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>안내문을 짧은 세로 영상으로</h1>
+<p class="sub">가정통신문이나 행사 안내를 빈칸에 채우고 스타일을 고르면, AI에 그대로 붙여 넣을 영상 제작 프롬프트가 완성됩니다.</p>
+<div class="grid">
+<form id="f">
+<label for="topic">무엇을 알리나요?</label><input id="topic" value="가을 체험학습 안내">
+<div class="two">
+<div><label for="when">날짜·시각</label><input id="when" value="10월 24일(금) 오전 9시 출발"></div>
+<div><label for="where">장소</label><input id="where" value="국립대구과학관"></div>
+</div>
+<label for="pts">꼭 전할 내용 세 가지 <small>한 줄에 하나</small></label>
+<textarea id="pts" rows="3">편한 운동화와 물병 챙기기
+점심 도시락 준비
+8시 40분까지 운동장 집합</textarea>
+<label for="end">마지막 한 줄</label><input id="end" value="안전하고 즐거운 하루 보내요">
+<label>스타일 고르기</label>
+<div id="styles"></div>
+<div class="two">
+<div><label for="ratio">화면 비율</label><select id="ratio"><option value="9:16">9:16 세로 (쇼츠·릴스)</option><option value="16:9">16:9 가로 (교실 TV)</option></select></div>
+<div><label for="len">길이</label><select id="len"><option>15초</option><option selected>20초</option><option>30초</option></select></div>
+<div><label for="music">음악</label><select id="music"><option>밝고 경쾌한 무료 음악</option><option>차분하고 잔잔한 무료 음악</option><option>음악 없음</option></select></div>
+</div>
+</form>
+<aside class="side">
+<div class="phone" id="ph"><div><div class="tg" id="pt"></div><div class="tt" id="ptt"></div></div><ol id="pol"></ol><div class="end" id="pe"></div></div>
+<div class="bar"><button type="button" id="copy">프롬프트 복사</button><button type="button" class="alt" id="rand">스타일 바꿔 보기</button></div>
+<p id="msg" role="status"></p>
+<pre id="out"></pre>
+</aside>
+</div>
+<section class="how"><h2>이렇게 쓰세요</h2><ol>
+<li>빈칸을 내 안내문 내용으로 바꾸고 스타일을 고릅니다.</li>
+<li>‘프롬프트 복사’를 누르고, 코드를 실행할 수 있는 AI(예: Claude의 코드 작업 기능)에 붙여 넣습니다.</li>
+<li>완성된 영상에서 고칠 곳을 “2번째 장면 글자를 더 크게”처럼 콕 집어 말합니다.</li>
+<li>날짜·시각은 원래 안내문과 꼭 한 번 더 맞춰 봅니다.</li>
+</ol></section>
+<footer>교육을 위한 바이브 코딩 · doyoonlab</footer>
+</div>
+<script>
+{
+const STYLES=[
+{n:'칠판 분필',bg:'#1f3b2d',fg:'#f4f1e6',k:'짙은 초록 칠판 위에 분필로 쓰듯 글자가 한 획씩 나타나고, 지우개로 지우며 다음 장면으로 넘어감',c:'칠판 초록 #1f3b2d, 분필 흰색, 노란 분필 #f2d64b'},
+{n:'포스트잇 보드',bg:'#ffd43b',fg:'#2b2b2b',k:'코르크 게시판에 색 포스트잇이 톡톡 붙으며 내용이 하나씩 나타남, 살짝 기울어진 종이 그림자',c:'노랑 #ffd43b, 분홍 #ff8fab, 코르크 갈색 #b08354'},
+{n:'운동장 전광판',bg:'#0b0b0b',fg:'#ffb703',k:'경기장 점수판처럼 주황 점 글자가 깜빡이며 켜지고, 숫자는 한 자리씩 넘어가며 바뀜',c:'검정 #0b0b0b, 전광판 주황 #ffb703, 흰색'},
+{n:'급식 메뉴판',bg:'#fff4e6',fg:'#5c2c06',k:'식판 칸처럼 나뉜 상자에 내용이 하나씩 담기고, 숟가락 모양 화살표가 다음 칸을 가리킴',c:'크림 #fff4e6, 갈색 #5c2c06, 토마토 빨강 #e8590c'},
+{n:'지도 길찾기',bg:'#e7f5ff',fg:'#1864ab',k:'지도 위 점선 경로가 그려지며 핀이 꽂히고, 핀마다 안내 내용이 말풍선으로 나타남',c:'하늘색 #e7f5ff, 길 파랑 #1864ab, 핀 빨강 #f03e3e'},
+{n:'신문 호외',bg:'#f8f9fa',fg:'#111',k:'신문 1면처럼 굵은 제목이 찍히듯 나타나고, 단 나눔 기사 박스가 차례로 펼쳐짐',c:'신문 흰색 #f8f9fa, 먹색 #111, 빨간 띠 #c92a2a'},
+{n:'날씨 예보',bg:'#1c7ed6',fg:'#fff',k:'일기예보 화면처럼 해·구름 아이콘이 떠오르고 정보가 날씨 카드로 미끄러져 들어옴',c:'예보 파랑 #1c7ed6, 흰색, 햇빛 노랑 #fcc419'},
+{n:'손편지',bg:'#fdf6ec',fg:'#6b3e26',k:'줄 노트 위에 손글씨 느낌 글꼴이 써지고, 마지막에 꾹 찍는 하트 도장',c:'편지지 #fdf6ec, 잉크 갈색 #6b3e26, 도장 빨강 #e64980'},
+{n:'퀘스트 창',bg:'#3b1f6b',fg:'#ffe066',k:'퀘스트 창처럼 임무 목록이 하나씩 체크되고, 마지막에 ‘미션 완료’ 배지가 튀어나옴',c:'보라 #3b1f6b, 금색 #ffe066, 하늘 #74c0fc'},
+{n:'영수증 출력',bg:'#ffffff',fg:'#222',k:'영수증이 위에서 아래로 출력되며 항목이 한 줄씩 찍히고, 맨 아래 바코드 대신 마지막 문구',c:'흰 종이 #ffffff, 검정 #222, 감열지 회색 #adb5bd'},
+{n:'큼직한 숫자',bg:'#ff6b6b',fg:'#fff',k:'날짜와 시각 숫자를 화면 가득 크게 띄운 뒤 작아지며 아래 내용이 차례로 올라옴',c:'코랄 #ff6b6b, 흰색, 남색 #1d2b53'},
+{n:'라디오 방송',bg:'#212529',fg:'#69db7c',k:'라디오 주파수 눈금이 돌아가 맞춰지고, 소리 파형이 출렁이며 자막처럼 내용이 흐름',c:'짙은 회색 #212529, 형광 초록 #69db7c, 흰색'}];
+const $=id=>document.getElementById(id);let sel=0;
+$('styles').innerHTML=STYLES.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" style="background:${s.bg};color:${s.fg}">${s.n}</button>`).join('');
+$('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;upd()});
+function upd(){
+  const s=STYLES[sel];document.querySelectorAll('#styles button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
+  const pts=$('pts').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const ph=$('ph');ph.style.background=s.bg;ph.style.color=s.fg;ph.classList.toggle('wide',$('ratio').value==='16:9');
+  $('pt').textContent=$('when').value;$('ptt').textContent=$('topic').value;
+  $('pol').innerHTML='';pts.forEach(p=>{const li=document.createElement('li');li.textContent=p;$('pol').appendChild(li)});
+  $('pe').textContent=$('end').value;
+  const music=$('music').value;
+  $('out').textContent=
+`「${$('topic').value}」를 알리는 ${$('len').value} ${$('ratio').value} 모션그래픽 영상을 만들어 줘.
+
+[스타일] ${s.n}
+- 움직임: ${s.k}
+- 색: ${s.c}
+- 실사 사진·영상 없이 글자와 도형만으로 표현하고, 한글이 깨지지 않게 글자를 직접 그려 줘.
+
+[음악] ${music}${music==='음악 없음'?'':', 박자에 맞춰 장면 전환'}
+
+[들어갈 내용]
+1. 첫 장면: ${$('topic').value}
+2. 날짜·시각: ${$('when').value}
+3. 장소: ${$('where').value}
+${pts.map((p,i)=>`${i+4}. ${p}`).join('\n')}
+${pts.length+4}. 마지막 장면: ${$('end').value}
+
+[조건]
+- 장면마다 글자는 한 번에 한 줄, 휴대폰에서도 읽히게 크게
+- 날짜·시각·장소는 위에 적은 그대로 정확히
+- 완성 후 mp4 파일로 저장해 줘`;
+}
+['topic','when','where','pts','end','ratio','len','music'].forEach(id=>$(id).addEventListener('input',upd));
+$('rand').addEventListener('click',()=>{sel=(sel+1+Math.floor(Math.random()*(STYLES.length-1)))%STYLES.length;upd()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('msg').textContent='복사했습니다. AI 대화창에 붙여 넣으세요.'}catch(e){$('msg').textContent='복사가 막혀 있습니다. 아래 글을 길게 눌러 복사하세요.'}});
+upd();
+}
+</script>
+</body>
+</html>

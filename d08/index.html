@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사라진 체육창고 열쇠</title>
+<meta name="description" content="단서를 모으고 증언을 비교해 사라진 체육창고 열쇠를 찾는 추리 이야기. 공정한 경기와 공정한 질문을 함께 생각해요.">
+<style>
+:root{
+  --paper:#fbf6e6; --paper2:#f3ecd2; --line:#cfd9ec; --ink:#23304a; --ink2:#46546f;
+  --red:#c0392b; --yel:#ffe45e; --pink:#ffb3c6; --grn:#a8e6a0; --blu:#9ad4ff; --org:#ffb36b;
+  --ok:#1f7a3f; --bad:#b3261e; --shadow:0 3px 0 rgba(35,48,74,.18);
+  --fs:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body.tv{--fs:26px}
+body{margin:0;background:#e9dfc2;color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",system-ui,sans-serif;line-height:1.6;min-height:100vh;
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 90% 90%,rgba(0,0,0,.05),transparent 40%)}
+#app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+@media(min-width:900px){#app{max-width:1000px}}
+body.tv #app{max-width:1200px}
+header.top{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header.top .brand{font-weight:900;font-size:.95rem;margin-right:auto;letter-spacing:-.02em}
+header.top button{min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
+header.top button[aria-pressed="true"]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+header.top button:hover{background:rgba(255,255,255,.18)}
+header.top button[aria-pressed="true"]:hover{background:var(--yel)}
+main{flex:1;padding:14px 14px 40px;outline:none}
+.sheet{position:relative;background:var(--paper);border-radius:6px;padding:18px 16px 22px 34px;box-shadow:var(--shadow),0 10px 30px rgba(60,40,0,.18);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,var(--line) 28px,var(--line) 29px);background-position:0 8px}
+.sheet::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:rgba(230,100,100,.55)}
+.sheet::after{content:"";position:absolute;left:7px;top:22px;width:10px;height:10px;border-radius:50%;background:#d8cfb0;box-shadow:0 60px 0 #d8cfb0,0 120px 0 #d8cfb0,0 180px 0 #d8cfb0}
+h1,h2,h3{margin:0 0 .4em;line-height:1.3}
+h1{font-size:1.9rem;letter-spacing:-.03em}
+h2{font-size:1.35rem}
+h3{font-size:1.05rem}
+p{margin:.4em 0}
+mark{background:linear-gradient(transparent 45%,var(--yel) 45%,var(--yel) 92%,transparent 92%);color:inherit;padding:0 2px}
+mark.p{background:linear-gradient(transparent 45%,var(--pink) 45%,var(--pink) 92%,transparent 92%)}
+mark.g{background:linear-gradient(transparent 45%,var(--grn) 45%,var(--grn) 92%,transparent 92%)}
+mark.b{background:linear-gradient(transparent 45%,var(--blu) 45%,var(--blu) 92%,transparent 92%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn.red{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn.big{min-height:58px;font-size:1.1rem;padding:10px 22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{position:relative;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.card.sticky{background:var(--yel);transform:rotate(-.6deg)}
+.card.sticky.pk{background:var(--pink);transform:rotate(.7deg)}
+.card.sticky.gn{background:var(--grn);transform:rotate(-.4deg)}
+.card.sticky.bl{background:var(--blu);transform:rotate(.5deg)}
+.tape{position:absolute;top:-10px;left:50%;width:70px;height:20px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.1);transform:translateX(-50%) rotate(-3deg)}
+.small{font-size:.82rem;color:var(--ink2)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:99px;border:2px solid var(--ink);background:#fff;margin-right:4px}
+.tag.ok{background:var(--grn)} .tag.bad{background:var(--pink)} .tag.new{background:var(--yel)}
+.stamp{display:inline-block;border:4px solid var(--red);color:var(--red);font-weight:900;padding:2px 14px;border-radius:8px;transform:rotate(-6deg);letter-spacing:.1em}
+.scene{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:12px;background:#fff}
+.hs{cursor:pointer;outline:none}
+.hs .hit{fill:rgba(255,228,94,0);stroke:none}
+.hs:hover .hit,.hs:focus .hit{fill:rgba(255,228,94,.55);stroke:var(--ink);stroke-width:2;stroke-dasharray:5 3}
+.hs text{font-size:11px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;text-anchor:middle}
+.hs.done .badge{display:block}
+.badge{display:none}
+.hs.pulse .hit{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{fill:rgba(255,228,94,0)}50%{fill:rgba(255,228,94,.45)}}
+.loc{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);min-height:64px}
+.loc:hover{background:var(--yel)}
+.loc b{font-size:1.02rem}
+.meter{height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.meter>i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),#5cc16a);transition:width .6s}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:10px 14px;margin:8px 0;max-width:94%;animation:pop .35s both}
+.bubble.me{margin-left:auto;background:var(--blu);border-radius:16px 16px 4px 16px}
+.bubble.harsh{background:var(--pink)}
+.bubble.line{border-left:8px solid var(--yel)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.view-in{animation:flipin .45s both}
+@keyframes flipin{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(14px)}to{opacity:1;transform:none}}
+.stagger>*{animation:pop .5s both}
+.stagger>*:nth-child(2){animation-delay:.12s}.stagger>*:nth-child(3){animation-delay:.24s}.stagger>*:nth-child(4){animation-delay:.36s}.stagger>*:nth-child(5){animation-delay:.48s}.stagger>*:nth-child(6){animation-delay:.6s}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;max-width:min(92vw,520px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-weight:700;animation:pop .3s both}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{flex:1;min-height:46px;border:3px solid var(--ink);border-bottom-width:5px;border-radius:12px 12px 4px 4px;background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--yel)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;margin:6px 0;min-height:52px}
+.opt[aria-pressed="true"],.opt[aria-checked="true"]{background:var(--yel);box-shadow:inset 0 0 0 3px #fff}
+.opt .box{flex:none;width:24px;height:24px;border:3px solid var(--ink);border-radius:50%;background:#fff;margin-top:2px}
+.opt.ck .box{border-radius:6px}
+.opt[aria-pressed="true"] .box,.opt[aria-checked="true"] .box{background:var(--ink)}
+.opt[disabled]{opacity:.45;cursor:not-allowed}
+.flipcard{perspective:900px;width:100%;min-height:210px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
+.flipcard .in{position:relative;width:100%;min-height:210px;transition:transform .7s;transform-style:preserve-3d}
+.flipcard.on .in{transform:rotateY(180deg)}
+.flipcard .f,.flipcard .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:1.1rem;box-shadow:var(--shadow)}
+.flipcard .f{background:var(--ink);color:#fff;flex-direction:column;gap:6px}
+.flipcard .b{background:var(--yel);transform:rotateY(180deg)}
+.checks{width:100%;border-collapse:collapse;font-size:.9rem}
+.checks th,.checks td{border:2px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top;background:#fff}
+.checks th{background:var(--paper2)}
+:focus-visible{outline:4px solid #1a73e8;outline-offset:2px}
+.hs:focus-visible .hit{fill:rgba(255,228,94,.6)}
+.sr{position:absolute;left:-9999px}
+.hide{display:none!important}
+.hero{display:grid;gap:14px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr}}
+.cols{display:grid;gap:14px}
+@media(min-width:900px){.cols.two{grid-template-columns:1.3fr 1fr}}
+footer{padding:10px 14px 24px;font-size:.78rem;color:var(--ink2);text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header.top,.toast,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top" role="banner">
+    <span class="brand">🗝 사라진 체육창고 열쇠</span>
+    <button id="bNote" class="hide" type="button">수첩</button>
+    <button id="bHome" class="hide" type="button">처음으로</button>
+    <button id="bSnd" type="button" aria-pressed="true">소리 켬</button>
+    <button id="bTv" type="button" aria-pressed="false">큰 화면</button>
+  </header>
+  <main id="view" tabindex="-1" aria-live="off"></main>
+  <footer>가상의 이야기입니다. 등장하는 학교·인물은 모두 실제와 관계없으며, 이 앱은 개인정보를 수집하거나 서버로 보내지 않습니다.</footer>
+</div>
+<div id="toastBox" aria-live="polite" role="status"></div>
+
+<script>
+"use strict";
+/* ============ 기본 도구 ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let pref={sound:true,tv:false,endings:[]};
+try{const p=JSON.parse(localStorage.getItem("d08pref")||"null");if(p&&typeof p==="object")pref=Object.assign(pref,p)}catch(e){}
+function savePref(){try{localStorage.setItem("d08pref",JSON.stringify(pref))}catch(e){}}
+
+/* ---- 소리·진동 ---- */
+let AC=null;
+function ac(){if(!pref.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function tone(f,d,type="sine",delay=0,vol=.12){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={
+  tap(){tone(520,.07,"triangle")},
+  page(){tone(300,.08,"sawtooth",0,.05);tone(220,.1,"sawtooth",.05,.04)},
+  clue(){[660,830,990,1320].forEach((f,i)=>tone(f,.18,"triangle",i*.08,.13))},
+  ok(){tone(660,.12,"sine");tone(880,.2,"sine",.1)},
+  bad(){tone(180,.25,"square",0,.08);tone(150,.3,"square",.12,.08)},
+  alert(){tone(880,.1,"square",0,.07);tone(660,.1,"square",.12,.07);tone(990,.25,"square",.24,.07)},
+  win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.25,"triangle",i*.11,.14))},
+  sad(){[392,349,311,261].forEach((f,i)=>tone(f,.35,"sine",i*.2,.12))}
+};
+function vib(p){try{if(pref.sound&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function sfx(n,v){if(!pref.sound)return;try{SFX[n]();}catch(e){} if(v)vib(v)}
+let toastTimer=null;
+function toast(msg,cls){const b=$("#toastBox");b.innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{b.innerHTML=""},3200)}
+
+/* ============ 이야기 자료 (모두 가상) ============ */
+const LOCS={
+  yard:{name:"운동장",desc:"계주 트랙과 라인 긋기 수레가 있는 곳",hint:"연습 일지와 수레를 살펴봐요"},
+  hall:{name:"체육관 복도",desc:"열쇠함과 출입 노트가 있는 곳",hint:"열쇠가 보관되던 자리예요"},
+  store:{name:"체육창고 앞",desc:"문제의 창고 문 앞",hint:"문과 바닥을 자세히 봐요"},
+  lib:{name:"도서실",desc:"조용히 숙제하는 곳",hint:"출입 기록이 있을지도 몰라요"},
+  lost:{name:"분실물 코너",desc:"체육관 입구 옆 상자",hint:"주인 잃은 물건이 모여요"}
+};
+const CLUES={
+  c1:{loc:"store",title:"창고 문의 자물쇠",text:"자물쇠는 부서진 곳 없이 단단히 잠겨 있어요. 억지로 연 흔적이 없고, 열쇠로 잠근 뒤 열쇠가 어딘가로 갔다는 뜻이에요."},
+  c2:{loc:"store",title:"흰 가루 발자국",text:"바닥에 흰 라인 가루 발자국이 창고 문 앞에서 체육관 입구 분실물 코너 쪽으로 이어져요. 크기로 보아 또래 학생의 신발이에요."},
+  c3:{loc:"hall",title:"비어 있는 열쇠함",text:"열쇠함의 ‘창고’ 걸이가 비어 있어요. 이름표 옆에 파란 고리 그림이 붙어 있어요. 열쇠는 지금 이 자리에 없어요."},
+  c4:{loc:"hall",title:"열쇠 출입 노트",text:"3:20 선생님 확인 – 열쇠 있음\n3:35 창고 열쇠 빌림 – 서명 ‘모아’(라인 가루 가지러)\n4:00 선생님 확인 – 열쇠함에 열쇠 없음, 반납 칸도 비어 있음"},
+  c5:{loc:"yard",title:"계주 연습 일지",text:"3:30부터 4:00까지 ‘한결’ 이름이 5분마다 이어서 적혀 있어요. 연습 도우미가 옆에서 시간을 재며 기록한 일지예요."},
+  c6:{loc:"yard",title:"라인 긋기 수레",text:"라인 가루 포대가 반쯤 열려 있고, 트랙 옆에 오늘 새로 그린 흰 선이 있어요. 3시 40분 이후에 누군가 라인을 그렸어요."},
+  c7:{loc:"lib",title:"도서실 좌석 기록",text:"3:00 입실 – 3:55 퇴실, ‘보라’의 확인 도장이 찍혀 있어요. 사서 선생님이 직접 찍는 도장이에요."},
+  c8:{loc:"lost",title:"파란 체육복 점퍼",text:"분실물 코너의 파란 점퍼예요. 이름표에는 ‘모아’, 소매에는 흰 라인 가루가 묻어 있고 주머니가 불룩해요.\n남의 주머니는 함부로 뒤지지 않고, 선생님과 함께 확인해요."}
+};
+const CLUE_IDS=Object.keys(CLUES);
+/* 장면별 상호작용 물건: [id, x, y, 라벨, 단서여부(null이면 단서 아님), 그림 키, 문구] */
+const HOTS={
+  yard:[["c5",56,140,"연습 일지","c5","clip"],["c6",262,138,"라인 수레","c6","cart"],["d1",168,176,"물통",null,"bottle","주인 모를 물통이에요. 오늘 일과는 관계없어 보여요."]],
+  hall:[["c3",72,80,"열쇠함","c3","keybox"],["c4",252,150,"출입 노트","c4","note"],["d2",168,120,"정수기",null,"water","시원한 물이 졸졸 나와요. 단서는 없어요."]],
+  store:[["c1",118,96,"문 자물쇠","c1","lock"],["c2",250,164,"바닥 발자국","c2","foot"],["d3",312,96,"매트 더미",null,"mats","매트가 가지런히 쌓여 있어요. 단서는 없어요."]],
+  lib:[["c7",104,150,"좌석 기록","c7","seat"],["d4",260,150,"펼쳐진 책",null,"book","『반칙과 약속』이라는 책이 펼쳐져 있어요. 나중에 읽어 볼까요?"]],
+  lost:[["c8",118,126,"파란 점퍼","c8","jacket"],["d5",262,162,"양말 한 짝",null,"sock","짝 잃은 양말이에요. 이것도 잃어버린 물건이네요."]]
+};
+const CHARS={
+  hk:{name:"한결",role:"달리기부 · 계주 선수",hair:"#2b2b3a",skin:"#f6d2b0",shirt:"#e8554d",
+    lines:[["hk1","3시 30분부터 4시까지 계주 연습을 했어요. 운동장 트랙을 계속 돌았어요."],["hk2","열쇠함이 어디 있는지도 잘 몰라요. 창고 열쇠는 본 적도 없어요."],["hk3","4시쯤 목이 말라서 체육관 복도 정수기까지 잠깐 다녀왔어요."]],
+    g:"아, 열쇠가 없어졌구나요? 도와줄게요. 제가 아는 대로 말해 볼게요.",h:"저를 의심하는 거예요? 기분 나빠요! …일단 말은 해 줄게요."},
+  br:{name:"보라",role:"응원 도우미",hair:"#7a3b1d",skin:"#f3c9a5",shirt:"#7a5bd0",
+    lines:[["br1","3시부터 3시 55분까지 도서실에서 숙제했어요."],["br2","4시에 응원 조끼를 가지러 창고에 갔는데, 문이 잠겨 있어서 그냥 돌아왔어요."],["br3","오는 길에 열쇠함을 봤는데 창고 열쇠 자리가 비어 있었어요. 선생님이 갖고 계신 줄 알았어요."]],
+    g:"열쇠를 찾고 있었군요. 기억나는 것부터 차근차근 말해 볼게요.",h:"왜 나한테 그렇게 말해요? …무서워서 말이 잘 안 나와요."},
+  ed:{name:"이든",role:"응원단장",hair:"#c78a1b",skin:"#f8d6b6",shirt:"#2fa56b",
+    lines:[["ed1","3시 30분부터 체육관 무대에서 응원 연습을 했어요. 조끼를 입고 목소리를 많이 냈어요."],["ed2","4시 10분쯤 조끼를 벗어서 입구 분실물 상자 옆에 두었어요. 그 옆에 파란 체육복 점퍼가 하나 놓여 있었고요."],["ed3","저는 열쇠함 근처에는 간 적이 없어요. 창고 열쇠가 어떻게 생겼는지도 몰라요."]],
+    g:"좋아요, 같이 찾아 봐요! 제가 본 건 이래요.",h:"저 아니에요! …알겠어요, 말할게요."},
+  mo:{name:"모아",role:"체육부 도우미 · 선생님 심부름꾼",hair:"#3a2a22",skin:"#f2c4a0",shirt:"#2f7de1",
+    lines:[["mo1","3시 35분에 선생님 심부름으로 창고에서 라인 가루를 꺼냈어요."],["mo2","열쇠는 쓰고 나서 바로 열쇠함에 걸어 두었어요. 틀림없어요."],["mo3","그 뒤로는 운동장에서 라인만 그렸어요. 점퍼는 더워서 벗어 두었고요."]],
+    g:"열쇠가 안 보인다고요? 큰일이네요. 기억나는 대로 말해 볼게요.",h:"저는… 저는 아니에요! …(말이 빨라지고 목소리가 떨려요)"}
+};
+/* 증언 확인: 증언id -> {ok:[단서], bad:[단서]} */
+const CHECK={
+  hk1:{ok:["c5"]}, br1:{ok:["c7"]}, br2:{ok:["c1"]}, br3:{ok:["c3"]}, ed2:{ok:["c8"]},
+  mo1:{ok:["c4"]}, mo2:{bad:["c3","c4"]}, mo3:{ok:["c6"]}
+};
+const KEY_EVID=["c2","c3","c4","c8"];
+const CONCL=[
+  {id:"hk",t:"한결이 몰래 가져갔다"},
+  {id:"br",t:"보라가 몰래 가져갔다"},
+  {id:"ed",t:"이든이 몰래 가져갔다"},
+  {id:"mo",t:"훔친 사람은 없다. 모아가 열쇠를 쓰고 반납하지 못한 채, 벗어 둔 점퍼 주머니에 넣은 것 같다"}
+];
+const CARDS=[
+ "증거 없이 의심받은 친구의 마음은 어떨까요? 그 친구에게 어떤 말을 해 주고 싶나요?",
+ "한결과 보라처럼 ‘그 시간에 다른 곳에 있었다’는 걸 먼저 확인한 이유는 무엇일까요?",
+ "증언이 서로 맞지 않으면(모순) 곧 거짓말일까요? 기억이 틀릴 수 있는 경우를 찾아봐요.",
+ "열쇠를 잃어버렸을 때 솔직히 말하기 어려운 까닭은 무엇일까요? 말하기 쉬운 교실은 어떤 모습일까요?",
+ "경기에서 ‘공정’은 누구를 위한 약속일까요? 심판, 선수, 응원하는 친구 입장에서 말해 봐요.",
+ "내가 탐정이었다면 처음 만난 친구에게 어떤 말로 물어봤을까요? 몰아세우는 말과 정중한 말을 비교해 봐요.",
+ "열쇠를 빌리고 반납할 때 어떤 규칙(기록·확인)이 있으면 같은 일이 덜 생길까요?",
+ "억울한 일을 겪은 친구에게는 어떤 사과가 필요할까요? 좋은 사과의 조건을 세 가지 말해 봐요.",
+ "‘범인은 걔래’ 하는 소문이 먼저 퍼졌다면, 우리는 어떻게 멈출 수 있을까요?",
+ "경기 중 심판이 실수했을 때 선수와 심판이 각각 지켜야 할 태도는 무엇일까요?"
+];
+
+/* ============ 그림 (모두 직접 제작 SVG) ============ */
+function avatar(id,size=84){
+  const c=CHARS[id];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" role="img" aria-label="${esc(c.name)} 얼굴 그림"><circle cx="40" cy="40" r="38" fill="#fff" stroke="#23304a" stroke-width="3"/><path d="M12 76c3-16 14-22 28-22s25 6 28 22" fill="${c.shirt}" stroke="#23304a" stroke-width="3"/><circle cx="40" cy="36" r="17" fill="${c.skin}" stroke="#23304a" stroke-width="3"/><path d="M22 34c0-14 10-18 19-18s17 5 17 18c-6-6-12-8-18-8s-12 2-18 8z" fill="${c.hair}" stroke="#23304a" stroke-width="2.5"/><circle cx="33" cy="38" r="2.4" fill="#23304a"/><circle cx="47" cy="38" r="2.4" fill="#23304a"/><path d="M34 46q6 5 12 0" fill="none" stroke="#23304a" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+}
+const ICON={
+  clip:`<rect x="-20" y="-26" width="40" height="52" rx="4" fill="#d9b27a" stroke="#23304a" stroke-width="2.5"/><rect x="-12" y="-30" width="24" height="9" rx="3" fill="#8a8f98" stroke="#23304a" stroke-width="2"/><rect x="-14" y="-16" width="28" height="38" fill="#fff" stroke="#23304a" stroke-width="1.5"/><path d="M-10-8h20M-10 0h20M-10 8h14M-10 15h18" stroke="#2f7de1" stroke-width="2"/>`,
+  cart:`<rect x="-26" y="-14" width="44" height="26" rx="3" fill="#e8554d" stroke="#23304a" stroke-width="2.5"/><path d="M18-4h16" stroke="#23304a" stroke-width="3"/><circle cx="-14" cy="18" r="7" fill="#444" stroke="#23304a" stroke-width="2"/><circle cx="8" cy="18" r="7" fill="#444" stroke="#23304a" stroke-width="2"/><path d="M-20-14l8-12h24l8 12z" fill="#fff" stroke="#23304a" stroke-width="2"/>`,
+  bottle:`<rect x="-8" y="-18" width="16" height="34" rx="6" fill="#9ad4ff" stroke="#23304a" stroke-width="2.5"/><rect x="-5" y="-24" width="10" height="7" fill="#23304a"/>`,
+  keybox:`<rect x="-30" y="-30" width="60" height="58" rx="5" fill="#c9a36a" stroke="#23304a" stroke-width="3"/><rect x="-24" y="-24" width="48" height="46" fill="#f7efd8" stroke="#23304a" stroke-width="1.5"/><g fill="#8a8f98" stroke="#23304a" stroke-width="1.5"><circle cx="-14" cy="-10" r="3.5"/><circle cx="0" cy="-10" r="3.5"/><circle cx="14" cy="-10" r="3.5"/><circle cx="-14" cy="10" r="3.5"/><circle cx="14" cy="10" r="3.5"/></g><circle cx="0" cy="10" r="3.5" fill="none" stroke="#e8554d" stroke-width="2" stroke-dasharray="3 2"/><path d="M-14-4v10M0-4v10M14-4v10M-14 16v6M14 16v6" stroke="#23304a" stroke-width="1.2"/>`,
+  note:`<path d="M-26-16l26-8 26 8v34l-26-8-26 8z" fill="#fff" stroke="#23304a" stroke-width="2.5"/><path d="M0-24v34" stroke="#23304a" stroke-width="2"/><path d="M-20-10l14-4M-20-3l14-4M-20 4l14-4M6-14l14 4M6-7l14 4M6 0l14 4" stroke="#2f7de1" stroke-width="2"/>`,
+  water:`<rect x="-14" y="-28" width="28" height="58" rx="6" fill="#d8e4f2" stroke="#23304a" stroke-width="2.5"/><rect x="-8" y="-4" width="16" height="12" rx="2" fill="#fff" stroke="#23304a" stroke-width="2"/><circle cx="0" cy="-16" r="7" fill="#9ad4ff" stroke="#23304a" stroke-width="2"/>`,
+  lock:`<rect x="-20" y="-6" width="40" height="32" rx="6" fill="#ffd54a" stroke="#23304a" stroke-width="3"/><path d="M-11-6v-10a11 11 0 0122 0v10" fill="none" stroke="#23304a" stroke-width="5"/><circle cx="0" cy="8" r="4.5" fill="#23304a"/><path d="M0 8v10" stroke="#23304a" stroke-width="3"/>`,
+  foot:`<g fill="#fff" stroke="#23304a" stroke-width="1.6"><ellipse cx="-26" cy="8" rx="7" ry="11" transform="rotate(-18 -26 8)"/><ellipse cx="-8" cy="-6" rx="7" ry="11" transform="rotate(-18 -8 -6)"/><ellipse cx="12" cy="6" rx="7" ry="11" transform="rotate(-18 12 6)"/><ellipse cx="30" cy="-8" rx="7" ry="11" transform="rotate(-18 30 -8)"/></g>`,
+  mats:`<rect x="-24" y="8" width="48" height="10" rx="3" fill="#5aa0e8" stroke="#23304a" stroke-width="2"/><rect x="-22" y="-4" width="44" height="10" rx="3" fill="#e8554d" stroke="#23304a" stroke-width="2"/><rect x="-20" y="-16" width="40" height="10" rx="3" fill="#6cc27a" stroke="#23304a" stroke-width="2"/>`,
+  seat:`<rect x="-24" y="-18" width="48" height="36" rx="4" fill="#fff" stroke="#23304a" stroke-width="2.5"/><path d="M-16-8h32M-16 0h22" stroke="#2f7de1" stroke-width="2"/><circle cx="12" cy="8" r="8" fill="none" stroke="#e8554d" stroke-width="3"/><path d="M8 8l3 3 6-7" stroke="#e8554d" stroke-width="2.5" fill="none"/>`,
+  book:`<path d="M-26-14c10-4 18-2 26 4 8-6 16-8 26-4v30c-10-4-18-2-26 4-8-6-16-8-26-4z" fill="#fff" stroke="#23304a" stroke-width="2.5"/><path d="M0-10v30" stroke="#23304a" stroke-width="2"/>`,
+  jacket:`<path d="M-14-26l-24 14 8 22 10-4v22h40v-22l10 4 8-22-24-14c-4 8-24 8-28 0z" fill="#2f7de1" stroke="#23304a" stroke-width="3"/><path d="M0-18v38" stroke="#23304a" stroke-width="2"/><rect x="-24" y="8" width="14" height="10" rx="2" fill="#1d5fb8" stroke="#23304a" stroke-width="1.5"/><path d="M-36 4l8 3M-34 8l6 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+  sock:`<path d="M-8-22h16v26l16 10c6 4 2 14-6 14H0c-6 0-8-4-8-10z" fill="#ffb3c6" stroke="#23304a" stroke-width="2.5"/>`
+};
+function sceneBG(k){
+  const base={
+  yard:`<rect width="360" height="220" fill="#bfe3ff"/><circle cx="300" cy="36" r="20" fill="#ffe45e" stroke="#23304a" stroke-width="2.5"/><rect y="86" width="360" height="134" fill="#8fd18a"/><ellipse cx="180" cy="152" rx="170" ry="52" fill="#d2674f" stroke="#23304a" stroke-width="3"/><ellipse cx="180" cy="152" rx="110" ry="28" fill="#8fd18a" stroke="#fff" stroke-width="3"/><path d="M20 120c60-26 260-26 320 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/><path d="M0 86h360" stroke="#23304a" stroke-width="2"/><g fill="#23304a"><rect x="30" y="64" width="4" height="22"/><path d="M34 64l22 6-22 6z" fill="#e8554d"/></g>`,
+  hall:`<rect width="360" height="220" fill="#f3e6c4"/><rect y="150" width="360" height="70" fill="#c8a56a"/><path d="M0 150h360" stroke="#23304a" stroke-width="3"/><g stroke="#a98a52" stroke-width="2"><path d="M60 150l-30 70M150 150l-20 70M240 150l20 70M330 150l30 70"/></g><rect x="10" y="20" width="340" height="14" fill="#2f7de1" opacity=".25"/><rect x="290" y="44" width="48" height="70" fill="#fff" stroke="#23304a" stroke-width="2.5"/><path d="M296 60h36M296 72h36M296 84h24" stroke="#2f7de1" stroke-width="2"/>`,
+  store:`<rect width="360" height="220" fill="#d9d3c4"/><rect y="170" width="360" height="50" fill="#a89f8a"/><path d="M0 170h360" stroke="#23304a" stroke-width="3"/><rect x="62" y="22" width="120" height="148" fill="#7d8aa3" stroke="#23304a" stroke-width="3.5"/><path d="M122 22v148" stroke="#23304a" stroke-width="3"/><path d="M62 70h120M62 120h120" stroke="#23304a" stroke-width="1.5" opacity=".5"/><text x="122" y="14" font-size="11" font-weight="800" text-anchor="middle" fill="#23304a">체육창고</text>`,
+  lib:`<rect width="360" height="220" fill="#f5ead0"/><rect y="170" width="360" height="50" fill="#b98c5a"/><path d="M0 170h360" stroke="#23304a" stroke-width="3"/><g stroke="#23304a" stroke-width="2.5"><rect x="14" y="20" width="332" height="62" fill="#c9a36a"/></g><g stroke="#23304a" stroke-width="1.5"><rect x="22" y="28" width="14" height="48" fill="#e8554d"/><rect x="38" y="32" width="12" height="44" fill="#2f7de1"/><rect x="52" y="26" width="16" height="50" fill="#6cc27a"/><rect x="70" y="30" width="12" height="46" fill="#ffd54a"/><rect x="84" y="28" width="14" height="48" fill="#7a5bd0"/><rect x="214" y="28" width="16" height="48" fill="#e8554d"/><rect x="232" y="32" width="12" height="44" fill="#ffd54a"/><rect x="246" y="26" width="14" height="50" fill="#2f7de1"/><rect x="262" y="30" width="16" height="46" fill="#6cc27a"/></g><rect x="40" y="118" width="280" height="14" rx="4" fill="#d9b27a" stroke="#23304a" stroke-width="2.5"/><path d="M60 132v38M300 132v38" stroke="#23304a" stroke-width="4"/>`,
+  lost:`<rect width="360" height="220" fill="#f3e6c4"/><rect y="170" width="360" height="50" fill="#c8a56a"/><path d="M0 170h360" stroke="#23304a" stroke-width="3"/><path d="M50 98h260l-20 74H70z" fill="#d9b27a" stroke="#23304a" stroke-width="3.5"/><path d="M44 98h272" stroke="#23304a" stroke-width="5"/><text x="180" y="156" font-size="15" font-weight="900" text-anchor="middle" fill="#23304a">분실물</text><path d="M80 120l8 50M280 120l-8 50" stroke="#23304a" stroke-width="1.5" opacity=".4"/>`
+  };
+  return base[k];
+}
+function keyArt(){
+  return `<svg class="scene" viewBox="0 0 360 150" role="img" aria-label="파란 고리가 달린 창고 열쇠 그림"><rect width="360" height="150" fill="#fbf6e6"/><g transform="translate(180 75) rotate(-18)"><circle cx="-60" cy="0" r="26" fill="#ffd54a" stroke="#23304a" stroke-width="4"/><circle cx="-60" cy="0" r="10" fill="#fbf6e6" stroke="#23304a" stroke-width="3"/><rect x="-36" y="-7" width="100" height="14" rx="4" fill="#ffd54a" stroke="#23304a" stroke-width="4"/><rect x="40" y="7" width="9" height="18" fill="#ffd54a" stroke="#23304a" stroke-width="3"/><rect x="54" y="7" width="9" height="12" fill="#ffd54a" stroke="#23304a" stroke-width="3"/><circle cx="-60" cy="-26" r="10" fill="none" stroke="#2f7de1" stroke-width="5"/></g><g fill="#ffe45e" stroke="#23304a" stroke-width="1.5"><path d="M40 28l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M310 110l3 6 7 1-5 5 2 7-7-4-6 4 2-7-5-5 7-1z"/></g></svg>`;
+}
+
+/* ============ 상태 ============ */
+let S;
+function fresh(){S={view:"start",clues:[],seen:{hk:{asks:0,n:0,log:[]},br:{asks:0,n:0,log:[]},ed:{asks:0,n:0,log:[]},mo:{asks:0,n:0,log:[]}},harsh:0,checked:{},tab:"clues",open:null,concl:null,evid:[],loc:null,ch:null,last:null,ending:null,card:0,flipped:false,from:"hub"};}
+fresh();
+const has=id=>S.clues.includes(id);
+const statements=()=>{const o=[];for(const k in CHARS){CHARS[k].lines.slice(0,S.seen[k].n).forEach(l=>o.push({id:l[0],ch:k,text:l[1]}))}return o};
+
+/* ============ 화면 이동 ============ */
+const V=$("#view");
+function go(view,opts){
+  Object.assign(S,{view},opts||{});
+  render();
+  V.classList.remove("view-in");void V.offsetWidth;V.classList.add("view-in");
+  window.scrollTo(0,0);V.focus({preventScroll:true});
+  const hide=view==="start";
+  $("#bNote").classList.toggle("hide",hide||view==="ending");
+  $("#bHome").classList.toggle("hide",hide);
+}
+function render(){({start,intro,hub,scene,char,note,solve,ending,cards,teacher})[S.view]();bind()}
+function bind(){
+  V.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{sfx("page");if(b.dataset.go==="note")S.from=S.view;go(b.dataset.go,b.dataset.arg?{[b.dataset.key||"loc"]:b.dataset.arg}:{})}));
+}
+$("#bSnd").addEventListener("click",e=>{pref.sound=!pref.sound;e.currentTarget.setAttribute("aria-pressed",pref.sound);e.currentTarget.textContent=pref.sound?"소리 켬":"소리 끔";savePref();if(pref.sound){sfx("ok",30)}});
+$("#bTv").addEventListener("click",e=>{pref.tv=!pref.tv;applyTv();savePref();sfx("tap")});
+function applyTv(){document.body.classList.toggle("tv",pref.tv);const b=$("#bTv");b.setAttribute("aria-pressed",pref.tv);b.textContent=pref.tv?"큰 화면 켬":"큰 화면"}
+$("#bNote").addEventListener("click",()=>{sfx("page");S.from=S.view;go("note")});
+$("#bHome").addEventListener("click",()=>{sfx("page");if(S.clues.length&&["hub","scene","char","note","solve"].includes(S.view)&&!confirm("처음 화면으로 돌아갈까요? 지금까지 모은 단서는 사라져요."))return;fresh();go("start")});
+
+/* ============ 시작·소개 ============ */
+function start(){
+  const got=pref.endings.length;
+  V.innerHTML=`<section class="sheet stagger">
+   <div><span class="stamp">사건 발생</span></div>
+   <h1>사라진<br><mark>체육창고 열쇠</mark></h1>
+   <p>내일은 별무늬 학교 체육대회! 그런데 체육창고 열쇠가 감쪽같이 사라졌어요.</p>
+   <div class="hero"><div>${keyArt()}</div>
+    <div>
+     <p><mark class="g">장소를 살펴</mark> 단서를 모으고, <mark>친구들의 말</mark>을 비교해 보세요.</p>
+     <p>가장 중요한 것은 <mark class="p">빨리 범인을 찾는 일이 아니라, 공정하게 확인하는 일</mark>이에요.</p>
+     <div class="row" style="margin-top:12px"><button class="btn big yel" id="goStart" type="button">탐정 수첩 열기 ▶</button></div>
+     <p class="small">결말은 3가지 이상! 모은 결말: <b>${got}</b>개 · 약 10~15분 · 교사용 해설 포함</p>
+    </div></div>
+   <div class="row noprint" style="margin-top:10px"><button class="btn alt" data-go="teacher" type="button">교사용 해설</button><button class="btn alt" data-go="cards" type="button">토론 질문 카드</button></div>
+  </section>`;
+  $("#goStart").onclick=()=>{ac();sfx("page",20);go("intro")};
+}
+function intro(){
+  V.innerHTML=`<section class="sheet stagger">
+   <h2>오늘의 사건</h2>
+   <div class="card sticky"><div class="tape"></div><p><b>체육 선생님의 쪽지</b></p><p>“얘들아, 내일 대회 준비로 <mark>창고에서 매트와 줄다리기 줄</mark>을 꺼내야 해. 그런데 창고 열쇠가 안 보이네… 누가 가져간 걸까?”</p></div>
+   <p>오후 3시 20분까지 열쇠는 열쇠함에 있었어요. 4시에 확인하니 사라져 있었어요.</p>
+   <div class="card"><h3>탐정 규칙 3가지</h3>
+     <p>① 장소를 눌러 <mark class="g">단서</mark>를 찾아요.<br>② 친구들에게 <mark>정중하게</mark> 물어보고, 한 말을 단서로 <mark class="b">확인</mark>해요.<br>③ 근거를 모아 <mark class="p">추리</mark>를 정리해요.</p>
+     <p class="small">친구를 몰아세우면 마음이 상하고 이야기도 달라져요. <b>공정 질문 지수</b>를 지켜 보세요.</p></div>
+   <p>용의자(?)는 네 명이에요. 누구도 아직 범인이 아니에요.</p>
+   <div class="row" style="gap:16px">${["hk","br","ed","mo"].map(k=>`<div style="text-align:center">${avatar(k,64)}<div class="small"><b>${CHARS[k].name}</b></div></div>`).join("")}</div>
+   <div class="row" style="margin-top:12px"><button class="btn big yel" data-go="hub" type="button">수사 시작!</button></div>
+  </section>`;
+}
+
+/* ============ 허브 ============ */
+function fairness(){return Math.max(0,100-S.harsh*20)}
+function hub(){
+  const total=CLUE_IDS.length,n=S.clues.length,ready=n>=4;
+  const verified=Object.keys(S.checked).length;
+  V.innerHTML=`<section class="sheet">
+   <h2>수사 본부</h2>
+   <div class="cols two"><div>
+     <h3>어디를 살펴볼까요?</h3>
+     <div class="grid g2">${Object.keys(LOCS).map(k=>{const t=HOTS[k].filter(h=>h[4]).length,f=HOTS[k].filter(h=>h[4]&&has(h[4])).length;
+       return `<button class="loc" data-go="scene" data-arg="${k}" type="button"><b>📍 ${LOCS[k].name}</b><span class="small">${LOCS[k].desc}</span><span class="small">단서 ${f}/${t}${f===t?" ✔":""}</span></button>`}).join("")}</div>
+     <h3 style="margin-top:16px">누구에게 물어볼까요?</h3>
+     <div class="grid g2">${Object.keys(CHARS).map(k=>`<button class="loc" data-go="char" data-key="ch" data-arg="${k}" type="button" style="flex-direction:row;align-items:center;gap:10px">${avatar(k,52)}<span style="display:flex;flex-direction:column"><b>${CHARS[k].name}</b><span class="small">${CHARS[k].role}</span><span class="small">질문 ${S.seen[k].asks}/2</span></span></button>`).join("")}</div>
+   </div>
+   <div>
+     <div class="card sticky gn" style="margin-top:6px"><div class="tape"></div>
+       <p><b>진행 상황</b></p>
+       <p>모은 단서: <b>${n}/${total}</b><br>확인한 증언: <b>${verified}</b>개<br>공정 질문 지수: <b>${fairness()}</b></p>
+       <div class="meter" role="img" aria-label="공정 질문 지수 ${fairness()}점"><i style="width:${fairness()}%"></i></div>
+     </div>
+     <div class="row" style="margin-top:12px">
+       <button class="btn alt" data-go="note" type="button">📒 수첩 보기</button>
+       <button class="btn big yel" data-go="solve" type="button" ${ready?"":"disabled"}>🔎 추리 정리하기</button>
+     </div>
+     ${ready?"":`<p class="small">단서를 4개 이상 모으면 추리를 정리할 수 있어요.</p>`}
+   </div></div>
+  </section>`;
+}
+
+/* ============ 장소 ============ */
+function hsSVG(h){
+  const [id,x,y,label,clue,ic]=h;const done=clue&&has(clue);
+  return `<g class="hs ${done?"done":""} ${clue&&!done?"pulse":""}" tabindex="0" role="button" data-h="${id}" aria-label="${esc(label)}${done?" (찾음)":""}" transform="translate(${x} ${y})"><rect class="hit" x="-40" y="-38" width="80" height="84" rx="12"/><g transform="scale(.8)">${ICON[ic]}</g><text y="42">${esc(label)}</text><g class="badge" transform="translate(24 -30)"><circle r="9" fill="#a8e6a0" stroke="#23304a" stroke-width="2"/><path d="M-4 0l3 3 6-7" stroke="#23304a" stroke-width="2.4" fill="none"/></g></g>`;
+}
+function scene(){
+  const k=S.loc,L=LOCS[k];
+  V.innerHTML=`<section class="sheet">
+   <div class="row" style="justify-content:space-between"><h2 style="margin:0">📍 ${L.name}</h2><button class="btn alt" data-go="hub" type="button">◀ 본부로</button></div>
+   <p class="small">${L.hint}. 그림 속 물건을 눌러 보세요. (키보드: Tab, Enter)</p>
+   <svg class="scene" viewBox="0 0 360 220" role="group" aria-label="${L.name} 장면">${sceneBG(k)}${HOTS[k].map(hsSVG).join("")}</svg>
+   <div id="found" aria-live="polite" style="margin-top:12px">${S.last&&S.last.loc===k?foundCard(S.last.id):""}</div>
+  </section>`;
+  V.querySelectorAll(".hs").forEach(g=>{
+    const act=()=>hit(g.dataset.h);
+    g.addEventListener("click",act);
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});
+  });
+}
+function foundCard(id,isNew){
+  const c=CLUES[id];
+  return `<div class="card sticky"><div class="tape"></div>${isNew?'<span class="tag new">새 단서!</span>':'<span class="tag">단서</span>'}<b>${esc(c.title)}</b><p style="white-space:pre-line">${esc(c.text)}</p></div>`;
+}
+function hit(hid){
+  const h=HOTS[S.loc].find(x=>x[0]===hid);if(!h)return;
+  const box=$("#found");
+  if(h[4]){
+    const isNew=!has(h[4]);
+    if(isNew){S.clues.push(h[4]);sfx("clue",[40,30,60])}else sfx("tap");
+    S.last={loc:S.loc,id:h[4]};
+    box.innerHTML=foundCard(h[4],isNew);
+    if(isNew){const g=V.querySelector(`[data-h="${hid}"]`);g.classList.add("done");g.classList.remove("pulse");g.setAttribute("aria-label",h[3]+" (찾음)");toast("단서를 수첩에 적었어요: "+CLUES[h[4]].title)}
+  }else{
+    sfx("tap");S.last=null;
+    box.innerHTML=`<div class="card"><b>${esc(h[3])}</b><p>${esc(h[6])}</p></div>`;
+  }
+}
+
+/* ============ 인물 ============ */
+function char(){
+  const k=S.ch,c=CHARS[k],st=S.seen[k];
+  const left=st.asks<2&&st.n<3;
+  V.innerHTML=`<section class="sheet">
+   <div class="row" style="justify-content:space-between"><div class="row">${avatar(k,72)}<div><h2 style="margin:0">${c.name}</h2><span class="small">${c.role}</span></div></div><button class="btn alt" data-go="hub" type="button">◀ 본부로</button></div>
+   <div id="talk" aria-live="polite">${st.log.map(l=>l.me?`<div class="bubble me ${l.harsh?"harsh":""}">${esc(l.t)}</div>`:`<div class="bubble ${l.line?"line":""}">${l.line?"<mark>"+esc(l.t)+"</mark>":esc(l.t)}</div>`).join("")}</div>
+   ${st.asks===0?`<p>${c.name}에게 어떻게 말을 걸까요?</p>`:""}
+   <div id="asks">${left?asksHTML(st.asks):`<p class="small">${c.name}에게 더 물어볼 수 있는 것을 모두 들었어요. 수첩에서 증언을 확인해 보세요.</p><button class="btn yel" data-go="note" type="button">📒 수첩에서 증언 확인</button>`}</div>
+  </section>`;
+  V.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>ask(k,b.dataset.ask)));
+}
+function asksHTML(n){
+  const g=n===0?"열쇠가 보이지 않아서 찾고 있어. 오후에 어디에 있었는지 알려 줄 수 있을까?":"고마워. 조금만 더 자세히 들려줄래?";
+  const h=n===0?"열쇠 가져간 거 너지? 솔직히 말해!":"거짓말하는 거 다 알아. 빨리 말해!";
+  return `<button class="opt" data-ask="g" type="button"><span class="box"></span><span><b>정중하게</b><br>“${g}”</span></button><button class="opt" data-ask="h" type="button"><span class="box"></span><span><b>몰아세우며</b><br>“${h}”</span></button>`;
+}
+function ask(k,tone){
+  const c=CHARS[k],st=S.seen[k],harsh=tone==="h";
+  const q=harsh?(st.asks===0?"열쇠 가져간 거 너지? 솔직히 말해!":"거짓말하는 거 다 알아. 빨리 말해!"):(st.asks===0?"열쇠가 보이지 않아서 찾고 있어. 오후에 어디에 있었는지 알려 줄 수 있을까?":"고마워. 조금만 더 자세히 들려줄래?");
+  st.log.push({me:1,t:q,harsh});
+  st.log.push({t:st.asks===0?(harsh?c.h:c.g):(harsh?"…알겠어요. 더 말할게요.":"네, 더 말해 볼게요.")});
+  const reveal=st.asks===0?(harsh?1:2):(3-st.n);
+  for(let i=0;i<reveal;i++){const l=c.lines[st.n+i];if(l)st.log.push({t:l[1],line:1})}
+  st.n=Math.min(3,st.n+reveal);st.asks++;
+  if(harsh){S.harsh++;sfx("bad",[60,40,60]);toast("친구의 마음이 상했어요. 공정 질문 지수 −20")}else{sfx("ok",20)}
+  render();
+  const tk=$("#talk");if(tk&&tk.lastElementChild)tk.lastElementChild.scrollIntoView({block:"center",behavior:"smooth"});
+}
+
+/* ============ 수첩 ============ */
+function note(){
+  const t=S.tab;
+  let body="";
+  if(t==="clues"){
+    body=S.clues.length?`<div class="grid g2">${CLUE_IDS.filter(has).map(id=>`<div class="card sticky ${["","pk","gn","bl"][CLUE_IDS.indexOf(id)%4]}"><div class="tape"></div><span class="small">📍 ${LOCS[CLUES[id].loc].name}</span><br><b>${esc(CLUES[id].title)}</b><p style="white-space:pre-line">${esc(CLUES[id].text)}</p></div>`).join("")}</div>`:`<p>아직 단서가 없어요. 장소를 눌러 찾아 보세요.</p>`;
+  }else if(t==="talk"){
+    const arr=statements();
+    body=arr.length?Object.keys(CHARS).map(k=>{const mine=arr.filter(a=>a.ch===k);if(!mine.length)return"";
+      return `<h3>${avatar(k,34).replace('<svg','<svg style="vertical-align:middle"')} ${CHARS[k].name}의 증언</h3>`+mine.map(a=>{const r=S.checked[a.id];
+        return `<div class="card" style="margin:8px 0"><p style="margin:0 0 6px">“${esc(a.text)}”</p>${r==="ok"?'<span class="tag ok">✔ 단서로 사실 확인</span>':r==="bad"?'<span class="tag bad">⚠ 단서와 맞지 않음</span>':'<span class="tag">확인 전</span>'}
+        ${r?"":`<button class="btn alt" data-chk="${a.id}" type="button" style="min-height:40px;padding:4px 12px">단서로 확인하기</button>`}
+        ${S.open===a.id?`<div style="margin-top:8px"><p class="small">어떤 단서와 비교할까요?</p>${S.clues.length?S.clues.map(c=>`<button class="opt" data-cmp="${a.id}|${c}" type="button" style="min-height:44px;padding:6px 10px"><span class="box"></span><span>${esc(CLUES[c].title)}</span></button>`).join(""):"<p class='small'>모은 단서가 없어요.</p>"}</div>`:""}</div>`}).join("")}).join(""):`<p>아직 들은 증언이 없어요. 친구들에게 정중하게 물어보세요.</p>`;
+  }else{
+    const ok=Object.keys(S.checked).filter(k=>S.checked[k]==="ok").length,bad=Object.keys(S.checked).filter(k=>S.checked[k]==="bad");
+    body=`<div class="card"><h3>지금까지 정리</h3><p>사실로 확인된 증언: <b>${ok}</b>개<br>서로 맞지 않는 증언: <b>${bad.length}</b>개<br>공정 질문 지수: <b>${fairness()}</b></p>
+     ${bad.length?`<p class="card sticky pk">⚠ 맞지 않는 증언이 있어요. 하지만 <b>모순이 곧 거짓말은 아니에요.</b> 기억이 틀렸을 수도 있어요. 이유를 더 살펴보세요.</p>`:""}
+     <div class="meter"><i style="width:${fairness()}%"></i></div></div>
+     <p class="small">팁: 단서가 4개 이상이면 추리를 정리할 수 있어요.</p>`;
+  }
+  V.innerHTML=`<section class="sheet"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📒 탐정 수첩</h2><button class="btn alt" id="back" type="button">◀ 돌아가기</button></div>
+   <div class="tabs" role="tablist" style="margin-top:10px">${[["clues","단서 "+S.clues.length],["talk","증언"],["sum","정리"]].map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${t===k}" type="button">${n}</button>`).join("")}</div>
+   <div>${body}</div></section>`;
+  $("#back").onclick=()=>{sfx("page");go(["scene","char","hub","solve"].includes(S.from)?S.from:"hub")};
+  V.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;sfx("tap");render()});
+  V.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{S.open=S.open===b.dataset.chk?null:b.dataset.chk;sfx("tap");render()});
+  V.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{const [sid,cid]=b.dataset.cmp.split("|");compare(sid,cid)});
+}
+function compare(sid,cid){
+  const m=CHECK[sid];
+  if(!m){sfx("tap");toast("이 증언은 지금 가진 단서로는 확인할 수 없어요. 확인 전으로 남겨 둘게요.");return}
+  if(m.ok&&m.ok.includes(cid)){S.checked[sid]="ok";S.open=null;sfx("ok",30);toast("단서와 맞아요! 이 증언은 사실로 보여요.")}
+  else if(m.bad&&m.bad.includes(cid)){S.checked[sid]="bad";S.open=null;sfx("alert",[80,40,80]);toast("앗, 이 단서와 맞지 않아요! (거짓말이라고 단정하기는 일러요)")}
+  else{sfx("bad",30);toast("이 단서로는 확인되지 않아요. 다른 단서를 골라 보세요.");return}
+  render();
+}
+
+/* ============ 추리 ============ */
+function solve(){
+  const have=S.clues.filter(Boolean);
+  V.innerHTML=`<section class="sheet">
+   <div class="row" style="justify-content:space-between"><h2 style="margin:0">🔎 추리 정리</h2><button class="btn alt" data-go="hub" type="button">◀ 본부로</button></div>
+   <h3 style="margin-top:12px">① 열쇠는 어떻게 사라졌을까요?</h3>
+   <div role="radiogroup" aria-label="결론 선택">${CONCL.map(c=>`<button class="opt" role="radio" aria-checked="${S.concl===c.id}" data-c="${c.id}" type="button"><span class="box"></span><span>${esc(c.t)}</span></button>`).join("")}</div>
+   <h3 style="margin-top:12px">② 이유가 되는 단서를 골라요 (최대 3개)</h3>
+   ${have.map(id=>`<button class="opt ck" aria-pressed="${S.evid.includes(id)}" data-e="${id}" type="button"><span class="box"></span><span><b>${esc(CLUES[id].title)}</b><br><span class="small">${esc(CLUES[id].text.split("\n")[0].slice(0,60))}…</span></span></button>`).join("")}
+   <div class="row" style="margin-top:12px"><button class="btn big yel" id="sub" type="button" ${S.concl&&S.evid.length?"":"disabled"}>이 추리로 선생님께 말씀드리기</button></div>
+   <p class="small">${S.concl&&S.evid.length?"준비됐어요!":"결론 1개와 단서를 1개 이상 골라 주세요."} 아직 확신이 없다면 본부로 돌아가 더 알아봐도 좋아요.</p>
+  </section>`;
+  V.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.concl=b.dataset.c;sfx("tap");render();$("[data-c='"+S.concl+"']").focus()});
+  V.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const id=b.dataset.e,i=S.evid.indexOf(id);if(i>=0)S.evid.splice(i,1);else if(S.evid.length<3)S.evid.push(id);else toast("단서는 3개까지만 고를 수 있어요.");sfx("tap");render();const nb=$("[data-e='"+id+"']");if(nb)nb.focus()});
+  $("#sub").onclick=conclude;
+}
+function conclude(){
+  const right=S.concl==="mo",good=S.evid.filter(e=>KEY_EVID.includes(e)).length;
+  let e;
+  if(!right)e="wrong";else if(good<2)e="lucky";else if(S.harsh>=3)e="rough";else e="fair";
+  S.ending=e;
+  if(!pref.endings.includes(e==="wrong"?"wrong":e)){pref.endings.push(e);savePref()}
+  sfx(e==="fair"?"win":e==="rough"||e==="lucky"?"ok":"sad",e==="fair"?[100,50,100,50,200]:[120]);
+  go("ending");
+}
+
+/* ============ 결말 ============ */
+const ENDS={
+ fair:{title:"열쇠도 사람도 지켰어요",badge:"공정한 탐정",paras:[
+  "선생님과 함께 점퍼 주머니를 조심스럽게 열었어요. 그 안에서 <mark>파란 고리가 달린 창고 열쇠</mark>가 나왔어요!",
+  "모아는 깜짝 놀랐어요. “라인 가루를 꺼내고 급하게 뛰어가다가… 점퍼 주머니에 넣고 그냥 벗어 놨나 봐요. 열쇠함에 걸었다고 생각했어요.” 일부러 한 일이 아니라 <mark class='g'>기억이 어긋난 실수</mark>였어요.",
+  "탐정은 한결, 보라, 이든에게도 말했어요. “너희를 먼저 확인했던 건 단서가 필요해서였어. 정중하게 말해 줘서 고마워.” 모두 웃으며 체육창고를 열었고, 내일 대회 준비가 시작됐어요.",
+  "선생님은 <mark>열쇠 반납 칸에 ‘반납 서명’</mark>을 추가하기로 했어요. 공정한 경기는 공정한 확인에서 시작돼요."]},
+ rough:{title:"열쇠는 찾았지만 마음이 상했어요",badge:"서두른 탐정",paras:[
+  "추리는 맞았어요. 점퍼 주머니에서 <mark>창고 열쇠</mark>가 나왔고, 모아의 실수였어요.",
+  "하지만 앞에서 여러 친구에게 “너지?”, “거짓말하지 마!” 하고 몰아세운 탓에 한결과 보라, 이든은 마음이 상해 있었어요. “확인도 안 하고 우리를 의심했잖아…”",
+  "선생님은 말씀하셨어요. “정답을 찾는 것만큼 <mark class='p'>사람을 대하는 방법</mark>도 중요하단다.” 탐정은 한 명씩 찾아가 진심으로 사과했어요.",
+  "다음에는 먼저 이렇게 물어봐요. “열쇠를 찾고 있어. 그 시간에 어디에 있었는지 알려 줄래?”"]},
+ lucky:{title:"맞혔지만 근거가 부족해요",badge:"감 좋은 탐정",paras:[
+  "점퍼 주머니에서 열쇠가 나왔어요. 추리가 맞았어요! 모아의 실수였어요.",
+  "그런데 선생님이 물으셨어요. “왜 모아의 점퍼라고 생각했니? 어떤 단서가 그렇게 말해 주었지?” 고른 단서가 이유를 충분히 설명하지 못했어요.",
+  "선생님은 <mark>‘열쇠함이 비어 있었다’, ‘출입 노트에 모아의 서명이 있다’, ‘흰 가루 발자국과 점퍼’</mark> 같은 단서를 이어서 설명해 주셨어요.",
+  "맞히는 것도 좋지만, <mark class='b'>근거로 설명하는 것</mark>이 더 중요해요. 다시 도전해 단서를 이어 보세요!"]},
+ wrong:{title:"섣부른 의심은 위험해요",badge:"성급한 탐정",paras:[]}
+};
+function wrongParas(){
+  const k=S.concl,n=CHARS[k].name;
+  const why={hk:"계주 연습 일지에는 3시 30분부터 4시까지 한결의 이름이 5분마다 적혀 있었어요.",br:"도서실 좌석 기록에는 3시부터 3시 55분까지 보라의 확인 도장이 찍혀 있었어요.",ed:"이든은 열쇠함 근처에 간 적이 없었고, 응원 연습 중 조끼를 벗어 둔 것밖에 없었어요."}[k];
+  return [
+   `탐정은 “${n}가 가져간 것 같아요!”라고 말했어요. ${n}의 얼굴이 새빨개졌어요. “저 아니에요… 왜 저예요?”`,
+   `선생님이 차분히 물으셨어요. “무슨 근거가 있니?” 그리고 ${why} <mark class="p">${n}를 의심할 증거는 없었어요.</mark>`,
+   `잠시 뒤, 분실물 코너의 파란 점퍼 주머니에서 열쇠가 나왔어요. 모아의 점퍼였고, 모아가 깜빡하고 넣어 둔 것이었어요.`,
+   `${n}에게 다시 사과했지만 ${n}의 마음은 금방 풀리지 않았어요. <mark>증거 없는 의심은 친구를 아프게 해요.</mark> 이번에는 알리바이를 먼저 확인해 보세요!`
+  ];
+}
+function ending(){
+  const e=S.ending,E=ENDS[e];
+  const paras=e==="wrong"?wrongParas():E.paras;
+  const title=e==="wrong"?`${CHARS[S.concl].name}를 의심했어요: ${E.title}`:E.title;
+  const cc=S.evid.filter(x=>KEY_EVID.includes(x)).length;
+  V.innerHTML=`<section class="sheet">
+   <div class="stagger"><span class="stamp">${e==="fair"?"사건 해결":"사건 종료"}</span>
+   <h2 style="margin-top:8px">${esc(title)}</h2>
+   ${e==="wrong"?"":keyArt()}
+   ${paras.map(p=>`<p>${p}</p>`).join("")}</div>
+   <div class="card sticky ${e==="fair"?"gn":"pk"}" style="margin-top:12px"><div class="tape"></div>
+     <p style="margin:0"><b>결과 카드 · ${E.badge}</b></p>
+     <p style="margin:4px 0">모은 단서 <b>${S.clues.length}/8</b> · 확인한 증언 <b>${Object.keys(S.checked).length}</b>개 · 핵심 근거 <b>${cc}</b>개 · 공정 질문 지수 <b>${fairness()}</b></p>
+     <div class="meter"><i style="width:${fairness()}%"></i></div>
+   </div>
+   <div class="row noprint" style="margin-top:14px">
+     <button class="btn yel" id="saveImg" type="button">🖼 결과 이미지 저장</button>
+     <button class="btn alt" data-go="cards" data-key="from" data-arg="ending" type="button">💬 토론 질문 카드</button>
+     <button class="btn alt" data-go="teacher" type="button">교사용 해설</button>
+     <button class="btn" id="again" type="button">↻ 다른 결말 도전</button>
+   </div>
+   <p class="small">모은 결말: ${pref.endings.length}개 (공정한 탐정·서두른 탐정·감 좋은 탐정·성급한 탐정 4가지)</p>
+  </section>`;
+  $("#saveImg").onclick=saveImage;
+  $("#again").onclick=()=>{sfx("page");fresh();go("hub")};
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  const chars=[...text];let line="",yy=y;
+  for(const ch of chars){const t=line+ch;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line=t}
+  if(line){ctx.fillText(line,x,yy);yy+=lh}return yy;
+}
+function saveImage(){
+  try{
+    const e=S.ending,E=ENDS[e],W=1080,c=document.createElement("canvas");c.width=W;c.height=W;const x=c.getContext("2d");
+    x.fillStyle="#fbf6e6";x.fillRect(0,0,W,W);
+    x.strokeStyle="#cfd9ec";x.lineWidth=2;for(let y=120;y<W;y+=58){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+    x.strokeStyle="rgba(230,100,100,.6)";x.lineWidth=4;x.beginPath();x.moveTo(110,0);x.lineTo(110,W);x.stroke();
+    x.fillStyle="#23304a";x.fillRect(0,0,W,110);x.fillStyle="#fff";x.font="bold 46px sans-serif";x.fillText("사라진 체육창고 열쇠 · 탐정 결과 카드",50,72);
+    x.fillStyle="#ffe45e";x.fillRect(140,222,800,18);
+    x.fillStyle="#23304a";x.font="bold 70px sans-serif";x.fillText(E.badge,140,212);
+    x.font="bold 48px sans-serif";let y=wrapText(x,e==="wrong"?"섣부른 의심은 위험해요":E.title,140,320,820,64);
+    x.font="40px sans-serif";y+=14;
+    const cc=S.evid.filter(v=>KEY_EVID.includes(v)).length;
+    [`모은 단서  ${S.clues.length} / 8`,`확인한 증언  ${Object.keys(S.checked).length}개`,`핵심 근거  ${cc}개`,`공정 질문 지수  ${fairness()} / 100`].forEach(t=>{x.fillText(t,140,y);y+=62});
+    y+=10;x.strokeStyle="#23304a";x.lineWidth=5;x.strokeRect(140,y,700,44);x.fillStyle="#7bd389";x.fillRect(142,y+2,696*fairness()/100,40);
+    x.fillStyle="#23304a";x.font="bold 40px sans-serif";x.fillText(e==="fair"?"열쇠도 사람도 지켰어요!":"다음에는 더 공정하게!",140,y+130);
+    x.font="30px sans-serif";x.fillStyle="#46546f";x.fillText("가상의 이야기 · 정답보다 공정한 확인이 중요해요",140,1030);
+    c.toBlob(b=>{
+      if(!b){toast("이미지를 만들지 못했어요.");return}
+      const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="탐정_결과카드.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+      sfx("ok",30);toast("결과 이미지를 저장했어요.");
+    },"image/png");
+  }catch(err){toast("이미지 저장에 실패했어요. 화면을 캡처해 주세요.")}
+}
+
+/* ============ 토론 카드 ============ */
+function cards(){
+  const i=S.card;
+  V.innerHTML=`<section class="sheet">
+   <div class="row" style="justify-content:space-between"><h2 style="margin:0">💬 토론 질문 카드</h2><button class="btn alt" id="bk" type="button">◀ 돌아가기</button></div>
+   <p class="small">카드를 눌러 뒤집어요. 짝과 이야기하고, 모둠에서 한 가지 의견으로 모아 봐요. (${i+1}/${CARDS.length})</p>
+   <button class="flipcard ${S.flipped?"on":""}" id="fc" type="button" aria-label="토론 카드 ${i+1}번. 눌러서 뒤집기"><div class="in"><div class="f"><span style="font-size:2.4rem">❓</span><span>토론 카드 ${i+1}</span><span class="small" style="color:#fff">눌러서 뒤집기</span></div><div class="b"><span>${esc(CARDS[i])}</span></div></div></button>
+   <div class="row" style="margin-top:14px"><button class="btn alt" id="pv" type="button">◀ 이전</button><button class="btn yel" id="rd" type="button">🎲 무작위</button><button class="btn alt" id="nx" type="button">다음 ▶</button></div>
+  </section>`;
+  const sw=n=>{S.card=(n+CARDS.length)%CARDS.length;S.flipped=false;sfx("page");render()};
+  $("#fc").onclick=()=>{S.flipped=!S.flipped;sfx("page");$("#fc").classList.toggle("on",S.flipped)};
+  $("#pv").onclick=()=>sw(i-1);$("#nx").onclick=()=>sw(i+1);$("#rd").onclick=()=>sw(Math.floor(Math.random()*CARDS.length));
+  $("#bk").onclick=()=>{sfx("page");go(S.from==="ending"&&S.ending?"ending":"start")};
+}
+
+/* ============ 교사용 해설 ============ */
+function teacher(){
+  V.innerHTML=`<section class="sheet">
+   <div class="row" style="justify-content:space-between"><h2 style="margin:0">교사용 해설</h2><button class="btn alt" id="bk" type="button">◀ 돌아가기</button></div>
+   <h3 style="margin-top:12px">1. 활동 목표</h3>
+   <p>· 증거와 증언을 비교해 <mark>근거 있는 판단</mark>을 연습한다.<br>· 의심과 확인의 차이를 알고, 친구를 <mark class="g">존중하며 질문</mark>하는 태도를 기른다.<br>· 스포츠 현장의 공정(규칙·기록·확인)이 사람을 지키는 약속임을 이해한다.</p>
+   <h3>2. 사건 해설 (정답)</h3>
+   <div class="card"><p>누구도 훔치지 않았어요. 모아가 3시 35분에 열쇠를 빌려 라인 가루를 꺼낸 뒤 <b>열쇠함에 걸었다고 착각</b>하고, 열쇠를 점퍼 주머니에 넣은 채 점퍼를 벗어 분실물 코너에 두었어요.</p></div>
+   <h3>3. 단서와 증언 연결표</h3>
+   <table class="checks"><thead><tr><th>인물</th><th>증언</th><th>확인 단서</th></tr></thead><tbody>
+    <tr><td>한결</td><td>운동장에서 계주 연습</td><td>계주 연습 일지 → 사실</td></tr>
+    <tr><td>보라</td><td>도서실에서 숙제 / 창고 문 잠김 / 열쇠함 비어 있음</td><td>좌석 기록, 창고 자물쇠, 열쇠함 → 사실</td></tr>
+    <tr><td>이든</td><td>분실물 상자 옆에 조끼, 옆에 파란 점퍼</td><td>파란 체육복 점퍼 → 사실</td></tr>
+    <tr><td>모아</td><td>라인 가루를 꺼냄 / “열쇠함에 걸었다” / 점퍼를 벗어 둠</td><td>출입 노트(사실), 비어 있는 열쇠함·노트(모순), 라인 수레(사실)</td></tr>
+   </tbody></table>
+   <p class="small">핵심 근거 4가지: 비어 있는 열쇠함 · 출입 노트 · 흰 가루 발자국 · 모아의 점퍼</p>
+   <h3>4. 결말 4가지</h3>
+   <p>· <b>공정한 탐정</b>: 정답 + 근거 2개 이상 + 거친 질문 2회 이하<br>· <b>서두른 탐정</b>: 정답이지만 몰아세운 질문이 3회 이상<br>· <b>감 좋은 탐정</b>: 정답이지만 핵심 근거 부족<br>· <b>성급한 탐정</b>: 한결·보라·이든 중 한 명을 지목 → 알리바이로 반박</p>
+   <h3>5. 수업 진행 팁 (15~40분)</h3>
+   <p>① 모둠이 한 화면(큰 화면 모드)을 함께 보며 결정해요.<br>② ‘정중한 질문’과 ‘몰아세우는 질문’을 고른 모둠이 왜 그렇게 정했는지 말해 보게 해요.<br>③ 끝나면 토론 질문 카드를 1~2장 뽑아 이야기 나눠요.<br>④ 실제 학급에서 물건이 사라졌을 때의 규칙(기록·확인·사과)으로 연결해요.</p>
+   <h3>6. 유의 사항</h3>
+   <p>· 모든 학교·인물은 가상이며, 개인정보를 수집하지 않아요.<br>· 실제로 잃어버린 물건 사건을 놀이처럼 재현해 특정 학생을 지목하지 않도록 지도해 주세요.<br>· 소리와 진동은 상단의 ‘소리’ 버튼으로 끌 수 있어요.</p>
+  </section>`;
+  $("#bk").onclick=()=>{sfx("page");go(S.ending?"ending":S.clues.length?"hub":"start")};
+}
+
+/* ============ 시작 ============ */
+applyTv();
+$("#bSnd").setAttribute("aria-pressed",pref.sound);$("#bSnd").textContent=pref.sound?"소리 켬":"소리 끔";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퀴즈 트랙 레이스</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 교실 앞 화면에 띄우는 밝은 모둠 대항전
+   IDEA: 운동장 400m 트랙 레인 — 맞히면 칸을 달려 나감
+   PICTURE: 레인별 말이 놓인 트랙이 화면 위쪽 절반
+   COLOUR/TYPE: 트랙 적갈색 #b5462f, 흰 레인선, 잔디 초록 띠 / Jua + Noto Sans KR
+   LAYOUT: 트랙 → 문제 카드 → 문제 편집(접기) */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171a);--card:light-dark(#fff,#1f2226);--ink:light-dark(#1f1b16,#eeeae2);--mute:light-dark(#6b645a,#a8a196);--track:#b5462f;--grass:#3f8f4a;--line:light-dark(#e3ddd2,#30333a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 40px}
+h1{font:400 clamp(30px,5vw,46px)/1.05 Jua,sans-serif;margin:0 0 4px}
+.sub{margin:0 0 16px;color:var(--mute)}
+#track{background:var(--grass);padding:14px;border-radius:22px}
+.lane{position:relative;display:grid;grid-template-columns:90px repeat(var(--n),minmax(0,1fr)) 44px;align-items:center;background:var(--track);border-bottom:2px solid rgba(255,255,255,.75);height:58px}
+.lane:first-child{border-radius:12px 12px 0 0}.lane:last-child{border-radius:0 0 12px 12px;border-bottom:0}
+.lane .nm{font:400 18px Jua,sans-serif;color:#fff;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:100%;border-left:1px dashed rgba(255,255,255,.28)}
+.fin{height:100%;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:0 10px 10px 0}
+.lane:not(:last-child) .fin{border-radius:0}
+.tok{position:absolute;top:9px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:400 18px Jua,sans-serif;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.18);transition:left .6s cubic-bezier(.3,1.4,.5,1)}
+.lane.turn{outline:3px solid #ffd43b;outline-offset:-3px;z-index:1}
+#card{margin-top:18px;background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+#who{font:400 20px Jua,sans-serif;margin:0 0 6px}
+#q{font:700 clamp(22px,3.6vw,30px)/1.35 inherit;margin:0 0 16px;text-wrap:balance}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#opts button,.btn{min-height:56px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer}
+#opts button.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}
+#opts button.no{background:#e03131;border-color:#e03131;color:#fff}
+.btn{min-height:46px;text-align:center}
+.btn.main{background:var(--track);border-color:var(--track);color:#fff}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+#fb{min-height:1.6em;margin:14px 0 0;font-weight:700}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+summary{font:400 20px Jua,sans-serif;cursor:pointer;min-height:32px}
+textarea,select,input{width:100%;font:16px/1.5 inherit;font-family:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:220px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+label{font-weight:700;display:block;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0}
+#win{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.7);padding:20px;text-align:center}
+#win.on{display:grid}#win>div{background:var(--card);border-radius:24px;padding:30px 34px}
+#win h2{font:400 clamp(34px,7vw,56px)/1.1 Jua,sans-serif;margin:0 0 10px}
+@media(max-width:600px){.lane{grid-template-columns:84px repeat(var(--n),minmax(0,1fr)) 22px;height:48px}.tok{width:32px;height:32px;top:8px;font-size:15px}.lane .nm{font-size:15px;padding-left:6px}}
+@media (prefers-reduced-motion:reduce){.tok{transition:none}}
+footer{color:var(--mute);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>퀴즈 트랙 레이스</h1>
+<p class="sub">모둠이 돌아가며 문제를 풀고, 맞히면 트랙을 달려 나갑니다. 결승선에 먼저 닿는 모둠이 이깁니다.</p>
+<div id="track"></div>
+<section id="card">
+<p id="who"></p>
+<p id="q"></p>
+<div id="opts"></div>
+<p id="fb" role="status"></p>
+<div class="bar"><button class="btn main" id="next" hidden>다음 모둠</button><button class="btn" id="reset">처음부터</button></div>
+</section>
+<details id="edit">
+<summary>문제와 모둠 설정</summary>
+<div class="grid2">
+<div><label for="teams">모둠 이름 <small>쉼표로 구분, 2~6개</small></label><input id="teams" value="1모둠,2모둠,3모둠,4모둠"></div>
+<div><label for="len">트랙 칸 수</label><select id="len"><option>8</option><option selected>10</option><option>12</option><option>15</option></select></div>
+<div><label for="step">맞히면 전진</label><select id="step"><option value="1">1칸</option><option value="2" selected>2칸</option><option value="3">3칸</option></select></div>
+</div>
+<label for="qs">문제 <small>한 줄에 문제 | 정답 | 오답 | 오답 | 오답</small></label>
+<textarea id="qs"></textarea>
+<p class="hint">오답은 1~3개까지 넣을 수 있습니다. 보기 순서는 자동으로 섞입니다. 아래 예시 문제는 바꿔서 쓰세요.</p>
+<div class="bar"><button class="btn main" id="apply">이 설정으로 시작</button></div>
+</details>
+<footer>교육을 위한 바이브 코딩 · doyoonlab</footer>
+</div>
+<div id="win"><div><h2 id="wt"></h2><p id="wp"></p><button class="btn main" id="again">다시 하기</button></div></div>
+<script>
+{
+const SAMPLE=`우리 몸에서 가장 큰 뼈는? | 넙다리뼈 | 위팔뼈 | 정강뼈 | 척추뼈
+심장이 온몸으로 피를 보내는 혈관은? | 동맥 | 정맥 | 모세혈관 | 림프관
+1분 동안 심장이 뛰는 횟수를 무엇이라 할까? | 심박수 | 호흡수 | 혈압 | 체온
+물을 마시기 가장 좋은 때는? | 운동 전·중·후 모두 | 운동이 끝난 뒤에만 | 목마를 때만 | 마시지 않는다
+근육을 늘려 유연성을 기르는 운동은? | 스트레칭 | 줄넘기 | 팔굽혀펴기 | 달리기
+한국어로 ‘안녕하세요’를 영어로? | Hello | Thanks | Sorry | Bye
+3 × 7 은? | 21 | 24 | 18 | 27
+태양계에서 가장 큰 행성은? | 목성 | 토성 | 지구 | 화성
+대한민국의 수도는? | 서울 | 부산 | 대구 | 세종
+식물이 빛으로 양분을 만드는 과정은? | 광합성 | 호흡 | 증산 | 발효
+1시간은 몇 분? | 60분 | 100분 | 30분 | 90분
+무지개 색은 몇 가지? | 7가지 | 5가지 | 6가지 | 8가지`;
+const COLORS=['#f76707','#1971c2','#2f9e44','#ae3ec9','#e8590c','#0c8599'];
+const $=id=>document.getElementById(id);
+let cfg,pos,turn,deck,qi,locked;
+let saved=null;try{saved=JSON.parse(localStorage.getItem('quizTrack')||'null')}catch(e){}
+$('qs').value=saved?.qs??SAMPLE;if(saved){$('teams').value=saved.teams;$('len').value=saved.len;$('step').value=saved.step}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function readCfg(){
+  const teams=$('teams').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,6);
+  const qs=$('qs').value.split('\n').map(l=>l.split('|').map(s=>s.trim()).filter(Boolean)).filter(p=>p.length>=3);
+  return{teams:teams.length>=2?teams:['1모둠','2모둠'],len:+$('len').value,step:+$('step').value,qs};
+}
+function start(){
+  cfg=readCfg();$('win').classList.remove('on');
+  if(!cfg.qs.length){$('q').textContent='문제가 없습니다. 아래 설정에서 문제를 넣어 주세요.';$('opts').innerHTML='';return}
+  pos=cfg.teams.map(()=>0);turn=0;deck=shuffle(cfg.qs.map((_,i)=>i));qi=0;
+  try{localStorage.setItem('quizTrack',JSON.stringify({qs:$('qs').value,teams:$('teams').value,len:$('len').value,step:$('step').value}))}catch(e){}
+  drawTrack();ask();
+}
+function drawTrack(){
+  const t=$('track');t.style.setProperty('--n',cfg.len);
+  t.innerHTML=cfg.teams.map((nm,k)=>`<div class="lane${k===turn?' turn':''}"><span class="nm"></span>${'<span class="cell"></span>'.repeat(cfg.len)}<span class="fin"></span><span class="tok" style="background:${COLORS[k]}">${k+1}</span></div>`).join('');
+  t.querySelectorAll('.lane').forEach((ln,k)=>{ln.querySelector('.nm').textContent=cfg.teams[k];place(ln,k)});
+}
+function place(ln,k){
+  const cells=ln.querySelectorAll('.cell,.fin');const p=Math.min(pos[k],cfg.len+1);
+  const c=p===0?ln.querySelector('.nm'):cells[p-1]||cells[cells.length-1];
+  const tok=ln.querySelector('.tok');const left=p===0?c.offsetLeft+c.offsetWidth-tok.offsetWidth-2:c.offsetLeft+c.offsetWidth/2-tok.offsetWidth/2;tok.style.left=Math.max(4,left)+'px';
+}
+function ask(){
+  locked=false;$('next').hidden=true;$('fb').textContent='';
+  if(qi>=deck.length){deck=shuffle(deck);qi=0}
+  const item=cfg.qs[deck[qi++]];const ans=item[1];
+  $('who').textContent=cfg.teams[turn]+' 차례';$('who').style.color=COLORS[turn];
+  $('q').textContent=item[0];
+  const opts=shuffle(item.slice(1,5));
+  $('opts').innerHTML='';
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+o;b.addEventListener('click',()=>pick(b,o===ans,ans));$('opts').appendChild(b)});
+  document.querySelectorAll('.lane').forEach((l,k)=>l.classList.toggle('turn',k===turn));
+}
+function pick(b,ok,ans){
+  if(locked)return;locked=true;
+  [...$('opts').children].forEach(x=>{if(x.textContent.slice(x.textContent.indexOf(' ')+1)===ans)x.classList.add('ok')});
+  if(ok){pos[turn]+=cfg.step;$('fb').textContent=`정답! ${cfg.step}칸 앞으로`;}
+  else{b.classList.add('no');$('fb').textContent='아쉬워요. 정답은 「'+ans+'」';}
+  const ln=document.querySelectorAll('.lane')[turn];place(ln,turn);
+  if(pos[turn]>=cfg.len+1){setTimeout(()=>{$('wt').textContent=cfg.teams[turn]+' 결승선 통과!';$('wp').textContent=cfg.teams.map((n,k)=>`${n} ${Math.min(pos[k],cfg.len+1)}칸`).join(' · ');$('win').classList.add('on')},700);return}
+  $('next').hidden=false;$('next').focus();
+}
+$('next').addEventListener('click',()=>{turn=(turn+1)%cfg.teams.length;ask()});
+$('reset').addEventListener('click',start);$('again').addEventListener('click',start);
+$('apply').addEventListener('click',()=>{start();$('edit').open=false;scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=4){const b=$('opts').children[n-1];if(b)b.click()}});
+new ResizeObserver(()=>{if(cfg)document.querySelectorAll('.lane').forEach((l,k)=>place(l,k))}).observe($('track'));
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12213f">
+<title>나의 선수 인생</title>
+<style>
+:root{
+  --cream:#f6efe0; --paper:#fffaf0; --navy:#12213f; --red:#e63322; --yellow:#ffcf33; --teal:#1aa6a0; --ink:#1b1b1f; --mute:#5b5f6b;
+  --body:#e63322; --rel:#1aa6a0; --ach:#e0a800;
+  --fs:1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--navy);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:calc(17px*var(--fs))}
+body{min-height:100vh;display:flex;justify-content:center}
+button{font:inherit;cursor:pointer}
+.app{width:100%;max-width:520px;min-height:100vh;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  background-image:radial-gradient(rgba(18,33,63,.06) 1px,transparent 1.2px);background-size:14px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--navy);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.04em}
+.top .tools{display:flex;gap:6px}
+.chip{white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 9px;min-height:40px;font-size:.74rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.screen{display:none;flex:1;padding:18px 18px 28px;animation:in .45s ease both}
+.screen.on{display:flex;flex-direction:column}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* cover */
+.cover{background:var(--paper);border:4px solid var(--navy);box-shadow:8px 8px 0 var(--red);position:relative;padding:18px 16px 20px;margin-top:6px}
+.cover .issue{display:flex;justify-content:space-between;font-weight:900;font-size:.72rem;color:var(--red);letter-spacing:.12em;border-bottom:3px solid var(--navy);padding-bottom:6px}
+.cover h1{font-size:calc(3.3rem*var(--fs));line-height:1;margin:14px 0 4px;font-weight:900;color:var(--navy);letter-spacing:-.04em}
+.cover h1 em{font-style:normal;color:var(--red);display:block}
+.cover .sub{font-weight:700;color:var(--mute);font-size:.9rem;margin:6px 0 10px}
+.cover svg{width:100%;height:auto;display:block;margin:4px 0}
+.badge{position:absolute;right:-8px;top:78px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:.78rem;padding:8px 10px;transform:rotate(8deg);border:3px solid var(--navy);border-radius:6px}
+.btn{display:block;width:100%;min-height:54px;border:3px solid var(--navy);background:var(--red);color:#fff;font-weight:900;font-size:1.1rem;border-radius:10px;box-shadow:0 5px 0 var(--navy);padding:12px 16px;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy)}
+.btn.alt{background:var(--paper);color:var(--navy)}
+.btn.small{min-height:44px;font-size:.95rem}
+.btn:focus-visible,.chip:focus-visible,.choice:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 7px var(--navy)}
+.stack{display:grid;gap:12px;margin-top:16px}
+.note{font-size:.8rem;color:var(--mute);line-height:1.5;margin-top:14px;text-align:center}
+.nick{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-weight:800;font-size:.85rem}
+.nick input{min-height:48px;border:3px solid var(--navy);border-radius:10px;padding:8px 12px;font:inherit;background:#fff}
+
+/* gauges */
+.gauges{display:grid;gap:8px;background:var(--navy);padding:12px;border-radius:12px;color:#fff}
+.g{display:grid;grid-template-columns:56px 1fr 38px;align-items:center;gap:8px;font-weight:800;font-size:.85rem;position:relative}
+.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:50%;border-radius:99px;transition:width .8s cubic-bezier(.2,.9,.2,1)}
+.g.b i{background:var(--body)} .g.r i{background:var(--rel)} .g.a i{background:var(--ach)}
+.g .v{text-align:right;font-variant-numeric:tabular-nums}
+.delta{position:absolute;right:44px;top:-14px;font-weight:900;font-size:.85rem;animation:float 1.3s ease both;pointer-events:none}
+.delta.up{color:#8ff0a4}.delta.dn{color:#ffb3a8}
+@keyframes float{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+.prog{display:flex;gap:4px;margin:12px 0 8px}
+.prog span{flex:1;height:8px;border-radius:4px;background:rgba(18,33,63,.18)}
+.prog span.done{background:var(--navy)} .prog span.cur{background:var(--red)}
+.card{background:var(--paper);border:3px solid var(--navy);border-radius:14px;padding:16px;box-shadow:5px 5px 0 var(--navy);position:relative}
+.age{display:inline-block;background:var(--red);color:#fff;font-weight:900;padding:3px 10px;border-radius:6px;font-size:.85rem;transform:rotate(-2deg)}
+.card h2{margin:8px 0 6px;font-size:1.45rem;color:var(--navy);letter-spacing:-.02em}
+.card .ico{float:right;width:74px;height:74px;margin:0 0 6px 8px}
+.card p{margin:6px 0;line-height:1.65}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:12px;min-height:60px;font-weight:700;line-height:1.5;color:var(--ink);transition:transform .12s,background .12s}
+.choice:hover{background:#fff3c4;transform:translateX(3px)}
+.choice .k{flex:none;background:var(--navy);color:#fff;border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:900}
+.result{margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:14px;line-height:1.65;animation:in .4s ease both}
+.result b{color:var(--yellow)}
+.fx{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fx span{font-size:.78rem;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.16)}
+
+/* ending */
+.endcard{background:var(--paper);border:4px solid var(--navy);box-shadow:8px 8px 0 var(--yellow);padding:16px;position:relative;text-align:center}
+.endcard .lab{font-weight:900;color:var(--red);letter-spacing:.14em;font-size:.75rem}
+.endcard h2{font-size:calc(2.1rem*var(--fs));margin:6px 0;color:var(--navy);letter-spacing:-.04em;line-height:1.15}
+.endcard svg{width:150px;height:150px;margin:4px auto;display:block}
+.endcard p{line-height:1.7;margin:8px 0;text-align:left}
+.endcard .who{font-weight:800;color:var(--mute);font-size:.85rem}
+.miniG{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.miniG div{background:var(--navy);color:#fff;border-radius:10px;padding:8px 4px;font-weight:800;font-size:.8rem}
+.miniG b{display:block;font-size:1.4rem}
+.talk{background:#fff;border:3px dashed var(--navy);border-radius:12px;padding:12px;margin-top:14px;font-size:.92rem;line-height:1.6}
+.talk h3{margin:0 0 4px;font-size:1rem}
+.dex{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.dexi{background:var(--paper);border:3px solid var(--navy);border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:.85rem;min-height:92px}
+.dexi.lock{background:#d9d3c2;color:#8a8576}
+.dexi svg{width:44px;height:44px}
+h3.sec{margin:6px 0 0;font-size:1.25rem;color:var(--navy)}
+.history{margin:12px 0 0;padding:0;list-style:none;font-size:.85rem;text-align:left}
+.history li{padding:6px 0;border-bottom:1px dashed rgba(18,33,63,.3);display:flex;gap:8px}
+.history b{color:var(--red);min-width:42px}
+.sr{position:absolute;left:-9999px}
+
+/* TV / large */
+@media (min-width:900px){
+  body{background:var(--navy)}
+  .app{max-width:1000px;font-size:1.18em}
+  .screen{padding:26px 48px 40px}
+  .choices{grid-template-columns:repeat(3,1fr)}
+  .choice{flex-direction:column;min-height:150px}
+  .cover h1{font-size:5.4rem}
+  .badge{right:16px;top:90px}
+}
+body.big{--fs:1.18}
+@media (max-width:360px){.cover h1{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="top">
+    <span>SPORTS LIFE</span>
+    <span class="tools">
+      <button class="chip" id="tSound" aria-pressed="true" aria-label="효과음 켜기 끄기">🔊 소리</button>
+      <button class="chip" id="tVib" aria-pressed="true" aria-label="진동 켜기 끄기">📳 진동</button>
+      <button class="chip" id="tBig" aria-pressed="false" aria-label="큰 글씨 켜기 끄기">가+ 큰글씨</button>
+    </span>
+  </div>
+  <div class="sr" aria-live="polite" id="live"></div>
+
+  <!-- START -->
+  <section class="screen on" id="sStart" aria-labelledby="h1">
+    <div class="cover">
+      <div class="issue"><span>특별호 NO.10</span><span>선택이 만드는 이야기</span></div>
+      <h1 id="h1">나의<em>선수 인생</em></h1>
+      <div class="sub">아홉 살 운동장부터 서른 살까지, 열 번의 선택</div>
+      <span class="badge">결말 8가지!</span>
+      <svg viewBox="0 0 400 200" role="img" aria-label="달리는 선수의 그림">
+        <rect x="0" y="150" width="400" height="50" fill="#e63322"/>
+        <g stroke="#fff" stroke-width="3" opacity=".85"><line x1="0" y1="165" x2="400" y2="165"/><line x1="0" y1="182" x2="400" y2="182"/></g>
+        <circle cx="320" cy="60" r="38" fill="#ffcf33"/>
+        <g fill="#12213f"><circle cx="190" cy="42" r="15"/>
+          <path d="M178 62 L212 62 L222 100 L198 106 L206 140 L186 142 L176 108 L160 118 L150 104 L172 90 Z"/>
+          <path d="M214 100 L250 112 L246 126 L208 116 Z"/>
+          <path d="M184 138 L150 160 L158 172 L196 154 Z"/>
+          <path d="M204 108 L238 140 L252 132 L216 98 Z"/></g>
+        <g stroke="#12213f" stroke-width="4" opacity=".5"><line x1="40" y1="70" x2="110" y2="70"/><line x1="20" y1="92" x2="100" y2="92"/><line x1="50" y1="114" x2="120" y2="114"/></g>
+      </svg>
+    </div>
+    <label class="nick">별명 (선택 · 실명은 쓰지 마세요)
+      <input id="nick" maxlength="8" placeholder="예: 번개, 파랑새" autocomplete="off">
+    </label>
+    <div class="stack">
+      <button class="btn" id="bStart">이야기 시작하기</button>
+      <button class="btn alt small" id="bDex">결말 도감 보기 <span id="dexCount"></span></button>
+    </div>
+    <p class="note">재미로 즐기는 가상 이야기입니다. 등장하는 인물과 사건은 모두 지어낸 것이며, 실제 선수나 진로를 평가·진단하지 않습니다.<br>기록은 이 기기에만 저장되고 밖으로 전송되지 않습니다.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="sPlay" aria-label="이야기 진행">
+    <div class="gauges" aria-label="현재 상태">
+      <div class="g b"><span>💪 체력</span><div class="bar"><i id="gb"></i></div><span class="v" id="vb">50</span></div>
+      <div class="g r"><span>🤝 관계</span><div class="bar"><i id="gr"></i></div><span class="v" id="vr">50</span></div>
+      <div class="g a"><span>🏅 성취</span><div class="bar"><i id="ga"></i></div><span class="v" id="va">50</span></div>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div class="card" id="scene"></div>
+    <div id="after"></div>
+  </section>
+
+  <!-- END -->
+  <section class="screen" id="sEnd" aria-label="결말">
+    <div class="endcard" id="endcard"></div>
+    <div class="talk" id="talk"></div>
+    <div class="stack">
+      <button class="btn" id="bSave">📷 결과 카드 이미지로 저장</button>
+      <button class="btn alt small" id="bCopy">결과 글 복사하기</button>
+      <button class="btn alt small" id="bAgain">처음부터 다시 하기</button>
+      <button class="btn alt small" id="bDex2">결말 도감 보기</button>
+    </div>
+    <p class="note" id="copyMsg" role="status"></p>
+  </section>
+
+  <!-- DEX -->
+  <section class="screen" id="sDex" aria-label="결말 도감">
+    <h3 class="sec">📖 결말 도감</h3>
+    <p class="note" style="text-align:left;margin-top:4px">만난 결말만 열려요. 다른 선택으로 모든 결말을 모아 보세요.</p>
+    <div class="dex" id="dexGrid"></div>
+    <div class="stack"><button class="btn alt small" id="bBack">돌아가기</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ---------- 아이콘 (직접 그린 SVG) ---------- */
+const ICON={
+ ball:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="#ffcf33" stroke="#12213f" stroke-width="4"/><path d="M40 8v64M8 40h64M17 17c14 12 32 12 46 0M17 63c14-12 32-12 46 0" fill="none" stroke="#12213f" stroke-width="3"/></svg>',
+ shoe:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M8 50 L8 30 L26 30 L34 42 L62 46 Q74 48 74 58 L74 62 L8 62 Z" fill="#e63322" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/><path d="M8 62h66" stroke="#12213f" stroke-width="6"/><path d="M30 40l6-6M38 44l6-6" stroke="#fff" stroke-width="3"/></svg>',
+ whistle:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><circle cx="30" cy="48" r="20" fill="#1aa6a0" stroke="#12213f" stroke-width="4"/><rect x="40" y="22" width="34" height="16" rx="5" fill="#ffcf33" stroke="#12213f" stroke-width="4"/><circle cx="30" cy="48" r="6" fill="#12213f"/></svg>',
+ heart:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M40 70 C8 46 12 16 30 16 C36 16 40 20 40 24 C40 20 44 16 50 16 C68 16 72 46 40 70Z" fill="#e63322" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/></svg>',
+ band:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><rect x="6" y="28" width="68" height="24" rx="12" transform="rotate(-20 40 40)" fill="#f2c9a0" stroke="#12213f" stroke-width="4"/><rect x="30" y="30" width="20" height="20" transform="rotate(-20 40 40)" fill="#fff" stroke="#12213f" stroke-width="3"/><path d="M36 40h8M40 36v8" stroke="#e63322" stroke-width="3" transform="rotate(-20 40 40)"/></svg>',
+ book:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M10 16h28c4 0 6 2 6 6v46c0-4-2-6-6-6H10Z M70 16H42c-4 0-6 2-6 6v46c0-4 2-6 6-6h28Z" fill="#fffaf0" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/><path d="M16 28h18M16 38h18M48 28h16M48 38h16" stroke="#12213f" stroke-width="3"/></svg>',
+ medal:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M20 6h16l8 24H28ZM60 6H44l-8 24h16Z" fill="#e63322" stroke="#12213f" stroke-width="3"/><circle cx="40" cy="52" r="22" fill="#ffcf33" stroke="#12213f" stroke-width="4"/><path d="M40 40l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#12213f"/></svg>',
+ star:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M40 6l10 22 24 3-18 16 5 24-21-12-21 12 5-24L6 31l24-3Z" fill="#ffcf33" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/></svg>',
+ path:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M40 74V46L16 18M40 46l24-28" fill="none" stroke="#12213f" stroke-width="6" stroke-linecap="round"/><path d="M8 24l8-10 10 8ZM56 22l8-10 10 8Z" fill="#e63322" stroke="#12213f" stroke-width="3"/></svg>',
+ moon:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M52 8a32 32 0 1 0 20 46A26 26 0 0 1 52 8Z" fill="#ffcf33" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="20" r="3" fill="#12213f"/><circle cx="68" cy="34" r="2" fill="#12213f"/></svg>',
+ flag:'<svg viewBox="0 0 80 80" class="ico" aria-hidden="true"><path d="M20 8v66" stroke="#12213f" stroke-width="6" stroke-linecap="round"/><path d="M24 12h42l-10 14 10 14H24Z" fill="#1aa6a0" stroke="#12213f" stroke-width="4" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- 이야기 (가상) ---------- */
+// fx = [체력, 관계, 성취]
+const STAGES=[
+ {age:"9세",title:"운동장에서의 첫날",icon:"ball",
+  scene:"전학 온 첫 주, 점심시간 운동장에 아이들이 모여 있어요. 공 하나로 여러 놀이가 한꺼번에 벌어지는 중이에요. 처음 보는 얼굴들 사이에서 나는 어떻게 할까요?",
+  choices:[
+   {t:"이것저것 다 해 본다. 달리기, 공놀이, 줄넘기까지!",fx:[8,6,3],flag:"explore",res:"여러 놀이를 돌아다니다 보니 몸이 먼저 신나게 반응했어요. 친구들도 '같이 하자!' 하고 불러 줬어요."},
+   {t:"가장 재미있어 보이는 달리기에 집중해 본다.",fx:[4,0,10],flag:"solo",res:"처음 달린 50m에서 반 1등! 다만 다른 놀이 친구들과는 아직 서먹해요."},
+   {t:"일단 구경부터. 규칙을 다 이해한 뒤에 들어간다.",fx:[0,4,4],flag:"careful",res:"한참 보다 보니 규칙이 눈에 쏙 들어왔어요. 옆에서 구경하던 친구가 말을 걸어 줬어요."}]},
+ {age:"12세",title:"첫 교내 대회 전날",icon:"shoe",
+  scene:"내일은 처음 나가는 교내 달리기 대회예요. 마음이 두근거려 잠이 잘 안 올 것 같아요. 오늘 저녁, 나는 무엇을 할까요?",
+  choices:[
+   {t:"운동장에 나가 늦게까지 한 번 더 연습한다.",fx:[-10,-2,12],flag:"grind",res:"다리는 무거웠지만 자신감은 올랐어요. 대회에서 기록이 크게 줄었는데, 끝나고 다리가 후들거려요."},
+   {t:"같은 팀 친구들과 모여 서로 응원하고 가볍게 몸을 푼다.",fx:[2,12,4],flag:"team",res:"함께 웃다 보니 긴장이 풀렸어요. 결과는 중간이었지만 '네 덕에 안 떨었어' 라는 말을 들었어요."},
+   {t:"일찍 자고 컨디션을 챙긴다.",fx:[10,0,6],flag:"rest",res:"푹 자고 일어나니 몸이 가벼웠어요. 무리하지 않은 만큼 안정적으로 달렸어요."}]},
+ {age:"14세",title:"실수한 친구",icon:"heart",
+  scene:"단체 경기에서 같은 팀 친구가 결정적인 실수를 해서 역전을 당했어요. 친구는 고개를 푹 숙였고, 팀 분위기는 싸늘해요. 나는 어떻게 할까요?",
+  choices:[
+   {t:"다가가서 '다음엔 내가 도울게' 하고 어깨를 두드린다.",fx:[0,14,2],flag:"kind",res:"친구가 울컥하면서도 고맙다고 했어요. 다음 경기에서 둘의 호흡이 훨씬 좋아졌어요."},
+   {t:"실수의 원인을 짚어서 확실히 알려 준다.",fx:[0,-4,10],flag:"solo",res:"맞는 말이었지만 말투가 날카로웠어요. 기술은 늘었지만 친구의 표정이 굳었어요."},
+   {t:"아무 말 못 하고 지켜보기만 한다.",fx:[0,-6,0],res:"어색한 침묵 속에 하루가 지났어요. 내일은 먼저 말을 걸어 볼 수 있을까요?"}]},
+ {age:"15세",title:"시험과 훈련 사이",icon:"book",
+  scene:"중간고사가 일주일 앞인데, 같은 주에 지역 대회 선발전도 열려요. 시간이 부족해요. 어떻게 계획을 세울까요?",
+  choices:[
+   {t:"공부와 훈련 시간을 표로 나누어 둘 다 챙긴다.",fx:[-4,2,8],flag:"plan",res:"하루가 빡빡했지만 계획대로 해냈어요. 성적도, 선발전 기록도 나쁘지 않았어요."},
+   {t:"선발전에 모든 걸 건다. 시험은 어쩔 수 없다.",fx:[0,-4,12],flag:"grind",res:"선발전에서 좋은 기록을 냈지만, 성적표를 받은 부모님의 표정이 복잡해요."},
+   {t:"선발전을 포기하고 이번엔 시험에 집중한다.",fx:[6,6,-4],flag:"rest",res:"마음은 편했지만 선발전 날 친구들 응원을 하며 아쉬움이 밀려왔어요."}]},
+ {age:"16세",title:"부상이 찾아온 날",icon:"band",
+  scene:"훈련 중 발목을 접질렸어요. 병원에서는 '충분히 쉬고 재활하면 괜찮다'고 해요. 그런데 한 달 뒤에 큰 대회가 있어요.",
+  choices:[
+   {t:"의사 선생님 말대로 쉬고, 재활 운동을 꾸준히 한다.",fx:[10,2,-6],flag:"rehab",res:"답답한 한 달이었지만 발목은 단단하게 돌아왔어요. 대회는 못 나갔지만 다음을 기약했어요."},
+   {t:"붕대를 감고 무리해서 대회에 나간다.",fx:[-22,0,14],flag:"grind",res:"결과는 좋았지만 발목이 다시 부어올랐어요. 회복이 훨씬 길어질 것 같아요."},
+   {t:"선수 대신 팀의 기록원·응원단장 역할을 맡는다.",fx:[6,10,2],flag:"behind",res:"경기장 밖에서 보니 경기가 새롭게 보였어요. 팀원들이 '네 기록 덕분에 전략이 나왔어' 라고 말해 줬어요."}]},
+ {age:"17세",title:"눈앞의 유혹",icon:"whistle",
+  scene:"중요한 경기 도중, 심판이 못 본 사이에 상대 선수가 나를 밀쳤어요. 나도 몰래 반칙으로 갚아 줄 수 있는 순간이에요. 어떻게 할까요?",
+  choices:[
+   {t:"참고 정정당당하게 경기를 이어 간다. 끝나고 심판께 말씀드린다.",fx:[-2,8,6],flag:"honest",res:"경기는 졌지만 심판과 상대 팀 코치가 '멋진 태도'라고 칭찬했어요. 마음이 개운했어요."},
+   {t:"똑같이 몰래 갚아 준다.",fx:[0,-10,6],flag:"foul",res:"그 순간은 속이 시원했지만, 경기 후 계속 마음이 불편해요. 팀원 한 명이 눈을 피했어요."},
+   {t:"그 자리에서 손을 들어 심판에게 바로 알린다.",fx:[0,6,4],flag:"honest",res:"경기가 잠시 멈췄고, 상대는 경고를 받았어요. 용기를 낸 것에 팀원들이 박수를 보냈어요."}]},
+ {age:"18세",title:"갈림길",icon:"path",
+  scene:"졸업을 앞두고 진로를 정해야 해요. 운동을 계속할 길, 새로운 도전의 길, 둘을 이어 갈 길이 보여요.",
+  choices:[
+   {t:"선수 생활을 계속하는 팀에 지원한다.",fx:[-4,-2,12],flag:"pro",res:"새 팀의 훈련은 정말 혹독해요. 하지만 매일 성장이 눈에 보여요."},
+   {t:"대학에서 공부하며 동호회로 운동을 이어 간다.",fx:[4,6,4],flag:"balance",res:"새 친구가 생기고, 운동은 이제 숙제가 아닌 즐거움이 됐어요."},
+   {t:"체육 지도자·트레이너가 되는 길을 공부한다.",fx:[2,8,6],flag:"behind",res:"사람을 돕는 일이 내게 맞는다는 걸 실감하기 시작했어요."}]},
+ {age:"20세",title:"슬럼프",icon:"moon",
+  scene:"몇 달째 기록이 제자리예요. 연습해도 늘지 않고, 거울 속 내가 낯설어요. 하루하루가 무겁게 느껴져요.",
+  choices:[
+   {t:"코치님과 친구들에게 솔직하게 힘든 마음을 털어놓는다.",fx:[4,12,2],flag:"open",res:"'다들 그런 때가 있어'라는 말에 눈물이 났어요. 혼자가 아니라는 사실이 큰 힘이 됐어요."},
+   {t:"더 많이, 더 오래 훈련해서 이겨 낸다.",fx:[-16,-6,8],flag:"grind",res:"몸은 점점 지쳐 가고 있어요. 기록은 조금 올랐지만 웃는 날이 줄었어요."},
+   {t:"잠시 쉬면서 좋아하는 다른 활동을 해 본다.",fx:[12,4,-4],flag:"rest",res:"산책, 그림, 친구와 영화. 쉬는 동안 운동이 왜 좋았는지 다시 떠올랐어요."}]},
+ {age:"24세",title:"후배의 질문",icon:"flag",
+  scene:"새로 들어온 후배가 찾아와 말해요. '선배, 저는 재능이 없는 것 같아요. 어떻게 해야 해요?'",
+  choices:[
+   {t:"내가 겪은 실패와 극복 과정을 솔직하게 들려준다.",fx:[0,12,2],flag:"mentor",res:"후배의 눈이 반짝였어요. 이후 둘은 함께 훈련하는 든든한 짝이 됐어요."},
+   {t:"'재능보다 노력이야' 하고 훈련 계획을 짜 준다.",fx:[-2,4,8],flag:"plan",res:"후배는 계획표를 들고 열심히 노력해요. 나도 덩달아 더 성실해졌어요."},
+   {t:"내 훈련이 바빠서 다음에 얘기하자고 한다.",fx:[0,-8,4],flag:"solo",res:"후배는 고개를 끄덕이고 돌아갔지만, 그 뒷모습이 오래 마음에 남았어요."}]},
+ {age:"30세",title:"마지막 질문",icon:"medal",
+  scene:"어느새 서른. 몸의 변화가 느껴지고, 앞으로의 방향을 정할 때가 왔어요. 나는 이 이야기를 어떻게 마무리할까요?",
+  choices:[
+   {t:"마지막 큰 도전에 나선다. 끝까지 해 보고 싶다.",fx:[-6,2,14],flag:"pro",res:"결과가 어떻든 후회는 없을 것 같아요. 관중석에서 응원하는 얼굴들이 보여요."},
+   {t:"선수 생활을 정리하고 다음 세대를 가르친다.",fx:[4,12,4],flag:"mentor",res:"운동장에서 아이들에게 호루라기를 불어 주는 내 모습이 자연스러워요."},
+   {t:"가볍게 즐기는 생활체육인으로 오래 운동한다.",fx:[12,8,0],flag:"balance",res:"승부보다 건강과 웃음이 먼저예요. 주말마다 운동장에서 친구들과 만나요."}]}
+];
+
+/* ---------- 결말 ---------- */
+const ENDINGS={
+ legend:{name:"전설의 에이스",icon:"medal",need:"체력·관계·성취가 모두 높아요",
+  text:"실력, 건강, 사람. 세 가지를 모두 지켜 낸 드문 이야기예요. 사람들은 당신의 기록보다 경기장에서의 태도를 더 오래 기억해요.",
+  talk:"모든 걸 다 가지려는 선택이 쉽지는 않아요. 어느 순간에 무엇을 먼저 챙겼는지 되돌아볼까요?"},
+ coach:{name:"마을의 인기 코치",icon:"whistle",need:"관계가 특히 높고 지도자의 길",
+  text:"당신의 호루라기 소리에 아이들이 모여들어요. 이기는 법보다 함께 뛰는 즐거움을 알려 주는 사람으로 기억돼요.",
+  talk:"좋은 지도자는 어떤 말과 행동을 하는 사람일까요? 주변에서 떠오르는 예를 이야기해 봐요."},
+ fair:{name:"정정당당 모범 선수",icon:"flag",need:"정직한 선택을 두 번 이상 했어요",
+  text:"승패보다 태도로 이름을 남겼어요. 당신과 겨룬 상대들이 '그 사람과 뛰면 즐겁다'고 말해요.",
+  talk:"이기고 싶은 마음과 공정함이 부딪칠 때, 나는 어떻게 하고 싶나요? 이유도 함께 나눠 봐요."},
+ solo:{name:"외로운 기록 수집가",icon:"star",need:"성취가 높고 관계가 낮아요",
+  text:"숫자로는 누구보다 빛났어요. 하지만 기쁜 순간을 함께 나눌 사람이 적어 마음 한켠이 조용해요. 지금이라도 옆을 돌아볼 수 있어요.",
+  talk:"성취를 이루는 데 다른 사람들은 어떤 도움이 될 수 있을까요?"},
+ rise:{name:"다시 일어선 선수",icon:"band",need:"쉼과 회복의 선택을 챙겼어요",
+  text:"넘어지고, 쉬고, 다시 일어났어요. 쉬어 가는 것도 실력이라는 걸 아는 단단한 선수가 되었어요.",
+  talk:"몸이나 마음이 힘들 때 쉬는 것과 포기하는 것은 어떻게 다를까요?"},
+ behind:{name:"무대 뒤의 전문가",icon:"book",need:"기록·분석·지도 쪽 길을 선택했어요",
+  text:"경기장 한가운데가 아니어도 스포츠를 빛나게 하는 방법은 많아요. 당신의 분석과 응원이 팀을 움직이는 힘이 되었어요.",
+  talk:"스포츠에는 선수 말고 어떤 역할들이 있을까요? 해 보고 싶은 역할도 말해 봐요."},
+ tired:{name:"쉼표가 필요한 사람",icon:"moon",need:"어느 게이지가 많이 낮아졌어요",
+  text:"열심히 달려온 만큼 지쳐 있어요. 지금은 속도를 늦추고 몸과 마음, 사람들을 다시 챙길 시간이에요. 이야기는 아직 끝나지 않았어요.",
+  talk:"어떤 선택이 게이지를 크게 줄였나요? 다시 고른다면 무엇을 바꾸고 싶나요?"},
+ fun:{name:"오래 뛰는 생활체육인",icon:"ball",need:"균형을 잡으며 즐겼어요",
+  text:"우승 트로피는 없어도, 주말마다 웃으며 뛰는 몸과 오랜 친구들이 있어요. 가장 오래 달리는 사람은 즐기는 사람이에요.",
+  talk:"내가 오래 즐길 수 있는 운동은 무엇일까요? 친구와 함께할 방법도 생각해 봐요."}
+};
+const ORDER=["legend","coach","fair","solo","rise","behind","tired","fun"];
+
+function decide(s){
+  const f=s.flags, c=k=>f[k]||0;
+  if(Math.min(s.b,s.r,s.a)<=22) return "tired";
+  if(s.b>=62&&s.r>=62&&s.a>=62) return "legend";
+  if(s.a>=70&&s.r<=48) return "solo";
+  if(c("honest")>=1&&c("foul")===0&&s.r>=58&&c("grind")<=1&&s.a>=50) return "fair";
+  if(s.r>=64&&(c("mentor")>=1||c("behind")>=1)&&s.b>=40) return "coach";
+  if(c("behind")>=2||(c("behind")>=1&&c("plan")>=1)) return "behind";
+  if(c("rehab")+c("rest")+c("open")>=2) return "rise";
+  return "fun";
+}
+
+/* ---------- 상태 / 도구 ---------- */
+const $=id=>document.getElementById(id);
+let S, soundOn=true, vibOn=true, ac=null, nickname="";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setPress(btn,on){btn.setAttribute("aria-pressed",on?"true":"false")}
+function beep(freq,dur,type,vol,when){
+  if(!soundOn)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(when||0);
+    o.type=type||"square";o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(vol||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.02);
+  }catch(e){}
+}
+const sfx={
+ pick(){beep(520,.09,"square");beep(780,.12,"square",.07,.07)},
+ up(){beep(660,.1,"triangle");beep(880,.14,"triangle",.07,.09)},
+ down(){beep(300,.16,"sawtooth",.05);beep(220,.2,"sawtooth",.05,.12)},
+ end(){[523,659,784,1046].forEach((f,i)=>beep(f,.22,"triangle",.08,i*.13))},
+ whistle(){beep(1900,.25,"sine",.06);beep(1700,.3,"sine",.06,.2)}
+};
+function vib(p){if(vibOn&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  const el=$(id);el.classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
+}
+const clamp=v=>Math.max(0,Math.min(100,v));
+
+/* ---------- 진행 ---------- */
+function newGame(){
+  S={i:0,b:50,r:50,a:50,flags:{},log:[]};
+  nickname=($("nick").value||"").trim().slice(0,8);
+  renderProg();updG(true);loadStage();show("sPlay");sfx.whistle();vib(30);
+}
+function renderProg(){
+  $("prog").innerHTML=STAGES.map((_,k)=>`<span class="${k<S.i?"done":k===S.i?"cur":""}"></span>`).join("");
+}
+function updG(init){
+  [["b","gb","vb"],["r","gr","vr"],["a","ga","va"]].forEach(([k,bar,v])=>{
+    $(bar).style.width=S[k]+"%";$(v).textContent=S[k];
+  });
+}
+function loadStage(){
+  const st=STAGES[S.i];renderProg();$("after").innerHTML="";
+  $("scene").innerHTML=`${ICON[st.icon]}<span class="age">${st.age} · ${S.i+1}/${STAGES.length}</span>
+    <h2>${st.title}</h2><p>${st.scene}</p>
+    <div class="choices" role="group" aria-label="선택지">${st.choices.map((c,k)=>
+      `<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span>${c.t}</span></button>`).join("")}</div>`;
+  $("scene").querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  $("live").textContent=`${st.age}, ${st.title}. ${st.scene}`;
+  const first=$("scene").querySelector(".choice");if(first&&S.i>0)first.focus({preventScroll:true});
+}
+let locked=false;
+function pick(k){
+  if(locked)return;locked=true;
+  const st=STAGES[S.i],c=st.choices[k];
+  document.querySelectorAll("#scene .choice").forEach((b,j)=>{b.disabled=true;if(j!==k)b.style.opacity=.4;else b.style.background="#fff3c4"});
+  const d=[c.fx[0],c.fx[1],c.fx[2]], before=[S.b,S.r,S.a];
+  S.b=clamp(S.b+d[0]);S.r=clamp(S.r+d[1]);S.a=clamp(S.a+d[2]);
+  if(c.flag)S.flags[c.flag]=(S.flags[c.flag]||0)+1;
+  S.log.push({age:st.age,t:c.t});
+  updG();
+  ["b","r","a"].forEach((key,n)=>{
+    const real=[S.b,S.r,S.a][n]-before[n];
+    if(real!==0){
+      const el=document.createElement("span");el.className="delta "+(real>0?"up":"dn");el.textContent=(real>0?"+":"")+real;
+      document.querySelector(".g."+key).appendChild(el);setTimeout(()=>el.remove(),1400);
+    }
+  });
+  const net=d[0]+d[1]+d[2];
+  if(net>=0){sfx.up();vib(25)}else{sfx.down();vib([40,40,40])}
+  const lab=["체력","관계","성취"];
+  const tags=d.map((v,n)=>v?`<span>${lab[n]} ${v>0?"+":""}${v}</span>`:"").join("");
+  const last=S.i===STAGES.length-1;
+  $("after").innerHTML=`<div class="result" id="resBox" tabindex="-1"><b>그 결과는…</b><br>${c.res}<div class="fx">${tags}</div></div>
+    <div class="stack"><button class="btn" id="bNext">${last?"결말 보기":"다음 이야기로"}</button></div>`;
+  $("live").textContent=c.res;
+  $("bNext").addEventListener("click",next);$("bNext").focus({preventScroll:true});
+  $("after").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){
+  locked=false;S.i++;
+  if(S.i>=STAGES.length){finish();return}
+  loadStage();window.scrollTo({top:0,behavior:"smooth"});
+}
+function finish(){
+  const key=decide(S),e=ENDINGS[key];S.end=key;
+  const got=JSON.parse(store.get("nsl_dex")||"[]");
+  const isNew=!got.includes(key);if(isNew){got.push(key);store.set("nsl_dex",JSON.stringify(got))}
+  const who=nickname?`${nickname}의 `:"";
+  $("endcard").innerHTML=`<div class="lab">${isNew?"NEW! 새 결말":"결말"} · 30세의 나</div>
+    <div class="who">${who}선수 인생</div>
+    <h2>${e.name}</h2>
+    ${ICON[e.icon].replace('class="ico"','')}
+    <p>${e.text}</p>
+    <div class="miniG"><div>💪 체력<b>${S.b}</b></div><div>🤝 관계<b>${S.r}</b></div><div>🏅 성취<b>${S.a}</b></div></div>
+    <ul class="history">${S.log.map(l=>`<li><b>${l.age}</b><span>${l.t}</span></li>`).join("")}</ul>`;
+  $("talk").innerHTML=`<h3>💬 이야기 나누기</h3>${e.talk}<br><span style="color:var(--mute);font-size:.82rem">결말 도감 ${got.length}/${ORDER.length} 수집 · 재미로 즐기는 가상 이야기입니다.</span>`;
+  $("copyMsg").textContent="";
+  show("sEnd");sfx.end();vib([60,40,60,40,120]);
+  $("live").textContent=`결말: ${e.name}. ${e.text}`;
+}
+
+/* ---------- 도감 ---------- */
+let dexFrom="sStart";
+function openDex(from){
+  dexFrom=from;const got=JSON.parse(store.get("nsl_dex")||"[]");
+  $("dexGrid").innerHTML=ORDER.map(k=>{
+    const e=ENDINGS[k],ok=got.includes(k);
+    return `<div class="dexi ${ok?"":"lock"}">${ok?ICON[e.icon].replace('class="ico"',''):'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="34" width="44" height="34" rx="6" fill="#8a8576"/><path d="M28 34v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#8a8576" stroke-width="6"/></svg>'}<br>${ok?e.name:"???"}<br><span style="font-weight:600;font-size:.74rem">${ok?"":"힌트: "+e.need}</span></div>`;
+  }).join("");
+  show("sDex");
+}
+function dexCount(){
+  const got=JSON.parse(store.get("nsl_dex")||"[]");$("dexCount").textContent=`(${got.length}/${ORDER.length})`;
+}
+
+/* ---------- 결과 카드 이미지 ---------- */
+function wrap(ctx,text,x,y,maxW,lh,maxLines){
+  let line="",n=0;
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line="";n++;if(maxLines&&n>=maxLines)return y}
+    line+=ch;
+  }
+  if(line){ctx.fillText(line,x,y);y+=lh}
+  return y;
+}
+function saveImage(){
+  const e=ENDINGS[S.end],W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d"),F='"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  x.fillStyle="#f6efe0";x.fillRect(0,0,W,H);
+  x.fillStyle="#12213f";x.fillRect(0,0,W,120);
+  x.fillStyle="#fff";x.font="900 40px "+F;x.fillText("SPORTS LIFE · 나의 선수 인생",48,76);
+  x.fillStyle="#fffaf0";x.fillRect(60,170,960,1030);x.strokeStyle="#12213f";x.lineWidth=10;x.strokeRect(60,170,960,1030);
+  x.fillStyle="#e63322";x.fillRect(90,200,900,12);
+  x.textAlign="center";
+  x.fillStyle="#e63322";x.font="900 36px "+F;x.fillText("30세의 나",W/2,270);
+  x.fillStyle="#5b5f6b";x.font="800 38px "+F;x.fillText((nickname?nickname+"의 ":"")+"선수 인생",W/2,330);
+  x.fillStyle="#12213f";x.font="900 108px "+F;x.fillText(e.name,W/2,460);
+  // 메달 그림
+  x.fillStyle="#ffcf33";x.strokeStyle="#12213f";x.lineWidth=10;x.beginPath();x.arc(W/2,610,100,0,Math.PI*2);x.fill();x.stroke();
+  x.fillStyle="#12213f";x.beginPath();
+  for(let i=0;i<10;i++){const r=i%2?38:84,a=-Math.PI/2+i*Math.PI/5;x.lineTo(W/2+Math.cos(a)*r,610+Math.sin(a)*r)}x.closePath();x.fill();
+  x.textAlign="left";x.fillStyle="#1b1b1f";x.font="600 38px "+F;
+  let y=780;y=wrap(x,e.text,110,y,860,58,5);
+  // 게이지
+  y=Math.max(y+20,1000);
+  const bars=[["체력",S.b,"#e63322"],["관계",S.r,"#1aa6a0"],["성취",S.a,"#e0a800"]];
+  bars.forEach((b,i)=>{
+    const yy=y+i*58;x.fillStyle="#12213f";x.font="900 32px "+F;x.fillText(b[0],110,yy+8);
+    x.fillStyle="#d9d3c2";x.fillRect(240,yy-22,620,30);x.fillStyle=b[2];x.fillRect(240,yy-22,6.2*b[1],30);
+    x.fillStyle="#12213f";x.fillText(String(b[1]),885,yy+8);
+  });
+  x.textAlign="center";x.fillStyle="#5b5f6b";x.font="600 28px "+F;
+  x.fillText("재미로 즐기는 가상 이야기입니다 · 진로·능력을 평가하지 않아요",W/2,1275);
+  x.fillText("결말 8가지 중 하나 · 나의 선수 인생",W/2,1315);
+  c.toBlob(b=>{
+    if(!b){$("copyMsg").textContent="이미지를 만들지 못했어요. 화면을 캡처해 주세요.";return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-athlete-life.png";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    $("copyMsg").textContent="이미지를 저장했어요. (저장이 안 되면 화면을 캡처해 주세요)";
+  },"image/png");
+  sfx.pick();vib(20);
+}
+function copyText(){
+  const e=ENDINGS[S.end];
+  const t=`🏅 나의 선수 인생 · 결말: ${e.name}\n체력 ${S.b} / 관계 ${S.r} / 성취 ${S.a}\n${e.text}\n(재미로 즐기는 가상 이야기예요)`;
+  const done=()=>{$("copyMsg").textContent="결과 글을 복사했어요!"};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done);
+  sfx.pick();
+}
+function fallback(t,done){
+  const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done()}catch(e){$("copyMsg").textContent="복사가 안 돼요. 화면 글을 직접 선택해 주세요."}
+  ta.remove();
+}
+
+/* ---------- 이벤트 ---------- */
+$("bStart").addEventListener("click",()=>{locked=false;newGame()});
+$("bAgain").addEventListener("click",()=>{locked=false;dexCount();show("sStart")});
+$("bDex").addEventListener("click",()=>openDex("sStart"));
+$("bDex2").addEventListener("click",()=>openDex("sEnd"));
+$("bBack").addEventListener("click",()=>{dexCount();show(dexFrom)});
+$("bSave").addEventListener("click",saveImage);
+$("bCopy").addEventListener("click",copyText);
+$("tSound").addEventListener("click",e=>{soundOn=!soundOn;setPress(e.currentTarget,soundOn);e.currentTarget.textContent=soundOn?"🔊 소리":"🔇 소리";if(soundOn)sfx.pick();store.set("nsl_sound",soundOn?"1":"0")});
+$("tVib").addEventListener("click",e=>{vibOn=!vibOn;setPress(e.currentTarget,vibOn);e.currentTarget.textContent=vibOn?"📳 진동":"📴 진동";vib(30);store.set("nsl_vib",vibOn?"1":"0")});
+$("tBig").addEventListener("click",e=>{const on=!document.body.classList.contains("big");document.body.classList.toggle("big",on);setPress(e.currentTarget,on);store.set("nsl_big",on?"1":"0")});
+document.addEventListener("keydown",e=>{
+  if(e.target&&e.target.tagName==="INPUT")return;
+  if($("sPlay").classList.contains("on")){
+    if(["1","2","3"].includes(e.key)){const b=document.querySelector('#scene .choice[data-k="'+(+e.key-1)+'"]');if(b&&!b.disabled)b.click()}
+    else if(e.key==="Enter"&&$("bNext")&&document.activeElement!==$("bNext")){const n=$("bNext");if(n)n.click()}
+  }
+});
+// 저장된 설정 복원
+if(store.get("nsl_sound")==="0")$("tSound").click();
+if(store.get("nsl_vib")==="0")$("tVib").click();
+if(store.get("nsl_big")==="1")$("tBig").click();
+dexCount();
+})();
+</script>
+</body>
+</html>

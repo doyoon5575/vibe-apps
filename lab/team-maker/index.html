@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고른 팀 나누기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 실무적인 교실 도구
+   IDEA: 운동장에 놓는 색 조끼 더미 — 팀마다 조끼 색
+   PICTURE: 결과 팀 카드가 곧 그림, 팀별 실력 막대
+   COLOUR/TYPE: 흰 바탕, 짙은 남색 글자, 조끼 4색 / IBM Plex Sans KR
+   LAYOUT: 왼쪽 입력, 오른쪽 결과, 600px 아래 세로로 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#14161b);--card:light-dark(#fff,#1d2027);--ink:light-dark(#18202e,#eceef2);--mute:light-dark(#5b6474,#a3aab7);--line:light-dark(#e2e4e8,#2d313a);--acc:#0f6e5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:62ch}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;padding:20px max(5vw,16px) 40px;max-width:1240px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label:first-child{margin-top:0}
+small{color:var(--mute);font-weight:400}
+textarea,input,select{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:200px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+#teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.team h3{margin:0;padding:12px 14px;color:#fff;font-size:18px;display:flex;justify-content:space-between}
+.team ul{list-style:none;margin:0;padding:8px 14px 12px}
+.team li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.team li:last-child{border:0}
+.meta{padding:0 14px 14px;color:var(--mute);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px}.bar i{display:block;height:100%;border-radius:4px}
+.empty{color:var(--mute);padding:40px 10px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+#msg{margin:12px 0 0;color:#c0392b;font-size:14px;min-height:1em}
+.sum{margin:0 0 14px;color:var(--mute)}
+footer{padding:0 max(5vw,16px) 30px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>고른 팀 나누기</h1>
+<p>실력·성별을 고르게 섞고, 꼭 같이 둘 사람과 떨어뜨릴 사람 조건까지 지켜 팀을 나눕니다. 입력한 이름은 이 화면 밖으로 나가지 않습니다.</p>
+</header>
+<main>
+<section class="panel">
+<label for="list">명단 <small>한 줄에 이름 실력(1~5) 성별(남/여)</small></label>
+<textarea id="list"></textarea>
+<label for="n">팀 수</label>
+<select id="n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+<label for="tog">꼭 같은 팀 <small>한 줄에 이름,이름</small></label>
+<input id="tog" placeholder="예: 서준,하린">
+<label for="apart">다른 팀으로 <small>한 줄에 이름,이름 · 여러 쌍은 / 로 구분</small></label>
+<input id="apart" placeholder="예: 민준,도현 / 지우,예린">
+<div class="row"><button class="main" id="go">팀 나누기</button><button id="again">다시 섞기</button><button id="copy">결과 복사</button></div>
+<p id="msg" role="status"></p>
+</section>
+<section>
+<p class="sum" id="sum">예시 명단 24명이 들어 있습니다. 내 명단으로 바꿔 쓰세요.</p>
+<div id="teams"><div class="empty">왼쪽에서 ‘팀 나누기’를 누르면 여기에 팀이 나옵니다.</div></div>
+</section>
+</main>
+<footer>교육을 위한 바이브 코딩 · doyoonlab</footer>
+<script>
+{
+const COLORS=['#d9480f','#1c7ed6','#2b8a3e','#7048e8','#c2255c','#0b7285'];
+const NAMES=['주황','파랑','초록','보라','분홍','청록'];
+const sample=`서준 5 남
+하린 4 여
+민준 3 남
+지우 5 여
+도현 2 남
+예린 3 여
+시우 4 남
+수아 2 여
+주원 1 남
+서윤 4 여
+건우 3 남
+하은 5 여
+우진 2 남
+지아 1 여
+현우 4 남
+채원 3 여
+준서 5 남
+다인 2 여
+유찬 3 남
+소율 4 여
+태윤 1 남
+나연 3 여
+은호 2 남
+윤서 5 여`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved=null;try{saved=JSON.parse(localStorage.getItem('teamMaker')||'null')}catch(e){}
+$('list').value=saved?.list??sample;
+if(saved){$('n').value=saved.n;$('tog').value=saved.tog;$('apart').value=saved.apart}
+let last=[];
+function pairs(s){return s.split('/').map(x=>x.split(',').map(y=>y.trim()).filter(Boolean)).filter(p=>p.length>=2)}
+function parse(){
+  const people=[],bad=[];
+  $('list').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const p=l.split(/\s+/);const name=p[0];const lv=Math.min(5,Math.max(1,parseInt(p[1])||3));
+    const sx=(p[2]||'').startsWith('여')?'여':(p[2]||'').startsWith('남')?'남':'-';
+    if(people.some(q=>q.name===name))bad.push(name);else people.push({name,lv,sx});
+  });return{people,bad};
+}
+function solve(){
+  const {people,bad}=parse();const n=+$('n').value;$('msg').textContent='';$('msg').style.color='';
+  if(bad.length){$('msg').textContent='이름이 겹칩니다: '+bad.join(', ')+' (한 명만 반영)'}
+  if(people.length<n){$('msg').textContent='사람 수가 팀 수보다 적습니다.';return}
+  const idx=new Map(people.map((p,i)=>[p.name,i]));
+  // 같이 묶기: 간단한 합치기
+  const parent=people.map((_,i)=>i);const f=i=>parent[i]===i?i:(parent[i]=f(parent[i]));
+  pairs($('tog').value).forEach(g=>{const ids=g.map(x=>idx.get(x)).filter(x=>x!==undefined);ids.slice(1).forEach(i=>parent[f(i)]=f(ids[0]))});
+  const groups={};people.forEach((p,i)=>{(groups[f(i)]??=[]).push(i)});
+  const units=Object.values(groups);
+  const apart=pairs($('apart').value).map(g=>g.map(x=>idx.get(x)).filter(x=>x!==undefined)).filter(g=>g.length>=2);
+  const target=people.length/n;let best=null,bestScore=Infinity;
+  for(let t=0;t<300;t++){
+    const order=units.slice().sort((a,b)=>(b.length-a.length)||(sum(b)-sum(a))+(Math.random()-.5)*2.2);
+    const teams=Array.from({length:n},()=>[]);let ok=true;
+    for(const u of order){
+      let pick=-1,ps=Infinity;
+      for(let k=0;k<n;k++){
+        const tm=teams[k];
+        if(apart.some(g=>g.some(a=>u.includes(a))&&g.some(b=>tm.includes(b))))continue;
+        if(tm.length+u.length>Math.ceil(target)+ (u.length>1?u.length-1:0))continue;
+        const s=tm.length*40+sum(tm)*3+Math.abs(sexDiff(tm.concat(u)))*6+Math.random();
+        if(s<ps){ps=s;pick=k}
+      }
+      if(pick<0){ok=false;break}teams[pick].push(...u);
+    }
+    if(!ok)continue;
+    const sums=teams.map(sum),sizes=teams.map(x=>x.length);
+    const score=(Math.max(...sums)-Math.min(...sums))*4+(Math.max(...sizes)-Math.min(...sizes))*20+teams.reduce((a,tm)=>a+Math.abs(sexDiff(tm)),0)*3;
+    if(score<bestScore){bestScore=score;best=teams}
+  }
+  function sum(a){return a.reduce((s,i)=>s+people[i].lv,0)}
+  function sexDiff(a){return a.reduce((s,i)=>s+(people[i].sx==='남'?1:people[i].sx==='여'?-1:0),0)}
+  if(!best){$('msg').textContent='조건을 모두 지키는 팀을 찾지 못했습니다. 같이·따로 조건을 줄여 보세요.';return}
+  last=best.map(tm=>tm.map(i=>people[i]));render();
+  try{localStorage.setItem('teamMaker',JSON.stringify({list:$('list').value,n:$('n').value,tog:$('tog').value,apart:$('apart').value}))}catch(e){}
+}
+function render(){
+  const max=Math.max(...last.map(t=>t.reduce((s,p)=>s+p.lv,0)));
+  $('sum').textContent=`${last.reduce((s,t)=>s+t.length,0)}명을 ${last.length}팀으로 나눴습니다. 막대는 팀 실력 합계입니다.`;
+  $('teams').innerHTML=last.map((t,k)=>{const s=t.reduce((a,p)=>a+p.lv,0);const m=t.filter(p=>p.sx==='남').length,w=t.filter(p=>p.sx==='여').length;
+    return `<article class="team"><h3 style="background:${COLORS[k]}"><span>${NAMES[k]} 팀</span><span>${t.length}명</span></h3><ul>${t.slice().sort((a,b)=>b.lv-a.lv).map(p=>`<li><span>${esc(p.name)}</span><span>${'●'.repeat(p.lv)}<span style="opacity:.25">${'●'.repeat(5-p.lv)}</span></span></li>`).join('')}</ul><div class="meta">실력 합 ${s} · 남 ${m} · 여 ${w}<div class="bar"><i style="width:${s/max*100}%;background:${COLORS[k]}"></i></div></div></article>`}).join('');
+}
+$('go').addEventListener('click',solve);$('again').addEventListener('click',solve);
+$('copy').addEventListener('click',async()=>{if(!last.length){$('msg').textContent='먼저 팀을 나눠 주세요.';return}
+  const txt=last.map((t,k)=>`${NAMES[k]} 팀: ${t.map(p=>p.name).join(', ')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('msg').style.color='var(--acc)';$('msg').textContent='복사했습니다.'}catch(e){$('msg').textContent='복사가 막혀 있습니다. 결과를 길게 눌러 복사하세요.'}});
+}
+</script>
+</body>
+</html>

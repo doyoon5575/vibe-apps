@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efdc">
+<title>던지기 물리 실험실</title>
+<style>
+:root{
+  --paper:#f6f2e2; --paper2:#ece6cd; --grid:#d8d2b6; --gridM:#bdb48f;
+  --ink:#1c2a48; --ink2:#44506e; --blue:#1f5fbf; --orange:#d9480f; --red:#c92a2a;
+  --green:#3f8f3a; --green2:#2e6f2b; --card:#fffdf4; --line:#1c2a48;
+  --fs:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body.big{--fs:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+header h1{font-size:1rem;white-space:nowrap;margin:0;flex:1;letter-spacing:-.02em;display:flex;align-items:center;gap:.4rem}
+.iconbtn{background:transparent;border:2px solid #ffffff88;color:#fff;border-radius:10px;padding:.25rem .6rem;min-height:40px;font-size:.85rem;font-weight:700}
+.iconbtn[aria-pressed="true"]{background:#fff;color:var(--ink)}
+nav{display:flex;gap:.3rem;padding:.5rem .6rem 0;max-width:1200px;margin:0 auto}
+nav button{flex:1;border:2px solid var(--line);border-bottom:none;background:var(--paper2);border-radius:12px 12px 0 0;padding:.55rem .2rem;font-weight:800;min-height:46px;font-size:.95rem}
+nav button[aria-selected="true"]{background:var(--card);box-shadow:0 3px 0 var(--card)}
+nav .badge{display:inline-block;background:var(--orange);color:#fff;border-radius:99px;font-size:.7rem;padding:0 .4rem;margin-left:.2rem}
+main{max-width:1200px;margin:0 auto;padding:0 .6rem 2rem}
+.panel{display:none;background:var(--card);border:2px solid var(--line);border-radius:0 0 16px 16px;padding:.8rem;box-shadow:4px 4px 0 var(--ink)}
+.panel.on{display:block}
+.stage{display:grid;gap:.8rem}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);align-items:start}}
+.canvaswrap{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);position:relative}
+canvas#view{display:block;width:100%;height:min(56vw,340px);min-height:240px;touch-action:manipulation}
+@media(min-width:900px){canvas#view{height:min(46vw,520px)}}
+.hud{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:#fffdf4ee;border:2px solid var(--line);border-radius:8px;padding:0 .5rem;font-weight:800;font-size:.85rem}
+.card{border:2px solid var(--line);border-radius:12px;padding:.7rem;background:#fff;margin-bottom:.7rem}
+.card h2{margin:0 0 .4rem;font-size:1rem;display:flex;align-items:center;gap:.4rem}
+.step{background:var(--orange);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-grid;place-items:center;font-size:.85rem;flex:none}
+.row{display:flex;align-items:center;gap:.5rem;margin:.35rem 0}
+.row label{width:4.2rem;font-weight:800;flex:none}
+.row output{width:4.6rem;text-align:right;font-weight:900;font-variant-numeric:tabular-nums;flex:none;color:var(--blue)}
+input[type=range]{flex:1;min-width:0;height:34px;accent-color:var(--orange)}
+.seg{display:flex;gap:.3rem;flex:1;flex-wrap:wrap}
+.seg button{flex:1;min-width:3.2rem;border:2px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .3rem;min-height:44px;font-weight:800}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.predrow{display:flex;gap:.4rem;align-items:center}
+.predrow input[type=number]{flex:1;min-width:0;font:inherit;font-size:1.2rem;font-weight:900;border:2px solid var(--line);border-radius:10px;padding:.35rem .6rem;min-height:48px;width:100%}
+.predrow .unit{font-weight:800}
+.btn{border:2px solid var(--line);border-radius:12px;background:#fff;padding:.5rem .9rem;font-weight:800;min-height:46px;box-shadow:0 3px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.primary{background:var(--orange);color:#fff;font-size:1.15rem;width:100%;min-height:56px}
+.btn.blue{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:.82rem;color:var(--ink2)}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem}
+.stat{border:2px solid var(--line);border-radius:10px;padding:.3rem .5rem;background:var(--paper)}
+.stat b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--ink2);font-weight:700}
+.stat.main{grid-column:1/-1;background:#fff3d6}
+.msg{margin:.5rem 0 0;font-weight:800;min-height:1.6em}
+.think{background:#e8f1ff;border-color:var(--blue)}
+.think details summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:36px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{border:1.5px solid var(--line);padding:.35rem .3rem;text-align:center}
+th{background:var(--ink);color:#fff;position:sticky;top:0}
+tr.hit td{background:#fff3d6}
+.tablewrap{overflow-x:auto;border-radius:10px}
+.missions{display:grid;gap:.5rem}
+.mission{display:flex;gap:.7rem;align-items:center;border:2px solid var(--line);border-radius:12px;padding:.6rem;background:#fff}
+.mission .ico{width:2.4rem;height:2.4rem;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-size:1.2rem;flex:none;background:var(--paper2)}
+.mission.done{background:#e6f6e0}
+.mission.done .ico{background:var(--green);color:#fff}
+.mission b{display:block}
+canvas#graph{width:100%;height:min(70vw,360px);border:2px solid var(--line);border-radius:12px;background:var(--paper);display:block}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.toolbar .btn{flex:1;min-width:8rem}
+.overlay{position:fixed;inset:0;background:#1c2a48dd;display:grid;place-items:center;padding:1rem;z-index:50;overflow:auto}
+.overlay.hidden{display:none}
+.intro{background:var(--card);border:3px solid var(--line);border-radius:20px;max-width:520px;width:100%;padding:1.2rem;box-shadow:6px 6px 0 var(--orange)}
+.intro h2{margin:.2rem 0;font-size:1.6rem;letter-spacing:-.03em}
+.intro ol{padding-left:0;list-style:none;margin:.8rem 0;display:grid;gap:.5rem}
+.intro li{display:flex;gap:.6rem;align-items:flex-start}
+.intro svg{width:100%;height:110px;display:block;margin:.4rem 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:99px;font-weight:800;transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.82rem;font-weight:700;margin:.4rem 0}
+.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;vertical-align:-2px;margin-right:.25rem;border:2px solid var(--line)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:.3}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.panel.on{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{max-width:1200px;margin:1rem auto;padding:0 .8rem;font-size:.8rem;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 22 Q13 -6 24 22" fill="none" stroke="#ffb27a" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="13" cy="6.5" r="4" fill="#ff7a2b" stroke="#fff" stroke-width="1.5"/></svg>던지기 물리 실험실</h1>
+  <button class="iconbtn" id="btnSound" aria-pressed="true" title="효과음 켜고 끄기">🔊 소리</button>
+  <button class="iconbtn" id="btnBig" aria-pressed="false" title="큰 글씨(교실 TV용)">가 큰글씨</button>
+  <button class="iconbtn" id="btnFull" title="전체 화면">⛶</button>
+</header>
+
+<nav role="tablist" aria-label="화면 선택">
+  <button role="tab" id="tab-exp" aria-selected="true" aria-controls="p-exp">🎯 실험</button>
+  <button role="tab" id="tab-rec" aria-selected="false" aria-controls="p-rec">📋 기록 <span class="badge" id="recCount">0</span></button>
+  <button role="tab" id="tab-gra" aria-selected="false" aria-controls="p-gra">📈 그래프</button>
+  <button role="tab" id="tab-mis" aria-selected="false" aria-controls="p-mis">🏅 미션 <span class="badge" id="misCount">0/8</span></button>
+</nav>
+
+<main>
+<!-- 실험 -->
+<section class="panel on" id="p-exp" role="tabpanel" aria-labelledby="tab-exp">
+  <div class="stage">
+    <div>
+      <div class="canvaswrap">
+        <canvas id="view" role="img" aria-label="공이 날아가는 궤적을 보여 주는 모눈종이 화면"></canvas>
+        <div class="hud" aria-hidden="true"><span id="hudT">시간 0.00 s</span><span id="hudH">높이 0.0 m</span><span id="hudX">거리 0.0 m</span></div>
+      </div>
+      <p class="small" style="margin:.4rem .2rem 0">점은 같은 시간마다 찍혀요. 점 사이 가로 간격을 살펴보세요. (공기 저항·바람은 없는 단순 모델)</p>
+    </div>
+    <div>
+      <div class="card">
+        <h2><span class="step">1</span>던지는 방법 정하기</h2>
+        <div class="row"><label for="ang">각도</label><input type="range" id="ang" min="5" max="85" step="1" value="45"><output id="angO" for="ang">45°</output></div>
+        <div class="row"><label for="spd">속도</label><input type="range" id="spd" min="5" max="30" step="1" value="20"><output id="spdO" for="spd">20 m/s</output></div>
+        <div class="row"><label id="hLab">높이</label><div class="seg" role="group" aria-labelledby="hLab" id="hSeg"></div></div>
+        <div class="row"><label id="gLab">장소</label><div class="seg" role="group" aria-labelledby="gLab" id="gSeg"></div></div>
+        <div class="row"><label id="tLab">과녁</label><div class="seg" role="group" aria-labelledby="tLab" id="tSeg"></div></div>
+      </div>
+      <div class="card">
+        <h2><span class="step">2</span>먼저 예측해 보기</h2>
+        <div class="predrow">
+          <button class="btn" id="pm" aria-label="예측값 5 줄이기">−5</button>
+          <input type="number" id="pred" inputmode="decimal" min="0" max="999" step="1" placeholder="몇 m?" aria-label="예측 비거리 (미터)">
+          <span class="unit">m</span>
+          <button class="btn" id="pp" aria-label="예측값 5 늘리기">+5</button>
+        </div>
+        <p class="small" style="margin:.4rem 0 0" id="predHint">공이 땅에 닿는 곳이 얼마나 멀지 먼저 적어 보세요.</p>
+      </div>
+      <button class="btn primary" id="throwBtn">⚾ 던지기!</button>
+      <div class="card" id="resCard" style="margin-top:.7rem">
+        <h2><span class="step">3</span>결과 비교하기</h2>
+        <div class="results" id="results" aria-live="polite">
+          <div class="stat main"><b id="rRange">—</b><span>실제 비거리 (m)</span></div>
+          <div class="stat"><b id="rApex">—</b><span>가장 높은 곳 (m)</span></div>
+          <div class="stat"><b id="rTime">—</b><span>공중에 뜬 시간 (s)</span></div>
+          <div class="stat"><b id="rVx">—</b><span>가로 속도 (m/s)</span></div>
+          <div class="stat"><b id="rVy">—</b><span>닿을 때 세로 속도</span></div>
+        </div>
+        <p class="msg" id="msg">던져 보면 여기에 결과가 나와요.</p>
+      </div>
+      <div class="card think" id="thinkCard" hidden>
+        <h2>🤔 생각해 보기</h2>
+        <p id="thinkQ" style="margin:.2rem 0;font-weight:800"></p>
+        <details><summary>답 보기</summary><p id="thinkA" style="margin:.3rem 0"></p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 기록 -->
+<section class="panel" id="p-rec" role="tabpanel" aria-labelledby="tab-rec">
+  <h2 style="margin-top:0">측정값 기록표</h2>
+  <p class="small">던질 때마다 자동으로 쌓여요. 이 기록은 이 기기의 브라우저에만 저장되고 어디로도 전송되지 않아요.</p>
+  <div class="tablewrap"><table id="recTable" aria-label="던지기 기록표"><thead><tr><th>#</th><th>장소</th><th>각도</th><th>속도</th><th>높이</th><th>예측</th><th>실제</th><th>오차</th></tr></thead><tbody></tbody></table></div>
+  <p id="recEmpty" class="small" style="text-align:center;padding:1rem">아직 기록이 없어요. 실험 화면에서 던져 보세요!</p>
+  <div class="toolbar">
+    <button class="btn blue" id="copyBtn">📄 결과 복사하기</button>
+    <button class="btn" id="clearBtn">🧹 기록 비우기</button>
+  </div>
+</section>
+
+<!-- 그래프 -->
+<section class="panel" id="p-gra" role="tabpanel" aria-labelledby="tab-gra">
+  <h2 style="margin-top:0">각도와 비거리 그래프</h2>
+  <p class="small" id="graInfo">속도·높이·장소가 같은 기록끼리 모아서 각도에 따라 비거리가 어떻게 달라지는지 봐요.</p>
+  <canvas id="graph" role="img" aria-label="각도에 따른 비거리 산점도"></canvas>
+  <div class="legend"><span><i style="background:#d9480f"></i>내 기록</span><span><i style="background:#1f5fbf"></i>가장 최근 기록</span></div>
+  <label style="display:flex;gap:.5rem;align-items:center;min-height:44px;font-weight:800"><input type="checkbox" id="theory" style="width:22px;height:22px"> 이론 곡선 겹쳐 보기</label>
+</section>
+
+<!-- 미션 -->
+<section class="panel" id="p-mis" role="tabpanel" aria-labelledby="tab-mis">
+  <h2 style="margin-top:0">탐구 미션</h2>
+  <p class="small">던져 보면서 숨은 규칙을 찾아 보세요. 조건을 채우면 자동으로 완료돼요.</p>
+  <div class="missions" id="missions"></div>
+</section>
+</main>
+
+<footer>이 앱은 공기 저항과 바람, 공의 회전을 무시한 학습용 단순 모델이에요. 실제 물체를 던질 때는 주변 사람과 시설의 안전을 꼭 먼저 확인하세요.</footer>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
+  <div class="intro">
+    <svg viewBox="0 0 400 110" aria-hidden="true"><rect width="400" height="110" fill="#f6f2e2"/><g stroke="#d8d2b6"><path d="M0 22H400M0 44H400M0 66H400M0 88H400M40 0V110M80 0V110M120 0V110M160 0V110M200 0V110M240 0V110M280 0V110M320 0V110M360 0V110"/></g><rect y="94" width="400" height="16" fill="#3f8f3a"/><path d="M30 92 Q150 -30 300 92" fill="none" stroke="#1c2a48" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="165" cy="21" r="9" fill="#d9480f" stroke="#1c2a48" stroke-width="3"/><path d="M300 94V70L320 78L300 86" fill="#1f5fbf" stroke="#1c2a48" stroke-width="2"/></svg>
+    <h2 id="introT">던지기 물리 실험실</h2>
+    <p style="margin:.2rem 0">공을 던지기 전에 먼저 예측하고, 결과와 비교하며 포물선의 규칙을 찾아요.</p>
+    <ol>
+      <li><span class="step">1</span><span><b>각도·속도를 정해요</b><br><span class="small">높이와 장소(지구·달·화성)도 바꿀 수 있어요.</span></span></li>
+      <li><span class="step">2</span><span><b>얼마나 멀리 갈지 예측해요</b><br><span class="small">숫자로 적고 던지면 깃발로 표시돼요.</span></span></li>
+      <li><span class="step">3</span><span><b>던져서 비교해요</b><br><span class="small">기록표와 그래프, 미션 8개가 기다려요.</span></span></li>
+    </ol>
+    <button class="btn primary" id="startBtn">실험 시작하기</button>
+    <p class="small" style="margin:.6rem 0 0">학습용 단순 모델이에요. 개인정보는 받지 않아요.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var GRAV={earth:9.8,moon:1.62,mars:3.71};
+var GNAME={earth:'지구',moon:'달',mars:'화성'};
+var GICON={earth:'🌍',moon:'🌙',mars:'🔴'};
+var KEY='throwlab_records_v1';
+
+/* ---------- 상태 ---------- */
+var S={a:45,v:20,h:0,g:'earth',targetOn:false,target:null,anim:null,sc:6,scT:6,ghosts:[],cur:null,records:[],sound:true,big:false,flash:0,qi:0,pred:null,last:null};
+try{var raw=localStorage.getItem(KEY);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))S.records=arr.slice(-60)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.records))}catch(e){}}
+
+/* ---------- 물리 ---------- */
+function calc(a,v,h,g){
+  var r=a*Math.PI/180,vx=v*Math.cos(r),vy=v*Math.sin(r);
+  var T=(vy+Math.sqrt(vy*vy+2*g*h))/g;
+  return {vx:vx,vy:vy,g:g,h:h,T:T,apexT:vy/g,apex:h+vy*vy/(2*g),range:vx*T,vyEnd:vy-g*T};
+}
+function pos(c,t){return {x:c.vx*t,y:Math.max(0,c.h+c.vy*t-c.g*t*t/2)}}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+
+/* ---------- 소리 ---------- */
+var AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f1,f2,dur,type,vol,delay){
+  var c=ac();if(!c)return;var t=c.currentTime+(delay||0);
+  var o=c.createOscillator(),g=c.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+dur);
+  g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02);
+}
+function vib(p){if(S.sound&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function sndThrow(){tone(300,900,.25,'triangle',.12)}
+function sndLand(){tone(140,50,.22,'sine',.25);}
+function sndGood(){tone(660,660,.12,'square',.08);tone(880,880,.12,'square',.08,.12);tone(1320,1320,.2,'square',.08,.24)}
+function sndClick(){tone(500,500,.04,'square',.05)}
+
+/* ---------- UI 구성 ---------- */
+function makeSeg(el,items,get,set){
+  items.forEach(function(it){
+    var b=document.createElement('button');b.type='button';b.textContent=it.label;
+    b.addEventListener('click',function(){set(it.val);sndClick();refreshSeg()});
+    b._val=it.val;el.appendChild(b);
+  });
+  el._get=get;
+}
+var segs=[];
+function refreshSeg(){segs.forEach(function(el){Array.prototype.forEach.call(el.children,function(b){b.setAttribute('aria-pressed',String(b._val===el._get()))})})}
+var hSeg=$('hSeg'),gSeg=$('gSeg'),tSeg=$('tSeg');
+makeSeg(hSeg,[0,1.5,5,10].map(function(x){return {val:x,label:x+' m'}}),function(){return S.h},function(v){S.h=v;changed()});
+makeSeg(gSeg,['earth','moon','mars'].map(function(k){return {val:k,label:GICON[k]+' '+GNAME[k]}}),function(){return S.g},function(v){S.g=v;changed()});
+makeSeg(tSeg,[{val:false,label:'끄기'},{val:true,label:'🎯 과녁 켜기'}],function(){return S.targetOn},function(v){S.targetOn=v;newTarget();changed();$('predHint').textContent=v?'과녁에 맞히려면 ±2 m 안에 떨어뜨려 보세요.':'공이 땅에 닿는 곳이 얼마나 멀지 먼저 적어 보세요.'});
+segs=[hSeg,gSeg,tSeg];
+refreshSeg();
+
+function newTarget(){S.target=S.targetOn?Math.round(12+Math.random()*(S.g==='earth'?48:S.g==='mars'?60:80)):null}
+
+function changed(){
+  if(S.anim)return;
+  S.cur=null;S.last=null;S.flash=0;
+  S.scT=defaultScale();dirty=true;
+  $('angO').textContent=S.a+'°';$('spdO').textContent=S.v+' m/s';
+}
+$('ang').addEventListener('input',function(e){S.a=+e.target.value;changed()});
+$('spd').addEventListener('input',function(e){S.v=+e.target.value;changed()});
+$('pm').addEventListener('click',function(){var i=$('pred');i.value=Math.max(0,(+i.value||0)-5);sndClick()});
+$('pp').addEventListener('click',function(){var i=$('pred');i.value=Math.min(999,(+i.value||0)+5);sndClick()});
+$('pred').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doThrow()}});
+
+/* ---------- 캔버스 ---------- */
+var cv=$('view'),cx=cv.getContext('2d');
+var W=0,H=0,DPR=1,dirty=true;
+var ML=34,MB=30,MT=14;
+function resize(){
+  var r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2.5);
+  W=Math.max(200,r.width);H=Math.max(160,r.height);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
+  S.scT=S.anim?S.scT:defaultScale();
+  if(!S.anim&&!S.cur)S.sc=S.scT;
+  drawGraph();
+}
+function oxp(){return ML+16}
+function gyp(){return H-MB}
+function defaultScale(){
+  var span=S.targetOn&&S.target?S.target*1.2+4:50;
+  var sc=(W-oxp()-14)/span;
+  var hy=(gyp()-MT)/(Math.max(S.h,2)*1.5+3);
+  return Math.max(2,Math.min(sc,hy*1.6,60));
+}
+function fitScale(c,extra){
+  var xn=Math.max(c.range,extra||0)*1.1+3;
+  var yn=Math.max(c.apex,c.h)*1.22+2;
+  var sc=Math.min((W-oxp()-16)/xn,(gyp()-MT)/yn);
+  return Math.max(0.35,Math.min(sc,60));
+}
+function niceStep(sc){
+  var steps=[0.5,1,2,5,10,20,50,100,200,500],i;
+  for(i=0;i<steps.length;i++){if(steps[i]*sc>=34)return steps[i]}
+  return 500;
+}
+var FONT='"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+function fs(n){return Math.round(n*(S.big?1.25:1))}
+
+function drawScene(now){
+  var ox=oxp(),gy=gyp(),sc=S.sc;
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle='#f6f2e2';cx.fillRect(0,0,W,H);
+  var step=niceStep(sc);
+  /* 눈금 */
+  cx.lineWidth=1;
+  var k,x,y;
+  for(k=-1;ox+k*step*sc<=W;k++){
+    x=ox+k*step*sc;if(x<ML-2)continue;
+    cx.strokeStyle=(k%5===0)?'#bdb48f':'#d8d2b6';cx.beginPath();cx.moveTo(x+.5,MT);cx.lineTo(x+.5,gy);cx.stroke();
+  }
+  for(k=0;gy-k*step*sc>=MT;k++){
+    y=gy-k*step*sc;cx.strokeStyle=(k%5===0)?'#bdb48f':'#d8d2b6';cx.beginPath();cx.moveTo(ML,y+.5);cx.lineTo(W,y+.5);cx.stroke();
+  }
+  /* 세로축 글자 */
+  cx.fillStyle='#44506e';cx.font='700 '+fs(11)+'px '+FONT;cx.textAlign='right';cx.textBaseline='middle';
+  var lab=niceStep(sc)*(niceStep(sc)*sc<50?2:1);
+  for(k=1;gy-k*lab*sc>=MT+8;k++){cx.fillText(fmtAxis(k*lab),ML-4,gy-k*lab*sc)}
+  /* 땅 */
+  var gg=cx.createLinearGradient(0,gy,0,H);gg.addColorStop(0,'#58a44f');gg.addColorStop(1,'#3a7a35');
+  cx.fillStyle=gg;cx.fillRect(0,gy,W,H-gy);
+  cx.fillStyle='#2e6f2b';cx.fillRect(0,gy,W,3);
+  cx.fillStyle='#fff';cx.font='800 '+fs(11)+'px '+FONT;cx.textAlign='center';cx.textBaseline='top';
+  var xl=niceStep(sc)*(niceStep(sc)*sc<56?2:1);
+  for(k=0;ox+k*xl*sc<=W-10;k++){
+    x=ox+k*xl*sc;cx.fillRect(x-1,gy+3,2,5);cx.fillText(k*xl+(k===0?'':''),x,gy+9);
+  }
+  cx.textAlign='right';cx.fillText('m',W-3,gy+9);
+  /* 과녁 */
+  if(S.targetOn&&S.target){
+    var tx=ox+S.target*sc,zw=2*sc;
+    cx.fillStyle='rgba(201,42,42,.22)';cx.fillRect(tx-zw,gy-6,zw*2,6);
+    drawTarget(tx,gy,Math.max(10,Math.min(18,sc*1.6)));
+    cx.fillStyle='#c92a2a';cx.font='900 '+fs(12)+'px '+FONT;cx.textAlign='center';cx.textBaseline='bottom';
+    cx.fillText('과녁 '+S.target+' m',tx,gy-Math.max(10,Math.min(18,sc*1.6))*2-6);
+  }
+  /* 발판 */
+  var h0=S.h,by=gy-h0*sc;
+  if(h0>0){
+    cx.fillStyle='#8d6e63';cx.strokeStyle='#1c2a48';cx.lineWidth=2;
+    cx.fillRect(ox-12,by+7,24,gy-by-7);cx.strokeRect(ox-12,by+7,24,gy-by-7);
+    cx.fillStyle='#fff';cx.font='800 '+fs(11)+'px '+FONT;cx.textAlign='left';cx.textBaseline='middle';cx.fillText(h0+' m',ox+16,(by+gy)/2);
+  }
+  /* 지난 궤적 */
+  S.ghosts.forEach(function(gh,i){
+    cx.strokeStyle='rgba(28,42,72,'+(0.18+0.04*i)+')';cx.lineWidth=2;cx.setLineDash([5,5]);cx.beginPath();
+    for(var j=0;j<=60;j++){var p=pos(gh,gh.T*j/60);var px=ox+p.x*sc,py=gy-p.y*sc;if(j===0)cx.moveTo(px,py);else cx.lineTo(px,py)}
+    cx.stroke();cx.setLineDash([]);
+  });
+  /* 예측 깃발 */
+  var pr=S.pred;
+  if(pr!=null&&(S.anim||S.cur)){drawFlag(ox+pr*sc,gy,'#1f5fbf','예측 '+fmt(pr,1)+' m',-1)}
+  /* 현재 궤적 */
+  var c=S.cur,t=0;
+  if(c){
+    t=S.anim?S.anim.simT:c.T;
+    cx.strokeStyle='#d9480f';cx.lineWidth=3;cx.lineJoin='round';cx.beginPath();
+    var n=Math.max(2,Math.ceil(80*t/c.T));
+    for(var i=0;i<=n;i++){var p2=pos(c,t*i/n);var qx=ox+p2.x*sc,qy=gy-p2.y*sc;if(i===0)cx.moveTo(qx,qy);else cx.lineTo(qx,qy)}
+    cx.stroke();
+    /* 같은 시간 간격 점 */
+    var dt=pickDt(c.T);
+    cx.fillStyle='#1c2a48';
+    for(var tt=dt;tt<=t+1e-9&&tt<c.T-1e-6;tt+=dt){var pp=pos(c,tt);cx.beginPath();cx.arc(ox+pp.x*sc,gy-pp.y*sc,3.5,0,6.283);cx.fill()}
+    if(S.anim&&dt){cx.fillStyle='#44506e';cx.font='700 '+fs(11)+'px '+FONT;cx.textAlign='left';cx.textBaseline='top';cx.fillText('● = '+dt+'초마다',ML+6,MT+30)}
+    /* 꼭대기 */
+    if(t>=c.apexT&&c.vy>0){
+      var ap=pos(c,c.apexT),ax=ox+ap.x*sc,ay=gy-ap.y*sc;
+      cx.strokeStyle='#1f5fbf';cx.lineWidth=1.5;cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax,gy);cx.stroke();cx.setLineDash([]);
+      cx.fillStyle='#1f5fbf';cx.beginPath();cx.arc(ax,ay,5,0,6.283);cx.fill();
+      cx.font='900 '+fs(12)+'px '+FONT;cx.textAlign='center';cx.textBaseline='bottom';cx.fillText('꼭대기 '+fmt(c.apex,1)+' m',ax,Math.max(ay-8,MT+fs(12)));
+    }
+    /* 착지 표시 */
+    if(!S.anim){drawFlag(ox+c.range*sc,gy,'#d9480f','실제 '+fmt(c.range,1)+' m',1)}
+  }
+  /* 발사대 + 공 */
+  var ang=S.a*Math.PI/180,L=Math.max(26,Math.min(44,W*.08)),bxp=ox,byp=by;
+  cx.save();cx.translate(bxp,byp);cx.rotate(-ang);
+  cx.fillStyle='#44506e';cx.strokeStyle='#1c2a48';cx.lineWidth=2;
+  roundRect(cx,-4,-6,L,12,5);cx.fill();cx.stroke();cx.restore();
+  cx.fillStyle='#1c2a48';cx.beginPath();cx.arc(bxp,byp,9,0,6.283);cx.fill();
+  if(!S.anim){
+    cx.strokeStyle='#d9480f';cx.lineWidth=2;cx.beginPath();cx.arc(bxp,byp,L*0.8,-ang,0);cx.stroke();
+    cx.fillStyle='#d9480f';cx.font='900 '+fs(13)+'px '+FONT;cx.textAlign='left';cx.textBaseline='middle';cx.fillText(S.a+'°',bxp+L*0.8+5,byp-L*0.22);
+  }
+  var bp=c?pos(c,t):{x:0,y:S.h};
+  var ballX=ox+bp.x*sc,ballY=gy-bp.y*sc;
+  if(c){
+    cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(ballX,gy+3,Math.max(4,9-bp.y*sc/30),3,0,0,6.283);cx.fill();
+    cx.fillStyle='#ff7a2b';cx.strokeStyle='#1c2a48';cx.lineWidth=2.5;cx.beginPath();cx.arc(ballX,ballY,8,0,6.283);cx.fill();cx.stroke();
+    cx.fillStyle='#ffffffaa';cx.beginPath();cx.arc(ballX-2.5,ballY-3,2.5,0,6.283);cx.fill();
+  }
+  /* 착지 먼지/반짝임 */
+  if(S.flash>0){
+    var f=S.flash,lx=ox+c.range*sc;cx.strokeStyle='rgba(255,255,255,'+f+')';cx.lineWidth=3;
+    cx.beginPath();cx.arc(lx,gy,(1-f)*40+6,0,6.283);cx.stroke();S.flash=Math.max(0,S.flash-0.03);dirty=true;
+  }
+  /* HUD */
+  $('hudT').textContent='시간 '+fmt(c?t:0,2)+' s';$('hudH').textContent='높이 '+fmt(bp.y,1)+' m';$('hudX').textContent='거리 '+fmt(bp.x,1)+' m';
+}
+function fmtAxis(v){return (v%1===0)?String(v):v.toFixed(1)}
+function pickDt(T){var a=[0.1,0.2,0.25,0.5,1,2,5,10],i;for(i=0;i<a.length;i++){if(T/a[i]<=10)return a[i]}return 10}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawFlag(x,gy,color,text,dir){
+  var hgt=36;cx.strokeStyle='#1c2a48';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x,gy);cx.lineTo(x,gy-hgt);cx.stroke();
+  cx.fillStyle=color;cx.beginPath();cx.moveTo(x,gy-hgt);cx.lineTo(x+14,gy-hgt+6);cx.lineTo(x,gy-hgt+12);cx.closePath();cx.fill();cx.stroke();
+  cx.font='900 '+fs(12)+'px '+FONT;cx.textBaseline='bottom';
+  var tw=cx.measureText(text).width,tx=x;
+  tx=Math.max(tw/2+4,Math.min(W-tw/2-4,tx));
+  cx.textAlign='center';cx.lineWidth=4;cx.strokeStyle='#f6f2e2';cx.strokeText(text,tx,gy-hgt-(dir<0?18:3));
+  cx.fillStyle=color;cx.fillText(text,tx,gy-hgt-(dir<0?18:3));
+}
+function drawTarget(x,gy,r){
+  var cy=gy-r,cols=['#c92a2a','#fff','#c92a2a','#fff','#c92a2a'];
+  cx.strokeStyle='#1c2a48';cx.lineWidth=1.5;
+  cx.strokeStyle='#1c2a48';cx.beginPath();cx.moveTo(x,gy);cx.lineTo(x,cy);cx.stroke();
+  for(var i=0;i<5;i++){var rr=r*(1-i*0.2);cx.fillStyle=cols[i];cx.beginPath();cx.arc(x,cy-r*0.0,rr,0,6.283);cx.fill();cx.stroke()}
+}
+
+/* ---------- 던지기 ---------- */
+function doThrow(){
+  if(S.anim)return;
+  var c=calc(S.a,S.v,S.h,GRAV[S.g]);
+  var pv=$('pred').value.trim();var pred=pv===''?null:Math.max(0,parseFloat(pv));if(pred!=null&&isNaN(pred))pred=null;
+  if(S.cur){S.ghosts.push(S.cur);if(S.ghosts.length>5)S.ghosts.shift()}
+  S.cur=c;S.pred=pred;S.flash=0;
+  S.scT=fitScale(c,Math.max(S.targetOn&&S.target?S.target:0,pred&&pred<c.range*3?pred:0));
+  var D=Math.min(Math.max(c.T,1.8),4.8);
+  S.anim={t0:performance.now()+450,D:D,simT:0,pred:pred,c:c,done:false};
+  $('throwBtn').disabled=true;$('throwBtn').textContent='⏳ 날아가는 중…';
+  $('msg').textContent='';sndThrow();vib(25);
+  dirty=true;
+}
+function finish(){
+  var A=S.anim,c=A.c;S.anim=null;A.done=true;
+  S.flash=1;sndLand();vib([40]);
+  var rec={n:(S.records.length?S.records[S.records.length-1].n+1:1),a:S.a,v:S.v,h:S.h,g:S.g,pred:A.pred,range:+c.range.toFixed(3),apex:+c.apex.toFixed(3),T:+c.T.toFixed(3),tg:S.targetOn?S.target:null,hit:false};
+  if(rec.tg!=null&&Math.abs(c.range-rec.tg)<=2)rec.hit=true;
+  S.records.push(rec);if(S.records.length>60)S.records.shift();save();
+  S.last=rec;
+  $('throwBtn').disabled=false;$('throwBtn').textContent='⚾ 다시 던지기';
+  showResult(rec,c);renderRecords();renderMissions(true);
+  if(rec.hit){newTarget();}
+  dirty=true;
+}
+function countUp(el,to,d,ms){
+  var t0=performance.now();
+  (function f(n){var k=Math.min(1,(n-t0)/ms);el.textContent=fmt(to*(1-Math.pow(1-k,3)),d);if(k<1)requestAnimationFrame(f)})(t0);
+}
+function showResult(rec,c){
+  countUp($('rRange'),c.range,1,700);countUp($('rApex'),c.apex,1,700);countUp($('rTime'),c.T,2,700);
+  $('rVx').textContent=fmt(c.vx,1);$('rVy').textContent=fmt(Math.abs(c.vyEnd),1)+' ↓';
+  var m=$('msg'),txt='';
+  if(rec.tg!=null){
+    var d=Math.abs(c.range-rec.tg);
+    txt=rec.hit?'🎯 명중! 과녁과 '+fmt(d,1)+' m 차이예요.':'과녁과 '+fmt(d,1)+' m 차이! '+(c.range<rec.tg?'조금 더 멀리 던져 보세요.':'조금 덜 멀리 던져 보세요.');
+    if(rec.hit){sndGood();vib([30,40,60])}
+  }else if(rec.pred!=null){
+    var e=Math.abs(c.range-rec.pred),pc=e/c.range*100;
+    if(e<=Math.max(2,c.range*0.05)){txt='👏 대단해요! 예측과 '+fmt(e,1)+' m 차이밖에 안 나요.';sndGood();vib([30,40,60])}
+    else txt='예측보다 '+fmt(e,1)+' m '+(c.range>rec.pred?'더 멀리':'덜 멀리')+' 날아갔어요. 왜 그럴까요?';
+  }else txt='예측을 적고 던지면 결과와 비교할 수 있어요.';
+  m.textContent=txt;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+  showThink(rec);
+}
+var QA=[
+ ['같은 속도로 던질 때, 어떤 각도에서 가장 멀리 날아갈까요?','높이가 0 m이고 공기 저항이 없다면 45° 근처에서 가장 멀리 가요. 위로 가는 속도와 앞으로 가는 속도가 가장 알맞게 나뉘기 때문이에요.'],
+ ['30°와 60°로 던지면 비거리가 어떻게 될까요? 직접 확인해 보세요.','두 각도를 더하면 90°라서 비거리가 같아요. 60°는 높이 떠서 오래 날고, 30°는 낮고 빠르게 가요.'],
+ ['점과 점 사이의 가로 간격이 항상 같은 까닭은 무엇일까요?','공기 저항이 없으면 가로 방향 속도는 변하지 않아요. 같은 시간 동안 같은 거리를 가요.'],
+ ['공이 가장 높은 곳에 있을 때 세로 속도는 얼마일까요?','0이에요. 올라가던 속도가 중력 때문에 조금씩 줄어 꼭대기에서 0이 되고, 그다음부터 내려와요.'],
+ ['속도를 2배로 하면 비거리는 몇 배가 될까요? 시험해 보세요.','높이 0 m일 때 비거리는 속도의 제곱에 비례해서 약 4배가 돼요.'],
+ ['실제 공은 왜 이 실험 결과와 조금 다를까요?','공기 저항, 바람, 공의 회전 때문이에요. 이 실험실은 그런 것을 뺀 단순한 모델이에요.']
+];
+var QMOON=['달이나 화성에서는 왜 더 멀리 날아갈까요?','중력이 지구보다 약해서 공이 아래로 당겨지는 힘이 작아요. 그래서 더 오래 떠 있고 더 멀리 가요.'];
+var QHIGH=['높은 곳에서 던지면 비거리가 어떻게 달라질까요?','떨어지는 거리가 길어 공중에 있는 시간이 늘고, 그만큼 더 멀리 가요. 이때 가장 멀리 가는 각도는 45°보다 조금 작아져요.'];
+function showThink(rec){
+  var q;
+  if(rec.g!=='earth'&&S.qi%2===0)q=QMOON;else if(rec.h>0&&S.qi%2===1)q=QHIGH;else q=QA[S.qi%QA.length];
+  S.qi++;
+  $('thinkCard').hidden=false;$('thinkQ').textContent=q[0];$('thinkA').textContent=q[1];
+  var d=$('thinkCard').querySelector('details');d.open=false;
+}
+$('throwBtn').addEventListener('click',doThrow);
+
+/* ---------- 루프 ---------- */
+function loop(now){
+  var A=S.anim;
+  if(A){
+    var el=(now-A.t0)/1000;
+    A.simT=Math.max(0,Math.min(A.c.T,el*A.c.T/A.D));
+    if(el>=A.D)finish();
+    dirty=true;
+  }
+  if(Math.abs(S.sc-S.scT)>0.002){S.sc+=(S.scT-S.sc)*0.12;dirty=true;if(Math.abs(S.sc-S.scT)<0.002)S.sc=S.scT}
+  if(dirty&&document.getElementById('p-exp').classList.contains('on')){dirty=false;drawScene(now)}
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 기록표 ---------- */
+function renderRecords(){
+  var tb=document.querySelector('#recTable tbody');tb.innerHTML='';
+  S.records.forEach(function(r){
+    var tr=document.createElement('tr');if(r.hit)tr.className='hit';
+    var err=r.pred!=null?(fmt(Math.abs(r.range-r.pred),1)+' m'):'—';
+    var cells=[r.n,GICON[r.g]+' '+GNAME[r.g],r.a+'°',r.v+' m/s',r.h+' m',r.pred!=null?fmt(r.pred,1):'—',fmt(r.range,1)+(r.hit?' 🎯':''),err];
+    cells.forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+  $('recEmpty').style.display=S.records.length?'none':'block';
+  $('recCount').textContent=S.records.length;
+}
+$('copyBtn').addEventListener('click',function(){
+  if(!S.records.length){toast('복사할 기록이 아직 없어요');return}
+  var lines=['[던지기 물리 실험실 기록]'];
+  S.records.forEach(function(r){
+    lines.push(r.n+') '+GNAME[r.g]+' · 각도 '+r.a+'° · 속도 '+r.v+' m/s · 높이 '+r.h+' m → '+(r.pred!=null?'예측 '+fmt(r.pred,1)+' m / ':'')+'실제 '+fmt(r.range,1)+' m'+(r.pred!=null?' (오차 '+fmt(Math.abs(r.range-r.pred),1)+' m)':'')+(r.hit?' 🎯과녁 명중':''));
+  });
+  var text=lines.join('\n');
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(ok?'기록을 복사했어요':'복사하지 못했어요. 표를 직접 선택해 주세요')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('기록을 복사했어요')},fallback)}else fallback();
+});
+$('clearBtn').addEventListener('click',function(){
+  if(!S.records.length)return;
+  if(window.confirm('모든 기록을 지울까요? 되돌릴 수 없어요.')){S.records=[];S.ghosts=[];S.cur=null;S.last=null;save();renderRecords();renderMissions();drawGraph();dirty=true;toast('기록을 비웠어요')}
+});
+
+/* ---------- 미션 ---------- */
+function groups(){var m={};S.records.forEach(function(r){var k=r.v+'|'+r.h+'|'+r.g;(m[k]=m[k]||[]).push(r)});return m}
+var MISSIONS=[
+ {ico:'⚾',t:'첫 던지기',d:'공을 한 번 던져 보세요.',ok:function(R){return R.length>=1}},
+ {ico:'🎯',t:'예측 성공',d:'예측과 실제의 차이를 5% 또는 2 m 이내로 맞혀 보세요.',ok:function(R){return R.some(function(r){return r.pred!=null&&Math.abs(r.range-r.pred)<=Math.max(2,r.range*0.05)})}},
+ {ico:'📐',t:'각도 비교',d:'속도·높이·장소는 그대로 두고 서로 다른 각도 3개로 던져 보세요.',ok:function(R){var g=groups();return Object.keys(g).some(function(k){var s={};g[k].forEach(function(r){s[r.a]=1});return Object.keys(s).length>=3})}},
+ {ico:'🏆',t:'가장 멀리 가는 각도',d:'높이 0 m에서 43°~47° 사이로 던져 보세요.',ok:function(R){return R.some(function(r){return r.h===0&&r.a>=43&&r.a<=47})}},
+ {ico:'👯',t:'짝꿍 각도 찾기',d:'높이 0 m에서 합이 90°가 되는 두 각도(예: 30°·60°)를 같은 속도로 던져 보세요.',ok:function(R){var g=groups();return Object.keys(g).some(function(k){var a=g[k].filter(function(r){return r.h===0});for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){if(a[i].a!==a[j].a&&Math.abs(a[i].a+a[j].a-90)<=1)return true}return false})}},
+ {ico:'🏔️',t:'높이의 힘',d:'같은 속도·각도·장소에서 높이만 바꿔 두 번 던져 보세요.',ok:function(R){return R.some(function(a,i){return R.some(function(b,j){return i<j&&a.v===b.v&&a.a===b.a&&a.g===b.g&&a.h!==b.h})})}},
+ {ico:'🚀',t:'우주 탐험가',d:'달과 화성에서 모두 던져 보세요.',ok:function(R){var m=R.some(function(r){return r.g==='moon'}),a=R.some(function(r){return r.g==='mars'});return m&&a}},
+ {ico:'🏹',t:'백발백중',d:'과녁 모드에서 과녁을 3번 맞혀 보세요.',ok:function(R){return R.filter(function(r){return r.hit}).length>=3},prog:function(R){return Math.min(3,R.filter(function(r){return r.hit}).length)+'/3'}}
+];
+var doneSet={};
+function renderMissions(announce){
+  var el=$('missions');el.innerHTML='';var n=0;
+  MISSIONS.forEach(function(m,i){
+    var ok=m.ok(S.records);if(ok)n++;
+    if(announce&&ok&&!doneSet[i]&&doneSet.__init){toast('🏅 미션 완료: '+m.t);sndGood()}
+    doneSet[i]=ok;
+    var d=document.createElement('div');d.className='mission'+(ok?' done':'');
+    d.innerHTML='<div class="ico" aria-hidden="true"></div><div><b></b><span class="small"></span></div>';
+    d.querySelector('.ico').textContent=ok?'✔':m.ico;
+    d.querySelector('b').textContent=m.t+(ok?' (완료)':(m.prog?' ('+m.prog(S.records)+')':''));
+    d.querySelector('.small').textContent=m.d;
+    el.appendChild(d);
+  });
+  doneSet.__init=true;
+  $('misCount').textContent=n+'/'+MISSIONS.length;
+}
+
+/* ---------- 그래프 ---------- */
+var gc=$('graph'),gx=gc.getContext('2d');
+function drawGraph(){
+  var r=gc.getBoundingClientRect();if(r.width<10)return;
+  var d=Math.min(window.devicePixelRatio||1,2.5),w=r.width,h=r.height;gc.width=Math.round(w*d);gc.height=Math.round(h*d);gx.setTransform(d,0,0,d,0,0);
+  gx.fillStyle='#f6f2e2';gx.fillRect(0,0,w,h);
+  var last=S.records[S.records.length-1];
+  var pl=48,pr=14,pt=16,pb=40;
+  if(!last){gx.fillStyle='#44506e';gx.font='700 15px '+FONT;gx.textAlign='center';gx.fillText('기록이 생기면 그래프가 그려져요',w/2,h/2);$('graInfo').textContent='먼저 실험 화면에서 몇 번 던져 보세요.';return}
+  var key=last.v+'|'+last.h+'|'+last.g;
+  var pts=S.records.filter(function(r){return r.v+'|'+r.h+'|'+r.g===key});
+  var showTheory=$('theory').checked;
+  var g=GRAV[last.g];
+  var maxY=0;pts.forEach(function(p){maxY=Math.max(maxY,p.range)});
+  if(showTheory){for(var a=5;a<=85;a++)maxY=Math.max(maxY,calc(a,last.v,last.h,g).range)}
+  maxY=niceMax(maxY*1.1);
+  function X(a){return pl+(a/90)*(w-pl-pr)}
+  function Y(v){return h-pb-(v/maxY)*(h-pt-pb)}
+  gx.strokeStyle='#d8d2b6';gx.lineWidth=1;gx.fillStyle='#44506e';gx.font='700 12px '+FONT;
+  gx.textAlign='center';gx.textBaseline='top';
+  for(var a2=0;a2<=90;a2+=15){gx.beginPath();gx.moveTo(X(a2),pt);gx.lineTo(X(a2),h-pb);gx.stroke();gx.fillText(a2+'°',X(a2),h-pb+5)}
+  gx.textAlign='right';gx.textBaseline='middle';
+  for(var i=0;i<=5;i++){var v=maxY*i/5;gx.beginPath();gx.moveTo(pl,Y(v));gx.lineTo(w-pr,Y(v));gx.stroke();gx.fillText(fmtAxis(Math.round(v*10)/10),pl-5,Y(v))}
+  gx.strokeStyle='#1c2a48';gx.lineWidth=2;gx.beginPath();gx.moveTo(pl,pt);gx.lineTo(pl,h-pb);gx.lineTo(w-pr,h-pb);gx.stroke();
+  gx.fillStyle='#1c2a48';gx.font='800 12px '+FONT;gx.textAlign='center';gx.fillText('던진 각도',(pl+w-pr)/2,h-16);
+  gx.save();gx.translate(12,(pt+h-pb)/2);gx.rotate(-Math.PI/2);gx.fillText('비거리 (m)',0,0);gx.restore();
+  if(showTheory){
+    gx.strokeStyle='rgba(31,95,191,.6)';gx.lineWidth=2.5;gx.setLineDash([6,4]);gx.beginPath();
+    for(var a3=0;a3<=90;a3++){var rr=calc(Math.max(a3,0.01),last.v,last.h,g).range;if(a3===0)gx.moveTo(X(a3),Y(rr));else gx.lineTo(X(a3),Y(rr))}
+    gx.stroke();gx.setLineDash([]);
+  }
+  pts.forEach(function(p){
+    var isLast=(p===last);
+    gx.fillStyle=isLast?'#1f5fbf':'#d9480f';gx.strokeStyle='#1c2a48';gx.lineWidth=2;
+    gx.beginPath();gx.arc(X(p.a),Y(p.range),isLast?8:6,0,6.283);gx.fill();gx.stroke();
+  });
+  $('graInfo').textContent='조건: '+GNAME[last.g]+' · 속도 '+last.v+' m/s · 높이 '+last.h+' m ('+pts.length+'개 기록)'+(pts.length<3?' — 각도를 바꿔 더 던져 보세요.':'');
+}
+function niceMax(v){var p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1))));var f=v/p;var n=f<=1?1:f<=2?2:f<=5?5:10;return n*p}
+$('theory').addEventListener('change',drawGraph);
+
+/* ---------- 탭/도구 ---------- */
+var TABS=['exp','rec','gra','mis'];
+function showTab(id){
+  TABS.forEach(function(t){
+    var on=t===id;$('tab-'+t).setAttribute('aria-selected',String(on));$('p-'+t).classList.toggle('on',on);
+  });
+  if(id==='exp'){resize()}if(id==='gra')setTimeout(drawGraph,30);
+  sndClick();
+}
+TABS.forEach(function(t,i){
+  var b=$('tab-'+t);b.addEventListener('click',function(){showTab(t)});
+  b.addEventListener('keydown',function(e){
+    var j=-1;if(e.key==='ArrowRight')j=(i+1)%4;if(e.key==='ArrowLeft')j=(i+3)%4;
+    if(j>=0){e.preventDefault();showTab(TABS[j]);$('tab-'+TABS[j]).focus()}
+  });
+});
+$('btnSound').addEventListener('click',function(){S.sound=!S.sound;this.setAttribute('aria-pressed',String(S.sound));this.textContent=S.sound?'🔊 소리':'🔇 소리';if(S.sound)sndClick()});
+$('btnBig').addEventListener('click',function(){S.big=!S.big;document.body.classList.toggle('big',S.big);this.setAttribute('aria-pressed',String(S.big));setTimeout(resize,50)});
+$('btnFull').addEventListener('click',function(){
+  var d=document;try{if(!d.fullscreenElement){(d.documentElement.requestFullscreen||function(){}).call(d.documentElement)}else d.exitFullscreen()}catch(e){}
+  setTimeout(resize,300);
+});
+var toastT=null;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2400)}
+$('startBtn').addEventListener('click',function(){$('intro').classList.add('hidden');ac();sndClick()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('intro').classList.contains('hidden'))$('startBtn').click();
+});
+window.addEventListener('resize',function(){resize()});
+
+/* 시작 */
+renderRecords();renderMissions();
+resize();S.sc=S.scT=defaultScale();
+requestAnimationFrame(loop);
+
+/* 시험용 훅 */
+window.__lab={S:S,calc:calc,throwNow:doThrow};
+})();
+</script>
+</body>
+</html>
