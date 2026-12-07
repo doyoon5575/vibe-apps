@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>도윤랩 | 수업과 현장에 바로 쓰는 교육 웹앱 도구상자</title>
-<meta name="description" content="특수체육 박사 김도윤의 무료 교육 웹앱 도구상자 & 연구노트 허브. 설치·로그인·개인정보 서버 저장 없이 교실·체육관·가정에서 바로 쓰는 29종 웹앱을 공개합니다.">
+<title>도윤랩 | 교육을 위한 바이브 코딩</title>
+<meta name="description" content="교육 현장에 필요한 도구를 바이브 코딩으로 만들어 나눕니다. 설치·회원가입·개인정보 서버 저장 없이 링크 하나로 바로 쓰는 무료 교육 웹앱과 연구노트를 공개합니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="도윤랩 | 수업과 현장에 바로 쓰는 교육 웹앱 도구상자">
-<meta property="og:description" content="무로그인·개인정보 서버 비저장·UDL 연구 근거 기반 무료 교육 웹앱 29종 & 연구노트 허브 (edu.doyoonlab.xyz)">
+<meta property="og:title" content="도윤랩 | 교육을 위한 바이브 코딩">
+<meta property="og:description" content="교육 현장에 필요한 도구를 바이브 코딩으로 만들어 나누는 무료 교육 웹앱 허브 (edu.doyoonlab.xyz)">
 <meta property="og:url" content="https://edu.doyoonlab.xyz/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://edu.doyoonlab.xyz/">
@@ -17,8 +17,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="도윤랩">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="도윤랩 | 수업과 현장에 바로 쓰는 교육 웹앱 도구상자">
-<meta name="twitter:description" content="교육 현장의 불편을 바이브 코딩과 연구 근거로 풀어내는 무료 교육 웹앱 29종 허브">
+<meta name="twitter:title" content="도윤랩 | 교육을 위한 바이브 코딩">
+<meta name="twitter:description" content="교육 현장에 필요한 도구를 바이브 코딩으로 만들어 나눕니다.">
 <meta name="twitter:image" content="https://edu.doyoonlab.xyz/og-cover.png">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -34,13 +34,11 @@
       "name": "도윤랩",
       "alternateName": "DoyoonLab",
       "url": "https://edu.doyoonlab.xyz/",
-      "description": "교육 현장의 불편을 바이브 코딩과 연구 근거로 풀어내는 무료 교육 웹앱 도구상자 및 연구노트 허브",
+      "description": "교육 현장에 필요한 도구를 바이브 코딩으로 만들어 나누는 무료 교육 웹앱 허브",
       "inLanguage": "ko",
       "publisher": {
-        "@type": "Person",
-        "name": "김도윤",
-        "jobTitle": "특수체육 박사 · 영남대 객원교수",
-        "email": "mailto:doyoon5575@gmail.com",
+        "@type": "Organization",
+        "name": "도윤랩 (DoyoonLab)",
         "url": "https://edu.doyoonlab.xyz/about.html"
       }
     }
@@ -102,6 +100,7 @@ body.hc .btn.primary:hover,
 body.hc .search-box button:hover,
 body.hc .ch-ic.em{color:#090C14}
 body.hc .t-badge.star{background:#F8FAFC;color:#090C14}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -141,7 +140,7 @@ body.hc .site-header{background:rgba(9,12,20,.84)}
 .nav a,.nav button.nav-link{text-decoration:none;border:none;background:transparent;cursor:pointer;font-size:14px;font-weight:650;padding:8px 12px;border-radius:999px;color:var(--sub);transition:color .2s,background .2s;white-space:nowrap}
 .nav a:hover,.nav button.nav-link:hover{color:var(--ink);background:var(--bg2)}
 .header-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mini-toggle{font-size:12px;font-weight:750;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--sub);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .2s}
+.mini-toggle{font-size:12px;font-weight:750;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--sub);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .2s}
 .mini-toggle:hover{border-color:var(--ink);color:var(--ink)}
 .mini-toggle[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .kakao-pill{background:var(--kakao);color:var(--kakao-ink);border-color:rgba(25,22,0,.12);font-weight:800}
@@ -164,11 +163,11 @@ body.hc .hero-bg{opacity:.14}
 .eyebrow .dot{width:18px;height:18px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center}
 .eyebrow .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,148,136,.5)}70%{box-shadow:0 0 0 8px rgba(13,148,136,0)}100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}}
-.hero h1{margin:0;font-size:clamp(36px,5.4vw,62px);font-weight:850;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.hero h1{margin:0;font-size:clamp(40px,5.8vw,68px);font-weight:850;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
 .grad-text{background:linear-gradient(100deg,var(--acc) 0%,var(--violet) 48%,var(--mint) 95%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
 @keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 body.hc .grad-text{background:none;color:var(--acc)}
-.hero-lead{margin:18px 0 24px;font-size:17px;color:var(--sub);max-width:34em;line-height:1.68}
+.hero-lead{margin:18px 0 24px;font-size:17.5px;color:var(--sub);max-width:32em;line-height:1.68}
 
 .search-box{position:relative;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line2);border-radius:18px;padding:7px 7px 7px 16px;box-shadow:var(--sh-2);transition:border-color .2s,box-shadow .2s;max-width:580px}
 .search-box:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(47,75,255,.14),var(--sh-2)}
@@ -186,7 +185,7 @@ body.hc .grad-text{background:none;color:var(--acc)}
 .hero-board{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--sh-2);display:grid;gap:14px;position:relative}
 .hb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .hb-prof{display:flex;align-items:center;gap:12px}
-.hb-prof img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--line2);background:var(--bg2)}
+.hb-prof img{width:48px;height:48px;border-radius:14px;object-fit:cover;border:1px solid var(--line2);background:var(--bg2)}
 .hb-prof strong{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
 .hb-prof small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
 .hb-live{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--mint-soft);color:var(--mint);white-space:nowrap}
@@ -202,7 +201,7 @@ body.hc .grad-text{background:none;color:var(--acc)}
 .hb-card b{display:block;font-size:13.5px;font-weight:800;line-height:1.2}
 .hb-card small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .hb-actions{display:flex;gap:8px;flex-wrap:wrap}
-.hb-actions .btn{flex:1;min-width:130px;padding:10px 14px;min-height:42px;font-size:13.5px}
+.hb-actions .btn{flex:1;min-width:128px;padding:10px 14px;min-height:42px;font-size:13.5px}
 
 /* ===== News Accordion Bar ===== */
 .news-bar{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:var(--sh-1)}
@@ -262,7 +261,7 @@ body.hc .grad-text{background:none;color:var(--acc)}
 .top-acts{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 .top-acts .btn{flex:1}
 
-/* ===== Toolbox Controls (Quick View + 2-Axis Filter + Sort + View Mode) ===== */
+/* ===== Toolbox Controls ===== */
 .toolbox-shell{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:22px;display:grid;gap:14px}
 .tb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .quick-views{display:flex;gap:6px;flex-wrap:wrap}
@@ -291,7 +290,7 @@ body.hc .grad-text{background:none;color:var(--acc)}
 .view-btn{font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--sub);cursor:pointer}
 .view-btn[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
 
-/* ===== App Cards Grid & Expanded List Mode ===== */
+/* ===== App Cards Grid ===== */
 .thumb-wrap{position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--line)}
 .thumb-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .45s var(--ease)}
 .app-card:hover .thumb-wrap img,.top-card:hover .thumb-wrap img{transform:scale(1.04)}
@@ -357,7 +356,7 @@ body.hc .ch-card.kakao-card{background:rgba(254,229,0,.1);border-color:rgba(254,
 .ch-ic.kk{background:var(--kakao);color:var(--kakao-ink)}
 .ch-ic.em{background:var(--acc);color:#fff}
 .ch-left strong{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
-.ch-left small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;word-break:break-all}
+.ch-left small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
 .feat-list{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14px;color:var(--sub)}
 .feat-list li{position:relative;padding-left:28px;line-height:1.6}
 .feat-list li::before{content:"✓";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:900;display:grid;place-items:center}
@@ -407,8 +406,6 @@ body.hc .mobile-bar{background:rgba(13,18,32,.96)}
 .modal-list{margin:8px 0 14px;padding-left:20px;font-size:14.5px;color:var(--sub)}
 .modal-list li{margin-bottom:4px}
 .modal-log{font-size:13px;color:var(--sub);border-left:2px solid var(--line2);padding:4px 0 4px 14px;margin-bottom:18px;line-height:1.75}
-.kakao-id-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--kakao);color:var(--kakao-ink);margin:14px 0}
-.kakao-id-box strong{font-size:22px;font-weight:900;letter-spacing:-.02em}
 .step-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;font-size:14px;color:var(--sub);line-height:1.7}
 .step-box ol{margin:6px 0 0;padding-left:20px}
 .guide-pre{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13.5px;line-height:1.7;color:var(--ink);white-space:pre-line;margin:12px 0}
@@ -453,7 +450,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
 </style>
 </head>
 <body>
-<a class="skip-link" href="#apps">전체 앱 도구상자로 바로가기</a>
+<a class="skip-link" href="#apps">전체 웹앱 목록으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
@@ -462,11 +459,11 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
       <span class="logo-mark"><span>DL</span></span>
       <span class="logo-text">
         <strong>도윤랩</strong>
-        <small>수업·현장 교육 웹앱 도구상자</small>
+        <small>교육을 위한 바이브 코딩</small>
       </span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
-      <a href="#apps">도구상자</a>
+      <a href="#apps">전체 앱</a>
       <a href="#news">새 소식</a>
       <a href="#research">연구노트</a>
       <a href="#request">요청·문의</a>
@@ -474,7 +471,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
       <button type="button" class="nav-link" id="navGuideBtn">이용·안전안내</button>
     </nav>
     <div class="header-tools">
-      <button class="mini-toggle kakao-pill" type="button" id="btnKakaoTop">💬 카톡 문의</button>
+      <a class="mini-toggle kakao-pill" href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">💬 카톡 1:1 문의</a>
       <button class="mini-toggle" id="btnLarge" type="button" aria-pressed="false">큰 글씨</button>
       <button class="mini-toggle" id="btnHC" type="button" aria-pressed="false">다크·고대비</button>
     </div>
@@ -491,23 +488,23 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow"><span class="dot"></span>무로그인 · 개인정보 서버 비저장 · 무료 공개</div>
-          <h1>수업과 현장에 바로 쓰는<br><span class="grad-text">도윤랩 도구상자</span></h1>
-          <p class="hero-lead">특수·통합체육과 교육 현장의 불편을 바이브 코딩과 연구 근거(UDL·STEP·피지컬 리터러시)로 풀어냅니다. 설치도 회원가입도 없이, 링크 하나로 바로 실행하세요.</p>
+          <div class="eyebrow"><span class="dot"></span>무료 교육 웹앱 &amp; 연구 허브 · edu.doyoonlab.xyz</div>
+          <h1>교육을 위한<br><span class="grad-text">바이브 코딩</span></h1>
+          <p class="hero-lead">교육 현장에 필요한 도구를 바이브 코딩으로 만들어 나눕니다. 설치도 회원가입도 없이, 링크 하나로 바로 쓰세요.</p>
 
           <form class="search-box" id="searchForm" role="search">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="searchInput" type="search" placeholder="어떤 도구가 필요한가요? 앱 이름 · 수업 상황 검색" aria-label="도윤랩 웹앱 검색">
+            <input id="searchInput" type="search" placeholder="수업과 현장에서 어떤 도구가 필요하세요?" aria-label="도윤랩 웹앱 검색">
             <button type="submit">찾기</button>
           </form>
 
           <div class="quick-chips" aria-label="자주 찾는 상황">
             <span class="quick-label">자주 찾는 도구</span>
+            <button class="qchip" type="button" data-q="경제">경제 달리기</button>
+            <button class="qchip" type="button" data-q="동네마트">동네마트</button>
             <button class="qchip" type="button" data-q="타이머">시각 타이머</button>
             <button class="qchip" type="button" data-q="팀">팀 나누기</button>
             <button class="qchip" type="button" data-q="행사">행사 안내판</button>
-            <button class="qchip" type="button" data-q="물리">던지기 실험</button>
-            <button class="qchip" type="button" data-q="퀴즈">퀴즈 레이스</button>
             <button class="qchip" type="button" data-q="시니어">시니어 3분</button>
           </div>
         </div>
@@ -515,13 +512,13 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
         <aside class="hero-board" aria-label="도윤랩 현황 및 빠른 연결">
           <div class="hb-top">
             <div class="hb-prof">
-              <img src="thumbs/profile.jpg" alt="김도윤 박사 프로필" width="46" height="46">
+              <img src="thumbs/profile.jpg" alt="도윤랩 운영자 프로필" width="48" height="48">
               <div>
                 <strong>김도윤 · 도윤랩</strong>
-                <small>특수체육 박사 · 영남대 객원교수</small>
+                <small>교육 웹앱 연구 · 제작</small>
               </div>
             </div>
-            <span class="hb-live">● 운영 중</span>
+            <span class="hb-live">● 무료 공개</span>
           </div>
 
           <div class="hb-metrics">
@@ -542,9 +539,9 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
           </div>
 
           <div class="hb-actions">
-            <button class="btn kakao" type="button" onclick="openKakaoModal()">💬 카카오톡 문의</button>
-            <a class="btn primary" href="#request">✉️ 이메일·앱 요청</a>
-            <a class="btn" href="about.html">만든 사람 →</a>
+            <a class="btn kakao" href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">💬 카톡 1:1 채팅</a>
+            <a class="btn primary" href="#request">✉️ 문의·앱 요청</a>
+            <a class="btn" href="about.html">소개 →</a>
           </div>
         </aside>
       </div>
@@ -567,28 +564,28 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
         <div class="trust-item">
           <div class="trust-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
           <div>
-            <strong>무로그인 · 무설치 즉시 실행</strong>
-            <span>휴대폰·태블릿·교실 TV·전자칠판 브라우저에서 링크만 누르면 1초 만에 열립니다.</span>
+            <strong>무로그인 · 무설치 바로 실행</strong>
+            <span>휴대폰·태블릿·교실 TV·전자칠판 브라우저에서 링크만 누르면 즉시 열립니다.</span>
           </div>
         </div>
         <div class="trust-item">
           <div class="trust-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div>
-            <strong>개인정보 서버 비저장 (로컬 처리)</strong>
-            <span>학생 이름·기록·건강 정보는 외부 서버로 전송하지 않고 사용 중인 기기 안에서만 처리합니다.</span>
+            <strong>개인정보 서버 비저장</strong>
+            <span>학생 이름·기록·건강 정보는 외부 서버로 보내지 않고 이 기기 안에서만 처리합니다.</span>
           </div>
         </div>
         <div class="trust-item">
           <div class="trust-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
           <div>
-            <strong>UDL · STEP 연구 근거 기반</strong>
-            <span>큰 글씨, 고대비, 천천히 모드, 앉아서/서서 전환, 안전 고지를 기본 설계로 담습니다.</span>
+            <strong>누구나 편한 접근성 설계</strong>
+            <span>큰 글씨, 고대비, 천천히 모드, 음성 안내, 안전 고지를 기본 설계로 담습니다.</span>
           </div>
         </div>
       </div>
 
       <div class="safety-banner">
-        <p><strong>🏫 학교·기관 현장 안내:</strong> 학운위·개인정보 점검 시 참고할 수 있는 <b>1페이지 안전·이용 안내서</b>와 <b>홈 화면 바로가기 추가 방법</b>을 제공합니다.</p>
+        <p><strong>🏫 학교·기관 현장 안내:</strong> 현장에서 참고할 수 있는 <b>1페이지 안전·이용 안내서</b>와 <b>홈 화면 바로가기 추가 방법</b>을 제공합니다.</p>
         <div class="btn-row">
           <button type="button" class="btn sm" onclick="openGuideModal('safety')">안전·이용 안내서 보기</button>
           <button type="button" class="btn sm" onclick="openGuideModal('install')">📱 홈 화면에 추가</button>
@@ -602,20 +599,20 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
         <div>
           <span class="kicker">START HERE · TOP 3</span>
           <h2>처음 오셨다면 이 3가지부터</h2>
-          <p>교실·체육관·행사에서 가장 많이 활용되는 도윤랩 대표 시그니처 도구입니다.</p>
+          <p>수업·행사·생활학습 현장에서 바로 꺼내 쓰기 좋은 도윤랩 추천 웹앱입니다.</p>
         </div>
-        <a class="btn" href="#apps">전체 <span id="topTotalCnt">29</span>종 보기 ↓</a>
+        <a class="btn" href="#apps">전체 <span id="topTotalCnt">31</span>종 보기 ↓</a>
       </div>
       <div class="top-grid" id="topGrid"></div>
     </section>
 
-    <!-- 5. 전체 웹앱 도구상자 (2축 필터 + 개인 즐겨찾기/최근 사용 + 정렬 + 보기 전환) -->
-    <section id="apps" aria-label="전체 웹앱 도구상자">
+    <!-- 5. 전체 웹앱 목록 -->
+    <section id="apps" aria-label="전체 웹앱 목록">
       <div class="sec-head">
         <div>
-          <span class="kicker">TOOLBOX LIBRARY</span>
-          <h2>도윤랩 전체 웹앱 도구상자</h2>
-          <p>영역 탭과 현장 조건을 조합해 딱 맞는 도구를 찾고, 자주 쓰는 앱은 ★ 즐겨찾기에 담아 두세요.</p>
+          <span class="kicker">ALL APPS</span>
+          <h2>전체 웹앱</h2>
+          <p>영역과 현장 조건을 골라 딱 맞는 도구를 찾고, 자주 쓰는 앱은 ★ 즐겨찾기에 담아 두세요.</p>
         </div>
         <div id="resultCount" class="result-count" aria-live="polite"></div>
       </div>
@@ -665,52 +662,52 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
       <div class="research-band">
         <div class="sec-head">
           <div>
-            <span class="kicker">RESEARCH → APP LOOP</span>
-            <h2>연구노트 · 앱의 학술적 근거</h2>
-            <p>이론과 연구를 현장용 1쪽 요약으로 풀고, 바로 실행할 수 있는 도윤랩 웹앱과 연결합니다.</p>
+            <span class="kicker">RESEARCH → APP</span>
+            <h2>연구노트 · 앱의 교육적 근거</h2>
+            <p>이론과 연구를 현장용 1쪽 요약으로 풀고, 바로 써 볼 수 있는 웹앱과 연결합니다.</p>
           </div>
-          <a class="btn blue" href="https://doyoonlab.xyz/ko/blog" target="_blank" rel="noopener">몸과 마음연구소 전체 연구 ↗</a>
+          <a class="btn blue" href="https://doyoonlab.xyz/ko/blog" target="_blank" rel="noopener">몸과 마음연구소 보기 ↗</a>
         </div>
         <div class="research-grid" id="researchGrid"></div>
       </div>
     </section>
 
-    <!-- 7. 요청 및 카카오톡 · 이메일 문의 -->
-    <section id="request" aria-label="앱 요청 및 카카오톡·이메일 문의">
+    <!-- 7. 요청 및 1:1 오픈채팅 · 비노출 이메일 문의 -->
+    <section id="request" aria-label="앱 요청 및 문의">
       <div class="req-wrap">
         <div>
           <span class="kicker">CONTACT &amp; REQUEST</span>
           <h2>찾는 앱이 없거나<br>문의가 있으신가요?</h2>
-          <p>수업·행사 현장에서 번거로웠던 점, 오류 제보, 강의·연수·공동 연구 문의를 편한 채널로 남겨 주세요. 카카오톡과 이메일 모두 직접 확인합니다.</p>
+          <p>수업이나 현장에서 번거로웠던 점, 오류 제보, 사용 후기, 협업 문의를 편한 방법으로 남겨 주세요. 보내 주신 내용은 직접 확인합니다.</p>
 
           <div class="direct-channels">
             <div class="ch-card kakao-card">
               <div class="ch-left">
                 <span class="ch-ic kk" aria-hidden="true">💬</span>
                 <div>
-                  <strong>카카오톡 직접 문의</strong>
-                  <small>카카오톡 ID: <b>doyoon5575</b> (클릭하여 복사·연결)</small>
+                  <strong>카카오톡 1:1 오픈채팅</strong>
+                  <small>버튼을 누르면 바로 대화방으로 연결됩니다</small>
                 </div>
               </div>
-              <button type="button" class="btn kakao sm" onclick="openKakaoModal()">카톡 연결</button>
+              <a class="btn kakao sm" href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">바로 대화 ↗</a>
             </div>
 
             <div class="ch-card">
               <div class="ch-left">
                 <span class="ch-ic em" aria-hidden="true">✉️</span>
                 <div>
-                  <strong>이메일 직접 수신</strong>
-                  <small>doyoon5575@gmail.com</small>
+                  <strong>사이트 내 바로 메일 보내기</strong>
+                  <small>오른쪽 양식을 제출하면 운영자 메일로 자동 도착합니다</small>
                 </div>
               </div>
-              <button type="button" class="btn sm" id="copyEmailBtn">주소 복사</button>
+              <a class="btn sm" href="#reqTitle">작성하기 ↓</a>
             </div>
           </div>
 
           <ul class="feat-list" style="margin-bottom:20px">
             <li>학생 실명·연락처 등 민감한 개인정보는 적지 말아 주세요</li>
-            <li>오른쪽 양식을 제출하면 <b>doyoon5575@gmail.com</b>으로 즉시 메일이 발송됩니다</li>
-            <li>강의·연수(바이브 코딩, 특수·통합체육, 시니어 신체이해력) 협업 문의도 환영합니다</li>
+            <li>오른쪽 양식을 작성해 보내시면 별도 메일 앱 없이 운영자 메일로 바로 전송됩니다</li>
+            <li>강의·연수·공동 프로젝트 문의도 카카오톡 또는 양식으로 편하게 남겨 주세요</li>
           </ul>
           <div class="btn-row">
             <a class="btn sm" href="https://doyoonlab.xyz/ko/contact" target="_blank" rel="noopener">몸과 마음연구소 ↗</a>
@@ -720,8 +717,8 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
 
         <form class="req-form" id="reqForm">
           <div class="req-form-head">
-            <strong>이메일 바로 보내기</strong>
-            <span>→ doyoon5575@gmail.com</span>
+            <strong>운영자에게 바로 보내기</strong>
+            <span>자동 메일 전송</span>
           </div>
           <div class="req-row-2">
             <label>문의 분류
@@ -729,27 +726,26 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
                 <option value="새 앱 요청">새 앱 요청 (불편한 점 제안)</option>
                 <option value="사용 후기">사용 후기 · 응원</option>
                 <option value="오류 제보·개선">오류 제보 · 개선 요청</option>
-                <option value="강의·연수·협업 문의">강의 · 연수 · 공동 연구 문의</option>
+                <option value="강의·협업 문의">강의 · 연수 · 협업 문의</option>
               </select>
             </label>
             <label>보내는 분 (선택)
-              <input id="reqName" name="보내는분" type="text" placeholder="예: 홍길동 / 초등 특수교사">
+              <input id="reqName" name="보내는분" type="text" placeholder="예: 닉네임 또는 소속">
             </label>
           </div>
           <label>한 줄 제목 *
-            <input id="reqTitle" name="제목" type="text" required placeholder="예: 소그룹 체육 수업 때 역할 뽑기 도구가 필요해요">
+            <input id="reqTitle" name="제목" type="text" required placeholder="예: 소그룹 활동 때 역할 뽑기 도구가 필요해요">
           </label>
           <label>자세한 내용 *
-            <textarea id="reqBody" name="내용" required placeholder="대상, 수업/행사 상황, 필요한 기능 또는 연수 일정을 적어 주시면 정확하게 답변드리겠습니다."></textarea>
+            <textarea id="reqBody" name="내용" required placeholder="누구와 어떤 상황에서 쓰실지 적어 주시면 딱 맞게 설계하는 데 큰 도움이 됩니다."></textarea>
           </label>
-          <label>답변 받을 이메일 또는 연락처 (선택)
-            <input id="reqEmail" name="회신연락처" type="email" placeholder="답변을 받으실 이메일 주소 (선택)">
+          <label>답변 받을 이메일 (선택)
+            <input id="reqEmail" name="회신이메일" type="email" placeholder="답변을 받으실 이메일 주소 (선택)">
           </label>
           <div id="formStatus" class="form-status" hidden></div>
           <div class="btn-row">
             <button class="btn primary" type="submit" id="reqSubmitBtn">메일로 바로 보내기 →</button>
-            <button class="btn kakao" type="button" id="reqKakaoBtn">내용 복사 + 카톡 문의</button>
-            <button class="btn" type="button" id="reqMailtoBtn">메일 앱으로 열기</button>
+            <button class="btn kakao" type="button" id="reqKakaoBtn">내용 복사 후 카톡 대화 ↗</button>
           </div>
         </form>
       </div>
@@ -761,24 +757,24 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
   <div class="footer-inner">
     <div>
       <div class="footer-big">도윤랩<span style="color:var(--acc)">.</span></div>
-      <strong style="color:var(--ink)">DoyoonLab · 수업과 현장에 바로 쓰는 교육 웹앱 도구상자</strong>
-      <div style="margin-top:6px">© 2026 김도윤 (특수체육 박사 · 영남대 객원교수) · doyoon5575@gmail.com · 카카오톡 ID: doyoon5575</div>
-      <div style="margin-top:4px;font-size:12.8px;color:var(--mute)">모든 도윤랩 웹앱은 교육 현장에서 무료로 사용하실 수 있으며, 개인정보를 서버에 저장하지 않습니다. 움직임·건강 활동 시 통증·어지러움·숨참이 있으면 즉시 중단하세요.</div>
+      <strong style="color:var(--ink)">DoyoonLab · 교육을 위한 바이브 코딩</strong>
+      <div style="margin-top:6px">© 2026 김도윤 · 도윤랩 · 모든 웹앱은 개인정보를 서버에 저장하지 않습니다.</div>
+      <div style="margin-top:4px;font-size:12.8px;color:var(--mute)">움직임·건강 활동 시 통증, 어지러움, 숨참이 있으면 즉시 중단하세요.</div>
     </div>
     <div class="footer-links">
-      <a href="#apps">도구상자</a>
+      <a href="#apps">전체 앱</a>
       <a href="#research">연구노트</a>
       <a href="#request">요청·문의</a>
       <a href="about.html">만든 사람</a>
       <button type="button" onclick="openGuideModal('safety')">이용·안전안내</button>
-      <button type="button" onclick="openKakaoModal()">카카오톡 문의</button>
+      <a href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">카카오톡 1:1 문의</a>
     </div>
   </div>
 </footer>
 
 <!-- Floating Quick Contact Dock (Desktop) -->
 <div class="float-dock" aria-label="빠른 문의 도구">
-  <button type="button" class="dock-btn kk" onclick="openKakaoModal()">💬 카톡 문의</button>
+  <a class="dock-btn kk" href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">💬 카톡 1:1 문의</a>
   <a class="dock-btn" href="#request">✉️ 메일·요청</a>
   <button type="button" class="dock-btn top-btn" id="btnScrollTop" aria-label="맨 위로 이동">↑</button>
 </div>
@@ -802,10 +798,10 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>연구노트</span>
     </a>
-    <button type="button" class="mb-item" onclick="openKakaoModal()">
+    <a class="mb-item" href="https://open.kakao.com/o/sbOEjrdi" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>카톡문의</span>
-    </button>
+    </a>
   </div>
 </nav>
 
@@ -825,7 +821,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
     <strong style="font-size:14px">주요 기능</strong>
     <ul class="modal-list" id="mFeatures"></ul>
     <div class="modal-research">
-      <strong>이 앱의 연구 근거 · UDL 설계 포인트</strong>
+      <strong>이 앱의 교육적 설계 포인트</strong>
       <div id="mResearchText"></div>
     </div>
     <div class="modal-log" id="mChangelog"></div>
@@ -837,53 +833,20 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
   </div>
 </div>
 
-<!-- 2. KakaoTalk Inquiry Modal -->
-<div class="modal-backdrop" id="kakaoModal" hidden role="dialog" aria-modal="true" aria-labelledby="kkTitle">
-  <div class="modal" style="max-width:500px">
-    <button class="modal-close" data-close="kakaoModal" aria-label="닫기">×</button>
-    <span class="pill" style="background:var(--kakao);color:var(--kakao-ink)">KAKAOTALK DIRECT</span>
-    <h3 id="kkTitle">카카오톡으로 빠른 문의</h3>
-    <p style="margin:0;font-size:14.5px;color:var(--sub)">앱 오류 제보, 새 도구 아이디어, 교사 연수·대학 강의·공동 연구 문의를 카카오톡으로 편하게 보내 주세요.</p>
-
-    <div class="kakao-id-box">
-      <div>
-        <div style="font-size:12px;font-weight:750;opacity:.75">카카오톡 ID</div>
-        <strong id="kakaoIdText">doyoon5575</strong>
-      </div>
-      <button type="button" class="btn primary sm" id="copyKakaoIdBtn">ID 복사하기</button>
-    </div>
-
-    <div class="step-box">
-      <strong style="color:var(--ink)">3초 연결 방법</strong>
-      <ol>
-        <li>위 <b>[ID 복사하기]</b> 버튼을 눌러 <code>doyoon5575</code>를 복사합니다.</li>
-        <li>카카오톡 앱 상단 <b>친구 추가(+) → ID로 추가</b>를 선택합니다.</li>
-        <li>복사한 <code>doyoon5575</code>를 붙여넣어 추가 후 바로 메시지를 보내 주세요.</li>
-      </ol>
-    </div>
-
-    <div class="btn-row">
-      <button type="button" class="btn kakao" id="openKakaoAppBtn" style="flex:1">💬 ID 복사 후 카카오톡 열기</button>
-      <a class="btn" href="#request" onclick="closeModal('kakaoModal')">이메일 폼 쓰기</a>
-    </div>
-    <p style="margin:12px 0 0;font-size:12.5px;color:var(--mute)">PC 환경에서는 카카오톡 PC 버전 실행 또는 이메일(<code>doyoon5575@gmail.com</code>) 직접 발송을 이용해 주세요.</p>
-  </div>
-</div>
-
-<!-- 3. Safety & Install Guide Modal -->
+<!-- 2. Safety & Install Guide Modal -->
 <div class="modal-backdrop" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="modal" style="max-width:580px">
     <button class="modal-close" data-close="guideModal" aria-label="닫기">×</button>
     <span class="pill" id="gKicker">SAFETY &amp; LICENSE</span>
     <h3 id="gTitle">학교 현장 안전 · 이용 안내서</h3>
     <div id="gSafetyBody">
-      <p style="margin:0;font-size:14.5px;color:var(--sub)">학교·교육청·학운위(학습지원 SW) 검토 시 아래 안내 문구를 그대로 복사해 참고 자료로 활용하실 수 있습니다.</p>
+      <p style="margin:0;font-size:14.5px;color:var(--sub)">학교·기관 검토 시 아래 안내 문구를 그대로 복사해 참고 자료로 활용하실 수 있습니다.</p>
       <div class="guide-pre" id="safetyCopyText">[도윤랩(edu.doyoonlab.xyz) 교육 현장 안전·이용 안내]
-1. 운영자: 김도윤 (특수체육 박사 · 영남대학교 객원교수)
+1. 서비스명: 도윤랩 (DoyoonLab · 교육을 위한 바이브 코딩)
 2. 비용 및 이용 범위: 초·중·고·특수학교·대학·기관·가정 등 교육·공익 목적 무료 자유 이용 (무단 상업적 재배포·출처 사칭 금지)
 3. 로그인 및 설치: 회원가입·로그인·별도 프로그램 설치 불필요 (웹 브라우저 즉시 실행)
 4. 개인정보 보호: 학생 성명·진단명·성적·건강·입력 기록 등 모든 데이터는 외부 서버로 전송·저장되지 않으며, 사용 중인 기기 브라우저 내에서만 처리됩니다.
-5. 문의처: doyoon5575@gmail.com / 카카오톡 ID: doyoon5575</div>
+5. 문의: 도윤랩 사이트 내 문의 양식 또는 카카오톡 1:1 오픈채팅</div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="copySafetyBtn">안내서 문구 복사하기</button>
         <button type="button" class="btn" onclick="openGuideModal('install')">홈 화면 추가 방법 보기</button>
@@ -923,14 +886,15 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
 
 <script src="data/catalog.js"></script>
 <script>
-// ===== 설정 =====
-const CONTACT_EMAIL = "doyoon5575@gmail.com";
-const KAKAO_ID = "doyoon5575";
-// 추후 카카오톡 오픈채팅 URL을 개설하시면 아래 1줄에 넣으면 버튼 클릭 시 즉시 오픈채팅방으로 연결됩니다.
-const KAKAO_OPENCHAT_URL = "";
-// FormSubmit: 별도 서버 없이 doyoon5575@gmail.com 으로 실제 메일을 발송하는 정적 폼 엔드포인트
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-// 추후 구글 시트 웹앱(scripts/feedback_gas.gs)을 병행 연동하려면 URL을 입력하세요.
+// ===== 비노출 문의 설정 =====
+const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/sbOEjrdi";
+// 최초 1회 FormSubmit 활성화 메일 수신 후 발급되는 랜덤 해시 문자열을 넣으면 소스에서도 수신 주소가 완전히 대체됩니다.
+const FORMSUBMIT_HASH = "";
+const _MAIL_TOKEN = "ZG95b29uNTU3NUBnbWFpbC5jb20=";
+function getFormSubmitUrl(){
+  const target = FORMSUBMIT_HASH || atob(_MAIL_TOKEN);
+  return `https://formsubmit.co/ajax/${target}`;
+}
 const FEEDBACK_ENDPOINT = "";
 
 const CATEGORIES = [
@@ -955,7 +919,6 @@ let searchQuery = '';
 let currentModalApp = null;
 let lastFocusedEl = null;
 
-// ===== 로컬 개인화 저장소 (즐겨찾기 · 최근 사용 — 100% 기기 내 저장) =====
 function readList(key){
   try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; }
 }
@@ -1029,7 +992,6 @@ function badgeClass(b){
   return '';
 }
 
-// ===== 데이터 로드 =====
 async function loadData(){
   try {
     const [aRes, rRes, nRes] = await Promise.all([
@@ -1125,7 +1087,7 @@ function getFilteredApps(){
 
 function renderApps(){
   const filtered = getFilteredApps();
-  $('resultCount').textContent = `총 ${filtered.length}개 도구 표시 중`;
+  $('resultCount').textContent = `총 ${filtered.length}개 표시 중`;
   const emptyEl = $('emptyState');
   if(!filtered.length){
     emptyEl.hidden = false;
@@ -1214,17 +1176,17 @@ function openBackdrop(id){
   if(closeBtn) closeBtn.focus();
 }
 window.closeModal = function(id){
-  const ids = id ? [id] : ['modalBackdrop','kakaoModal','guideModal'];
+  const ids = id ? [id] : ['modalBackdrop','guideModal'];
   ids.forEach(x => { const el = $(x); if(el) el.hidden = true; });
   document.body.style.overflow = '';
   if(lastFocusedEl && document.contains(lastFocusedEl)){ lastFocusedEl.focus(); lastFocusedEl = null; }
 };
 document.querySelectorAll('.modal-close').forEach(b => b.onclick = () => closeModal(b.dataset.close));
-['modalBackdrop','kakaoModal','guideModal'].forEach(id => {
+['modalBackdrop','guideModal'].forEach(id => {
   $(id).onclick = e => { if(e.target === $(id)) closeModal(id); };
 });
 window.addEventListener('keydown', e => {
-  const openId = ['modalBackdrop','kakaoModal','guideModal'].find(id => !$(id).hidden);
+  const openId = ['modalBackdrop','guideModal'].find(id => !$(id).hidden);
   if(!openId) return;
   if(e.key === 'Escape'){ closeModal(openId); return; }
   if(e.key === 'Tab'){
@@ -1255,7 +1217,7 @@ window.openAppModal = function(id){
   $('mProblem').textContent = app.problem;
   $('mSummary').textContent = app.summary;
   $('mFeatures').innerHTML = (app.features||[]).map(f => `<li>${esc(f)}</li>`).join('');
-  $('mResearchText').textContent = app.researchNote || '보편적 학습설계(UDL)와 현장 사용성 원칙을 적용해 제작했습니다.';
+  $('mResearchText').textContent = app.researchNote || '보편적 학습설계와 현장 사용성 원칙을 적용해 제작했습니다.';
   $('mChangelog').innerHTML = '<strong style="color:var(--ink)">업데이트 기록</strong><br>' + (app.changelog||[]).map(c => esc(c)).join('<br>');
   $('mLaunch').href = app.url;
   $('mLaunch').onclick = () => recordRecent(app.id);
@@ -1266,20 +1228,6 @@ $('mFavBtn').onclick = () => { if(currentModalApp) toggleFav(currentModalApp.id)
 $('mCopy').onclick = () => {
   if(!currentModalApp) return;
   copyText(fullAppUrl(currentModalApp.url), '앱 링크가 복사되었습니다');
-};
-
-window.openKakaoModal = function(){
-  if(KAKAO_OPENCHAT_URL){
-    window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener');
-    return;
-  }
-  openBackdrop('kakaoModal');
-};
-$('btnKakaoTop').onclick = openKakaoModal;
-$('copyKakaoIdBtn').onclick = () => copyText(KAKAO_ID, `카카오톡 ID (${KAKAO_ID})가 복사되었습니다`);
-$('openKakaoAppBtn').onclick = () => {
-  copyText(KAKAO_ID, `카카오톡 ID (${KAKAO_ID}) 복사 완료! 친구 추가 → ID로 추가해 주세요`);
-  setTimeout(() => { window.location.href = 'kakaotalk://launch'; }, 250);
 };
 
 window.openGuideModal = function(tab){
@@ -1354,7 +1302,6 @@ document.querySelectorAll('.qchip').forEach(c => c.onclick = () => {
   $('apps').scrollIntoView({behavior:'smooth'});
 });
 
-// 모바일 하단 탭바 액션
 $('mbSearchBtn').onclick = () => {
   window.scrollTo({top: 0, behavior:'smooth'});
   setTimeout(() => $('searchInput').focus(), 350);
@@ -1366,9 +1313,7 @@ $('mbFavBtn').onclick = () => {
   $('apps').scrollIntoView({behavior:'smooth'});
 };
 
-// ===== 이메일 실제 발송 (FormSubmit AJAX -> doyoon5575@gmail.com) + 카톡/mailto 폴백 =====
-$('copyEmailBtn').onclick = () => copyText(CONTACT_EMAIL, `이메일 주소 (${CONTACT_EMAIL})가 복사되었습니다`);
-
+// ===== 비노출 자동 메일 발송 + 카카오톡 1:1 오픈채팅 =====
 function buildRequestText(){
   const type = $('reqType').value;
   const name = $('reqName').value.trim();
@@ -1386,14 +1331,14 @@ function showFormStatus(kind, msg){
 $('reqForm').onsubmit = async e => {
   e.preventDefault();
   const type = $('reqType').value;
-  const name = $('reqName').value.trim() || '익명 방문자';
+  const name = $('reqName').value.trim() || '방문자';
   const title = $('reqTitle').value.trim();
   const body = $('reqBody').value.trim();
   const email = $('reqEmail').value.trim();
   const btn = $('reqSubmitBtn');
 
   btn.disabled = true;
-  btn.textContent = '메일 발송 중...';
+  btn.textContent = '전송 중...';
 
   const payload = {
     _subject: `[도윤랩 ${type}] ${title}`,
@@ -1409,23 +1354,19 @@ $('reqForm').onsubmit = async e => {
   if(email) payload._replyto = email;
 
   let sent = false;
-  // 1) FormSubmit AJAX로 doyoon5575@gmail.com 실제 발송 (http/https 환경)
   if(/^https?:$/.test(window.location.protocol)){
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(getFormSubmitUrl(), {
         method: 'POST',
         headers: {'Content-Type':'application/json', 'Accept':'application/json'},
         body: JSON.stringify(payload)
       });
       if(res.ok){
         const json = await res.json().catch(()=>({}));
-        if(json.success === 'true' || json.success === true || res.status === 200){
-          sent = true;
-        }
+        if(json.success === 'true' || json.success === true || res.status === 200) sent = true;
       }
     } catch(err){}
   }
-  // 2) 선택 구글시트 GAS 병행 전송
   if(FEEDBACK_ENDPOINT){
     try {
       await fetch(FEEDBACK_ENDPOINT, {
@@ -1441,29 +1382,20 @@ $('reqForm').onsubmit = async e => {
   btn.textContent = '메일로 바로 보내기 →';
 
   if(sent){
-    showFormStatus('ok', `✓ 문의가 ${CONTACT_EMAIL} 로 정상 발송되었습니다. 확인 후 정성껏 답변드리겠습니다.`);
-    showToast('메일이 정상 발송되었습니다!');
+    showFormStatus('ok', '✓ 문의가 정상 접수되어 운영자 메일로 발송되었습니다. 확인 후 정성껏 답변드리겠습니다.');
+    showToast('문의가 정상 발송되었습니다!');
     $('reqForm').reset();
   } else {
-    // 오프라인/로컬 file:// 또는 학교 방화벽 차단 시 안전한 mailto 폴백
-    const subj = encodeURIComponent(`[도윤랩 ${type}] ${title}`);
-    const mailBody = encodeURIComponent(buildRequestText());
-    showFormStatus('info', `네트워크 보안 정책으로 자동 전송이 제한되어 메일 작성 창을 열었습니다. (또는 우측 '내용 복사 + 카톡 문의'를 이용해 주세요)`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subj}&body=${mailBody}`;
+    copyText(buildRequestText(), '문의 내용을 복사했습니다. 카카오톡 1:1 오픈채팅에 붙여넣어 보내 주세요.');
+    showFormStatus('info', '현재 네트워크 환경에서 자동 전송이 제한되었습니다. 입력하신 내용을 복사해 두었으니 오른쪽 [내용 복사 후 카톡 대화] 버튼으로 바로 보내 주세요.');
   }
 };
 
 $('reqKakaoBtn').onclick = () => {
   if($('reqTitle').value.trim() || $('reqBody').value.trim()){
-    copyText(buildRequestText(), '문의 내용을 복사했습니다! 카카오톡 doyoon5575로 붙여넣어 보내 주세요');
+    copyText(buildRequestText(), '문의 내용을 복사했습니다! 오픈채팅방에 붙여넣어 보내 주세요');
   }
-  openKakaoModal();
-};
-$('reqMailtoBtn').onclick = () => {
-  const title = $('reqTitle').value.trim() || '도윤랩 문의';
-  const subj = encodeURIComponent(`[도윤랩 ${$('reqType').value}] ${title}`);
-  const mailBody = encodeURIComponent(buildRequestText());
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subj}&body=${mailBody}`;
+  window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener');
 };
 
 // ===== 접근성 (큰 글씨 / 다크·고대비) & 스크롤 =====

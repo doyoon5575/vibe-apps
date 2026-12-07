@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동네마트 장보기 | 도윤랩</title>
+<meta name="description" content="예산에 맞춰 동네마트에서 물건을 고르고 셀프계산대 결제와 영수증까지 연습하는 실생활 경제 웹앱. 교사 1분 수업 설정을 지원합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F7F9FC;--card:#FFFFFF;--soft:#EEF3FA;--ink:#0B1222;--sub:#475569;--mute:#7A879C;
+  --line:#DDE5F0;--acc:#0D9488;--acc-soft:#E2F7F4;--blue:#2F4BFF;--blue-soft:#E9EEFF;
+  --amber:#D97706;--amber-soft:#FEF3C7;--coral:#EF4444;--coral-soft:#FEE2E2;
+  --sh:0 10px 28px -12px rgba(15,23,42,.12);
+}
+body.large{font-size:18px}
+body.hc{
+  --bg:#090D16;--card:#131A2B;--soft:#1B243A;--ink:#F8FAFC;--sub:#CBD5E1;--mute:#94A3B8;
+  --line:#2B3854;--acc:#2DD4BF;--acc-soft:#102F30;--blue:#8CA2FF;--blue-soft:#1D274C;
+  --amber:#FBBF24;--amber-soft:#3A2C0F;--coral:#FB7185;--coral-soft:#3B1520;
+  --sh:0 12px 32px -10px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 18px 44px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-ic{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#0D9488,#2F4BFF);color:#fff;display:grid;place-items:center;font-size:21px}
+.brand strong{display:block;font-size:19px;font-weight:850;letter-spacing:-.03em;line-height:1.15}
+.brand small{display:block;font-size:12px;color:var(--sub)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.tbtn:hover{border-color:var(--ink);color:var(--ink)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;background:var(--soft);padding:6px;border-radius:16px;width:fit-content;max-width:100%}
+.mode-tabs button{border:none;background:transparent;color:var(--sub);padding:10px 16px;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer;transition:all .18s}
+.mode-tabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(15,23,42,.08)}
+
+.layout{display:grid;grid-template-columns:1.45fr .95fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+
+/* Mission Banner */
+.mission-bar{background:var(--acc-soft);border:1.5px solid rgba(13,148,136,.3);border-radius:18px;padding:15px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mission-bar h2{margin:0 0 4px;font-size:18px;font-weight:850;color:var(--ink)}
+.req-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rchip{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--sub)}
+.rchip.done{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.hc .rchip.done{color:#090D16}
+.budget-box{text-align:right}
+.budget-box small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.budget-box strong{font-size:24px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
+.budget-box strong.over{color:var(--coral)}
+
+/* Shelf Filters & Grid */
+.cat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cbtn{border:1px solid var(--line);background:var(--soft);color:var(--sub);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:750;cursor:pointer}
+.cbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.item-card{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 10px;text-align:center;cursor:pointer;transition:transform .14s,border-color .14s;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.item-card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.item-card.must{border-color:var(--amber);background:var(--amber-soft)}
+.item-em{font-size:34px;line-height:1.1}
+.item-name{font-size:14.5px;font-weight:800}
+.item-price{font-size:13.5px;font-weight:850;color:var(--blue);font-variant-numeric:tabular-nums}
+.must-tag{position:absolute;top:6px;right:6px;font-size:10px;font-weight:850;padding:2px 6px;border-radius:999px;background:var(--amber);color:#fff}
+body.hc .must-tag{color:#090D16}
+
+/* Cart Sidebar */
+.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cart-head h3{margin:0;font-size:17.5px;font-weight:850}
+.budget-meter{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0 12px}
+.budget-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--blue));width:0%;transition:width .25s}
+.budget-fill.over{background:var(--coral)}
+.cart-list{display:grid;gap:8px;max-height:310px;overflow-y:auto;margin-bottom:14px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;background:var(--soft);font-size:14px}
+.qty-box{display:flex;align-items:center;gap:6px}
+.qbtn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;cursor:pointer}
+.sum-box{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;font-size:14.5px;margin-bottom:14px}
+.sum-line{display:flex;justify-content:space-between;font-weight:750}
+.sum-line.big{font-size:19px;font-weight:900;color:var(--ink)}
+
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:12px 16px;font-size:14.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;width:100%}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.hc .btn.primary{color:#090D16}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+body.hc .btn.blue{color:#090D16}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:130px}
+
+/* Checkout & Receipt */
+.scan-list{display:grid;gap:8px;margin:12px 0 16px}
+.scan-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:750}
+.scan-item.scanned{background:var(--acc-soft);border-color:var(--acc)}
+.pay-money{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.pm-btn{border:none;border-radius:12px;padding:10px 4px;font-weight:850;font-size:13.5px;color:#fff;cursor:pointer}
+.pm-10000{background:#16A34A}.pm-5000{background:#EA580C}.pm-1000{background:#2563EB}.pm-500{background:#D97706}.pm-100{background:#64748B}
+
+.receipt{max-width:380px;margin:12px auto;background:#FFFFFF;color:#0B1222;border:2px dashed #94A3B8;border-radius:16px;padding:22px 20px;font-family:"Pretendard",monospace}
+.receipt h3{margin:0 0 4px;text-align:center;font-size:20px;font-weight:900}
+.receipt hr{border:none;border-top:1px dashed #CBD5E1;margin:10px 0}
+.r-row{display:flex;justify-content:space-between;font-size:13.5px;margin:4px 0}
+
+/* Teacher 1-Min Setup */
+.setup-grid{display:grid;gap:14px}
+.setup-grid label{display:grid;gap:6px;font-size:14px;font-weight:800;color:var(--sub)}
+.setup-grid input,.setup-grid select{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.pick-grid{display:flex;flex-wrap:wrap;gap:7px}
+.pick-chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:750;cursor:pointer}
+.pick-chip.on{background:var(--amber-soft);border-color:var(--amber);color:var(--ink)}
+
+.msg-box{margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:750;text-align:center}
+.msg-box.ok{background:var(--acc-soft);color:var(--acc)}
+.msg-box.err{background:var(--coral-soft);color:var(--coral)}
+footer{text-align:center;font-size:12.5px;color:var(--mute);margin-top:20px}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .pay-money{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-ic">🛒</span>
+      <span><strong>동네마트 장보기</strong><small>예산 장보기 · 셀프계산대 · 교사 1분 수업 설정</small></span>
+    </a>
+    <div class="tools">
+      <button type="button" class="tbtn" id="btnTts" aria-pressed="true">🔊 음성 안내</button>
+      <button type="button" class="tbtn" id="btnLarge" aria-pressed="false">큰 글씨</button>
+      <button type="button" class="tbtn" id="btnHC" aria-pressed="false">고대비</button>
+      <a class="tbtn" href="../../index.html">← 도윤랩</a>
+    </div>
+  </header>
+
+  <div class="mode-tabs" id="modeTabs" role="tablist">
+    <button type="button" data-mode="shop" aria-pressed="true">1. 🛒 장보기 진열대</button>
+    <button type="button" data-mode="checkout" aria-pressed="false">2. 💳 셀프계산대 결제</button>
+    <button type="button" data-mode="teacher" aria-pressed="false">3. ✏️ 교사 1분 수업 설정</button>
+  </div>
+
+  <!-- 1. SHOP MODE -->
+  <section id="viewShop">
+    <div class="mission-bar">
+      <div>
+        <h2 id="missionTitle">오늘의 장보기: 건강한 아침 간식 사기</h2>
+        <div style="font-size:13.5px;color:var(--sub)">필수 물건을 모두 담고 예산 안에서 장을 봐 주세요.</div>
+        <div class="req-chips" id="reqChips"></div>
+      </div>
+      <div class="budget-box">
+        <small>남은 예산 (총 <span id="budgetTotalLbl">10,000원</span>)</small>
+        <strong id="budgetRemainLbl">10,000원</strong>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="cat-row" id="catRow"></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="cart-head">
+          <h3>🛍️ 내 장바구니 (<span id="cartCount">0</span>)</h3>
+          <button type="button" class="tbtn" id="btnClearCart">비우기</button>
+        </div>
+        <div class="budget-meter"><div class="budget-fill" id="budgetFill"></div></div>
+        <div class="cart-list" id="cartList">
+          <div style="text-align:center;color:var(--mute);padding:26px 8px;font-size:14px">진열대에서 물건을 눌러 장바구니에 담아 보세요.</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-line"><span>예산</span><span id="sumBudget">10,000원</span></div>
+          <div class="sum-line big"><span>장바구니 합계</span><span id="sumTotal">0원</span></div>
+        </div>
+        <button type="button" class="btn primary" id="goCheckoutBtn">셀프계산대로 가기 →</button>
+        <div class="msg-box" id="shopMsg" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. CHECKOUT MODE -->
+  <section id="viewCheckout" hidden>
+    <div class="layout">
+      <div class="panel">
+        <h3 style="margin:0 0 6px;font-size:19px;font-weight:850">① 물건 바코드 찍기</h3>
+        <p style="margin:0;font-size:14px;color:var(--sub)">장바구니 물건을 하나씩 눌러 "삑!" 스캔해 주세요.</p>
+        <div class="scan-list" id="scanList"></div>
+        <button type="button" class="btn" id="scanAllBtn">모든 물건 한 번에 찍기</button>
+      </div>
+
+      <div class="panel" id="payBox">
+        <h3 style="margin:0 0 6px;font-size:19px;font-weight:850">② 결제하기 (가상 연습)</h3>
+        <div class="sum-box" style="border-top:none;padding-top:4px">
+          <div class="sum-line"><span>스캔 완료 합계</span><span id="coTotal">0원</span></div>
+          <div class="sum-line"><span>내가 낸 현금</span><span id="coPaid">0원</span></div>
+          <div class="sum-line big"><span>거스름돈</span><span id="coChange">0원</span></div>
+        </div>
+        <div style="font-size:13px;font-weight:750;color:var(--sub);margin-bottom:4px">현금으로 낼 때 아래 화폐를 눌러 주세요:</div>
+        <div class="pay-money" id="payMoney">
+          <button type="button" class="pm-btn pm-10000" data-v="10000">10,000</button>
+          <button type="button" class="pm-btn pm-5000" data-v="5000">5,000</button>
+          <button type="button" class="pm-btn pm-1000" data-v="1000">1,000</button>
+          <button type="button" class="pm-btn pm-500" data-v="500">500</button>
+          <button type="button" class="pm-btn pm-100" data-v="100">100</button>
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="btn primary" id="payCashBtn">💵 현금 결제 완료</button>
+          <button type="button" class="btn blue" id="payCardBtn">💳 카드 가상 결제</button>
+        </div>
+        <button type="button" class="btn" id="resetPayBtn" style="margin-top:8px">낸 돈 다시 세기</button>
+        <div class="msg-box" id="coMsg" hidden></div>
+      </div>
+    </div>
+
+    <div id="receiptWrap" hidden style="margin-top:18px;text-align:center">
+      <div class="receipt" id="receiptCard"></div>
+      <div class="btn-row" style="max-width:420px;margin:14px auto 0">
+        <button type="button" class="btn primary" id="saveReceiptBtn">📷 영수증 PNG 저장</button>
+        <button type="button" class="btn" id="newShopBtn">새 장보기 시작</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TEACHER 1-MIN SETUP -->
+  <section id="viewTeacher" hidden>
+    <div class="panel" style="max-width:760px;margin:0 auto">
+      <h2 style="margin:0 0 6px;font-size:22px;font-weight:850">✏️ 교사 1분 장보기 미션 설정</h2>
+      <p style="margin:0 0 16px;font-size:14.5px;color:var(--sub)">수업 목표에 맞는 프리셋을 누르거나, 예산과 필수 물건을 직접 골라 바로 수업을 시작하세요.</p>
+
+      <div class="btn-row" style="margin-bottom:16px">
+        <button type="button" class="btn" onclick="applyPreset('breakfast')">🥛 아침 간식 (10,000원)</button>
+        <button type="button" class="btn" onclick="applyPreset('picnic')">🍙 소풍 도시락 (12,000원)</button>
+        <button type="button" class="btn" onclick="applyPreset('school')">✏️ 학용품 준비 (7,000원)</button>
+        <button type="button" class="btn" onclick="applyPreset('easy')">🍎 기초 연습 (5,000원)</button>
+      </div>
+
+      <div class="setup-grid">
+        <label>미션 제목
+          <input type="text" id="tTitle" value="오늘의 장보기: 건강한 아침 간식 사기">
+        </label>
+        <label>예산 금액 (원)
+          <input type="number" id="tBudget" min="1000" max="50000" step="500" value="10000">
+        </label>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--sub);margin-bottom:8px">필수 장보기 품목 고르기 (1~4개 선택)</div>
+          <div class="pick-grid" id="pickGrid"></div>
+        </div>
+        <button type="button" class="btn primary" id="applyTeacherBtn">이 설정으로 장보기 수업 시작 →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>도윤랩 · 교육을 위한 바이브 코딩 · 실제 결제가 일어나지 않는 안전한 가상 학습 도구이며 개인정보를 서버에 저장하지 않습니다.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PRODUCTS = [
+  {id:'apple', name:'사과 1개', cat:'과일·채소', price:1500, em:'🍎'},
+  {id:'banana', name:'바나나 송이', cat:'과일·채소', price:2500, em:'🍌'},
+  {id:'tomato', name:'방울토마토', cat:'과일·채소', price:3000, em:'🍅'},
+  {id:'carrot', name:'당근 2개', cat:'과일·채소', price:1800, em:'🥕'},
+  {id:'milk', name:'우유 500ml', cat:'유제품·빵', price:2000, em:'🥛'},
+  {id:'bread', name:'식빵 1봉', cat:'유제품·빵', price:3200, em:'🍞'},
+  {id:'egg', name:'달걀 6구', cat:'유제품·빵', price:2800, em:'🥚'},
+  {id:'yogurt', name:'요거트', cat:'유제품·빵', price:1400, em:'🥣'},
+  {id:'kimbap', name:'삼각김밥', cat:'간식·음료', price:1300, em:'🍙'},
+  {id:'water', name:'생수 500ml', cat:'간식·음료', price:800, em:'💧'},
+  {id:'juice', name:'오렌지주스', cat:'간식·음료', price:1600, em:'🧃'},
+  {id:'cookie', name:'초코쿠키', cat:'간식·음료', price:1500, em:'🍪'},
+  {id:'pencil', name:'연필 3자루', cat:'학용품·생활', price:1200, em:'✏️'},
+  {id:'note', name:'줄공책', cat:'학용품·생활', price:1500, em:'📓'},
+  {id:'eraser', name:'지우개', cat:'학용품·생활', price:700, em:'🧽'},
+  {id:'tissue', name:'휴대용 티슈', cat:'학용품·생활', price:1000, em:'🧻'}
+];
+const CATS = ['전체','과일·채소','유제품·빵','간식·음료','학용품·생활'];
+
+let mission = {
+  title: '오늘의 장보기: 건강한 아침 간식 사기',
+  budget: 10000,
+  required: ['milk', 'bread', 'apple']
+};
+let activeCat = '전체';
+let cart = {}; // {id: qty}
+let scanned = {}; // {id: true}
+let cashPaid = 0;
+let ttsOn = true;
+let lastReceipt = null;
+
+function fmt(n){ return n.toLocaleString('ko-KR') + '원'; }
+let actx = null;
+function beep(freq=1100, dur=0.09){
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  }catch(e){}
+}
+function speak(txt){
+  if(!ttsOn || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ko-KR'; u.rate = 0.96;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function cartItems(){
+  return Object.entries(cart).filter(([,q])=>q>0).map(([id,qty])=>({...PRODUCTS.find(p=>p.id===id), qty}));
+}
+function cartTotal(){ return cartItems().reduce((s,x)=>s + x.price * x.qty, 0); }
+
+function renderMission(){
+  $('missionTitle').textContent = mission.title;
+  $('budgetTotalLbl').textContent = fmt(mission.budget);
+  $('sumBudget').textContent = fmt(mission.budget);
+  const total = cartTotal();
+  const rem = mission.budget - total;
+  $('budgetRemainLbl').textContent = rem >= 0 ? fmt(rem) : `${fmt(-rem)} 초과!`;
+  $('budgetRemainLbl').classList.toggle('over', rem < 0);
+  $('reqChips').innerHTML = mission.required.map(rid => {
+    const p = PRODUCTS.find(x=>x.id===rid);
+    const ok = (cart[rid] || 0) > 0;
+    return `<span class="rchip${ok?' done':''}">${ok?'✓ ':'○ '}${p.em} ${p.name}</span>`;
+  }).join('');
+  const pct = Math.min(100, Math.round((total / mission.budget) * 100));
+  $('budgetFill').style.width = pct + '%';
+  $('budgetFill').classList.toggle('over', rem < 0);
+}
+
+function renderShelf(){
+  $('catRow').innerHTML = CATS.map(c => `<button type="button" class="cbtn" data-c="${c}" aria-pressed="${activeCat===c}">${c}</button>`).join('');
+  const list = activeCat === '전체' ? PRODUCTS : PRODUCTS.filter(p=>p.cat === activeCat);
+  $('shelf').innerHTML = list.map(p => {
+    const must = mission.required.includes(p.id);
+    return `
+      <button type="button" class="item-card${must?' must':''}" onclick="addCart('${p.id}')">
+        ${must ? '<span class="must-tag">필수</span>' : ''}
+        <span class="item-em">${p.em}</span>
+        <span class="item-name">${p.name}</span>
+        <span class="item-price">${fmt(p.price)}</span>
+      </button>`;
+  }).join('');
+}
+
+function renderCart(){
+  const items = cartItems();
+  $('cartCount').textContent = items.reduce((s,x)=>s+x.qty, 0);
+  $('sumTotal').textContent = fmt(cartTotal());
+  if(!items.length){
+    $('cartList').innerHTML = '<div style="text-align:center;color:var(--mute);padding:26px 8px;font-size:14px">진열대에서 물건을 눌러 장바구니에 담아 보세요.</div>';
+  } else {
+    $('cartList').innerHTML = items.map(it => `
+      <div class="cart-row">
+        <span>${it.em} <b>${it.name}</b> <small style="color:var(--sub)">${fmt(it.price * it.qty)}</small></span>
+        <div class="qty-box">
+          <button type="button" class="qbtn" onclick="chgQty('${it.id}', -1)" aria-label="하나 빼기">-</button>
+          <b>${it.qty}</b>
+          <button type="button" class="qbtn" onclick="chgQty('${it.id}', 1)" aria-label="하나 더 담기">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderMission();
+}
+
+window.addCart = function(id){
+  cart[id] = (cart[id] || 0) + 1;
+  beep(880, 0.06);
+  const p = PRODUCTS.find(x=>x.id===id);
+  const over = cartTotal() > mission.budget;
+  if(over){
+    showShopMsg('err', `예산을 ${fmt(cartTotal() - mission.budget)} 넘었어요! 장바구니에서 물건을 조금 빼 볼까요?`);
+    speak('예산을 넘었어요. 물건을 조금 빼 보세요.');
+  } else {
+    $('shopMsg').hidden = true;
+    speak(`${p.name} 담았어요.`);
+  }
+  renderCart();
+};
+window.chgQty = function(id, d){
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if(cart[id] === 0) delete cart[id];
+  $('shopMsg').hidden = true;
+  renderCart();
+};
+function showShopMsg(kind, txt){
+  const el = $('shopMsg'); el.className = 'msg-box ' + kind; el.textContent = txt; el.hidden = false;
+}
+
+function switchMode(m){
+  document.querySelectorAll('#modeTabs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  $('viewShop').hidden = m !== 'shop';
+  $('viewCheckout').hidden = m !== 'checkout';
+  $('viewTeacher').hidden = m !== 'teacher';
+  if(m === 'checkout') renderCheckout();
+  if(m === 'teacher') renderTeacher();
+}
+
+function renderCheckout(){
+  const items = cartItems();
+  $('receiptWrap').hidden = true;
+  $('coMsg').hidden = true;
+  if(!items.length){
+    $('scanList').innerHTML = '<div style="padding:18px;text-align:center;color:var(--mute)">먼저 장보기 진열대에서 물건을 담아 주세요.</div>';
+  } else {
+    $('scanList').innerHTML = items.map(it => {
+      const done = !!scanned[it.id];
+      return `
+        <button type="button" class="scan-item${done?' scanned':''}" onclick="scanItem('${it.id}')">
+          <span>${it.em} ${it.name} × ${it.qty}</span>
+          <span>${done ? '✓ 스캔 완료 · ' : '바코드 찍기 · '}${fmt(it.price * it.qty)}</span>
+        </button>`;
+    }).join('');
+  }
+  updatePaySummary();
+}
+window.scanItem = function(id){
+  scanned[id] = true;
+  beep(1320, 0.08);
+  renderCheckout();
+};
+function scannedTotal(){
+  return cartItems().filter(it=>scanned[it.id]).reduce((s,it)=>s + it.price * it.qty, 0);
+}
+function allScanned(){
+  const items = cartItems();
+  return items.length > 0 && items.every(it => scanned[it.id]);
+}
+function updatePaySummary(){
+  const tot = scannedTotal();
+  $('coTotal').textContent = fmt(tot);
+  $('coPaid').textContent = fmt(cashPaid);
+  $('coChange').textContent = cashPaid >= tot && tot > 0 ? fmt(cashPaid - tot) : '0원';
+}
+
+function completePayment(method){
+  if(!cartItems().length){ showCoMsg('err','장바구니가 비어 있어요.'); return; }
+  if(!allScanned()){ showCoMsg('err','먼저 왼쪽 물건 바코드를 모두 찍어 주세요!'); speak('물건 바코드를 모두 찍어 주세요.'); return; }
+  const tot = cartTotal();
+  if(tot > mission.budget){ showCoMsg('err',`예산(${fmt(mission.budget)})을 초과했어요. 장바구니를 조정해 주세요.`); return; }
+  if(method === 'cash' && cashPaid < tot){
+    showCoMsg('err', `${fmt(tot - cashPaid)} 더 내야 결제할 수 있어요!`);
+    speak('돈이 조금 부족해요. 더 올려 주세요.');
+    return;
+  }
+  const paid = method === 'cash' ? cashPaid : tot;
+  const change = method === 'cash' ? cashPaid - tot : 0;
+  const miss = mission.required.filter(r => !(cart[r] > 0));
+  beep(1046, 0.14);
+  showCoMsg('ok', miss.length ? '결제 완료! 다음엔 필수 물건도 꼭 챙겨 보아요.' : '🎉 예산 안에서 필수 물건까지 완벽하게 장보기 성공!');
+  speak('결제가 완료되었습니다. 영수증을 확인해 보세요!');
+
+  lastReceipt = { items: cartItems(), total: tot, paid, change, method, date: new Date().toLocaleString('ko-KR'), title: mission.title };
+  $('receiptCard').innerHTML = `
+    <h3>동네마트 영수증</h3>
+    <div style="text-align:center;font-size:12px;color:#64748B">${lastReceipt.date}</div>
+    <hr>
+    ${lastReceipt.items.map(it=>`<div class="r-row"><span>${it.name} × ${it.qty}</span><span>${fmt(it.price*it.qty)}</span></div>`).join('')}
+    <hr>
+    <div class="r-row" style="font-weight:900;font-size:16px"><span>합계</span><span>${fmt(tot)}</span></div>
+    <div class="r-row"><span>결제 방식</span><span>${method==='cash'?'현금':'카드 (가상)'}</span></div>
+    <div class="r-row"><span>받은 금액</span><span>${fmt(paid)}</span></div>
+    <div class="r-row"><span>거스름돈</span><span>${fmt(change)}</span></div>
+    <hr>
+    <div style="text-align:center;font-size:12px;color:#475569">도윤랩 · 교육을 위한 바이브 코딩 (학습용 가상 영수증)</div>
+  `;
+  $('receiptWrap').hidden = false;
+  $('receiptWrap').scrollIntoView({behavior:'smooth'});
+}
+function showCoMsg(kind, txt){
+  const el = $('coMsg'); el.className = 'msg-box ' + kind; el.textContent = txt; el.hidden = false;
+}
+
+// Teacher Setup
+let draftReq = [...mission.required];
+function renderTeacher(){
+  $('tTitle').value = mission.title;
+  $('tBudget').value = mission.budget;
+  draftReq = [...mission.required];
+  renderPickGrid();
+}
+function renderPickGrid(){
+  $('pickGrid').innerHTML = PRODUCTS.map(p => `
+    <button type="button" class="pick-chip${draftReq.includes(p.id)?' on':''}" onclick="toggleDraftReq('${p.id}')">${p.em} ${p.name} (${fmt(p.price)})</button>
+  `).join('');
+}
+window.toggleDraftReq = function(id){
+  if(draftReq.includes(id)) draftReq = draftReq.filter(x=>x!==id);
+  else if(draftReq.length < 4) draftReq.push(id);
+  renderPickGrid();
+};
+window.applyPreset = function(k){
+  const presets = {
+    breakfast:{title:'오늘의 장보기: 건강한 아침 간식 사기', budget:10000, required:['milk','bread','apple']},
+    picnic:{title:'소풍 도시락 장보기', budget:12000, required:['kimbap','water','banana','cookie']},
+    school:{title:'새 학기 학용품 준비하기', budget:7000, required:['pencil','note','eraser']},
+    easy:{title:'기초 장보기 연습 (2가지 담기)', budget:5000, required:['apple','water']}
+  };
+  const pr = presets[k];
+  $('tTitle').value = pr.title;
+  $('tBudget').value = pr.budget;
+  draftReq = [...pr.required];
+  renderPickGrid();
+};
+
+$('applyTeacherBtn').onclick = () => {
+  mission.title = $('tTitle').value.trim() || '우리 반 동네마트 장보기';
+  mission.budget = Math.max(1000, Number($('tBudget').value) || 10000);
+  mission.required = draftReq.length ? [...draftReq] : ['apple'];
+  cart = {}; scanned = {}; cashPaid = 0;
+  renderShelf(); renderCart();
+  switchMode('shop');
+  speak(`${mission.title}. 예산은 ${fmt(mission.budget)}입니다.`);
+};
+
+$('modeTabs').onclick = e => { const b = e.target.closest('button'); if(b) switchMode(b.dataset.mode); };
+$('catRow').onclick = e => { const b = e.target.closest('button'); if(!b) return; activeCat = b.dataset.c; renderShelf(); };
+$('btnClearCart').onclick = () => { cart = {}; scanned = {}; cashPaid = 0; $('shopMsg').hidden = true; renderCart(); };
+$('goCheckoutBtn').onclick = () => {
+  if(!cartItems().length){ showShopMsg('err','먼저 물건을 1개 이상 장바구니에 담아 주세요!'); return; }
+  if(cartTotal() > mission.budget){ showShopMsg('err','예산을 넘었어요! 물건을 조금 빼고 계산대로 가 볼까요?'); return; }
+  scanned = {}; cashPaid = 0;
+  switchMode('checkout');
+};
+$('scanAllBtn').onclick = () => { cartItems().forEach(it=>scanned[it.id]=true); beep(1320, 0.1); renderCheckout(); };
+$('payMoney').onclick = e => { const b = e.target.closest('button'); if(!b) return; cashPaid += Number(b.dataset.v); beep(820, 0.06); updatePaySummary(); };
+$('resetPayBtn').onclick = () => { cashPaid = 0; updatePaySummary(); };
+$('payCashBtn').onclick = () => completePayment('cash');
+$('payCardBtn').onclick = () => completePayment('card');
+$('newShopBtn').onclick = () => { cart = {}; scanned = {}; cashPaid = 0; renderCart(); switchMode('shop'); };
+
+$('saveReceiptBtn').onclick = () => {
+  if(!lastReceipt) return;
+  const h = 280 + lastReceipt.items.length * 32;
+  const c = document.createElement('canvas'); c.width = 520; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,520,h);
+  ctx.strokeStyle = '#94A3B8'; ctx.setLineDash([8,6]); ctx.lineWidth = 3; ctx.strokeRect(16,16,488,h-32); ctx.setLineDash([]);
+  ctx.fillStyle = '#0B1222'; ctx.font = '900 28px Pretendard, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('동네마트 학습 영수증', 260, 68);
+  ctx.fillStyle = '#64748B'; ctx.font = '600 15px Pretendard, sans-serif';
+  ctx.fillText(lastReceipt.date, 260, 96);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#0B1222'; ctx.font = '700 18px Pretendard, sans-serif';
+  let y = 140;
+  lastReceipt.items.forEach(it => {
+    ctx.fillText(`${it.name} × ${it.qty}`, 44, y);
+    ctx.textAlign = 'right'; ctx.fillText(fmt(it.price * it.qty), 476, y); ctx.textAlign = 'left';
+    y += 32;
+  });
+  ctx.fillStyle = '#0D9488'; ctx.font = '900 22px Pretendard, sans-serif';
+  ctx.fillText(`합계: ${fmt(lastReceipt.total)}`, 44, y + 24);
+  ctx.fillStyle = '#475569'; ctx.font = '600 16px Pretendard, sans-serif';
+  ctx.fillText(`결제: ${lastReceipt.method==='cash'?'현금':'카드'} · 거스름돈: ${fmt(lastReceipt.change)}`, 44, y + 54);
+  ctx.fillStyle = '#94A3B8'; ctx.font = '600 14px Pretendard, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('도윤랩 · edu.doyoonlab.xyz', 260, h - 36);
+  const a = document.createElement('a'); a.download = '동네마트_영수증.png'; a.href = c.toDataURL('image/png'); a.click();
+};
+
+$('btnTts').onclick = () => { ttsOn = !ttsOn; $('btnTts').setAttribute('aria-pressed', String(ttsOn)); };
+$('btnLarge').onclick = () => { const on = document.body.classList.toggle('large'); $('btnLarge').setAttribute('aria-pressed', String(on)); };
+$('btnHC').onclick = () => { const on = document.body.classList.toggle('hc'); $('btnHC').setAttribute('aria-pressed', String(on)); };
+
+renderShelf();
+renderCart();
+</script>
+</body>
+</html>
