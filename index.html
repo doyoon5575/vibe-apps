@@ -886,16 +886,9 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
 
 <script src="data/catalog.js"></script>
 <script>
-// ===== 비노출 문의 설정 =====
+// ===== 비노출 문의 설정 (Google Apps Script → 시트 기록 + 메일 즉시 발송) =====
 const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/sbOEjrdi";
-// 최초 1회 FormSubmit 활성화 메일 수신 후 발급되는 랜덤 해시 문자열을 넣으면 소스에서도 수신 주소가 완전히 대체됩니다.
-const FORMSUBMIT_HASH = "";
-const _MAIL_TOKEN = "ZG95b29uNTU3NUBnbWFpbC5jb20=";
-function getFormSubmitUrl(){
-  const target = FORMSUBMIT_HASH || atob(_MAIL_TOKEN);
-  return `https://formsubmit.co/ajax/${target}`;
-}
-const FEEDBACK_ENDPOINT = "";
+const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbwbgQbTkXq1v9CzWFuj3C6LsAgncU0iyQ01cWCXIm4yrj9X9xtW5FAHini9xiq4vWo7/exec";
 
 const CATEGORIES = [
   {id:'all', label:'전체'},
@@ -1341,41 +1334,39 @@ $('reqForm').onsubmit = async e => {
   btn.textContent = '전송 중...';
 
   const payload = {
-    _subject: `[도윤랩 ${type}] ${title}`,
-    _template: 'table',
-    _captcha: 'false',
-    분류: type,
-    보내는분: name,
-    제목: title,
-    내용: body,
-    회신이메일: email || '(미입력)',
-    출처: window.location.href
+    type,
+    name,
+    title,
+    body,
+    email,
+    source: window.location.href,
+    timestamp: new Date().toISOString()
   };
-  if(email) payload._replyto = email;
 
   let sent = false;
-  if(/^https?:$/.test(window.location.protocol)){
+  if(FEEDBACK_ENDPOINT){
     try {
-      const res = await fetch(getFormSubmitUrl(), {
+      const res = await fetch(FEEDBACK_ENDPOINT, {
         method: 'POST',
-        headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
         body: JSON.stringify(payload)
       });
       if(res.ok){
-        const json = await res.json().catch(()=>({}));
-        if(json.success === 'true' || json.success === true || res.status === 200) sent = true;
+        const json = await res.json().catch(()=>({ok:true}));
+        if(json && json.ok !== false) sent = true;
       }
-    } catch(err){}
-  }
-  if(FEEDBACK_ENDPOINT){
-    try {
-      await fetch(FEEDBACK_ENDPOINT, {
-        method:'POST', mode:'no-cors',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({type, title, body, email, name, timestamp:new Date().toISOString()})
-      });
-      sent = true;
-    } catch(err){}
+    } catch(err){
+      // 일부 브라우저/리다이렉트 CORS 제약 시 no-cors로 확실히 전달
+      try {
+        await fetch(FEEDBACK_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify(payload)
+        });
+        sent = true;
+      } catch(e2){}
+    }
   }
 
   btn.disabled = false;
