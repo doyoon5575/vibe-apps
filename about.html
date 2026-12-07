@@ -31,19 +31,26 @@
   --kakao:#FEE500;--kakao-ink:#191600;
   --sh-1:0 1px 2px rgba(11,15,26,.04),0 4px 14px rgba(15,23,42,.04);
   --sh-2:0 2px 8px rgba(11,15,26,.04),0 20px 44px -14px rgba(25,40,100,.15);
+  --glass:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.85);
+  --spec:rgba(47,75,255,.14);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 body.large{font-size:18px}
 body.hc{
   --bg:#090C14;--bg2:#111624;--card:#131929;--ink:#F8FAFC;--sub:#CBD5E1;--mute:#94A3B8;
   --line:#242E45;--line2:#33415E;--acc:#8CA2FF;--acc-soft:#1B2448;--mint:#2DD4BF;--mint-soft:#112C2E;
+  --glass:rgba(17,23,39,.78);--glass-border:rgba(140,162,255,.22);--spec:rgba(140,162,255,.22);
   --sh-1:0 2px 10px rgba(0,0,0,.35);--sh-2:0 16px 40px -10px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--bg);font-weight:800;padding:12px 20px;border-radius:0 0 14px 0;text-decoration:none}
 .skip-link:focus{left:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+.st-box,.pr,.card-mini{background:var(--glass)!important;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-color:var(--glass-border)!important;position:relative;transform-style:preserve-3d;will-change:transform}
+.card-mini::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),var(--spec),transparent 52%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card-mini:hover::after{opacity:1}
 button,input,select,textarea{font-family:inherit}
 [hidden]{display:none!important}
 .header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.84);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
@@ -235,6 +242,7 @@ body.hc .contact{background:var(--card);color:var(--ink);border:1px solid var(--
   </section>
 </main>
 
+<script src="scripts/bg3d.js" defer></script>
 <script src="data/catalog.js"></script>
 <script>
 const $ = id => document.getElementById(id);

@@ -70,7 +70,12 @@
   --r:22px;
   --sh-1:0 1px 2px rgba(11,15,26,.04),0 4px 14px rgba(15,23,42,.04);
   --sh-2:0 2px 8px rgba(11,15,26,.04),0 20px 44px -14px rgba(25,40,100,.15);
+  --glass:rgba(255,255,255,.76);
+  --glass-soft:rgba(246,248,252,.72);
+  --glass-border:rgba(255,255,255,.82);
+  --spec:rgba(47,75,255,.14);
   --ease:cubic-bezier(.2,.8,.2,1);
+  --spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1);
 }
 body.large{font-size:18px}
 body.hc{
@@ -88,6 +93,10 @@ body.hc{
   --acc-soft:#1B2448;
   --mint:#2DD4BF;
   --mint-soft:#112C2E;
+  --glass:rgba(17,23,39,.78);
+  --glass-soft:rgba(13,18,32,.74);
+  --glass-border:rgba(140,162,255,.22);
+  --spec:rgba(140,162,255,.22);
   --sh-1:0 2px 10px rgba(0,0,0,.35);
   --sh-2:0 16px 40px -10px rgba(0,0,0,.6);
 }
@@ -102,10 +111,10 @@ body.hc .ch-ic.em{color:#090C14}
 body.hc .t-badge.star{background:#F8FAFC;color:#090C14}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{
   margin:0;
-  background:var(--bg);
+  background:transparent;
   color:var(--ink);
   font-family:"Pretendard Variable","Pretendard","Malgun Gothic",system-ui,sans-serif;
   line-height:1.62;
@@ -115,6 +124,39 @@ body{
   overflow-wrap:break-word;
   overflow-x:hidden;
 }
+/* 2026 Spatial Frosted Glass & Cursor Specular 3D Tilt */
+.hero-board,.news-bar,.trust-item,.app-card,.res-card,.req-wrap{
+  background:var(--glass)!important;
+  backdrop-filter:blur(18px) saturate(165%);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  border-color:var(--glass-border)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),var(--sh-1);
+}
+body.hc .hero-board,body.hc .news-bar,body.hc .trust-item,body.hc .app-card,body.hc .res-card,body.hc .req-wrap{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),var(--sh-2);
+}
+.toolbox-shell,.research-band,.safety-banner{
+  background:var(--glass-soft)!important;
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+}
+.hero-board,.app-card,.trust-item,.res-card{
+  position:relative;
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .55s var(--spring),box-shadow .3s var(--ease),border-color .3s;
+}
+.hero-board::after,.app-card::after,.trust-item::after,.res-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--spec),transparent 52%);
+  opacity:0;
+  transition:opacity .28s ease;
+  pointer-events:none;
+}
+.hero-board:hover::after,.app-card:hover::after,.trust-item:hover::after,.res-card:hover::after{opacity:1}
 a{color:inherit}
 button,input,select,textarea{font-family:inherit}
 [hidden]{display:none!important}
@@ -411,7 +453,7 @@ body.hc .mobile-bar{background:rgba(13,18,32,.96)}
 .guide-pre{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13.5px;line-height:1.7;color:var(--ink);white-space:pre-line;margin:12px 0}
 
 /* ===== Footer & Toast ===== */
-footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font-size:13.8px;color:var(--sub)}
+footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font-size:13.8px;color:var(--sub);background:var(--glass-soft);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .footer-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .footer-big{font-size:clamp(30px,5vw,52px);font-weight:850;letter-spacing:-.05em;color:var(--ink);line-height:1;margin-bottom:14px}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap;align-self:flex-end}
@@ -483,7 +525,6 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
       <div class="grid"></div>
-      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
     </div>
     <div class="container">
       <div class="hero-grid">
@@ -871,6 +912,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
 
 <div class="toast" id="toast" role="status" aria-live="polite">알림</div>
 
+<script src="scripts/bg3d.js" defer></script>
 <script src="data/catalog.js"></script>
 <script>
 // ===== 비노출 문의 설정 (Google Apps Script → 시트 기록 + 메일 즉시 발송) =====
