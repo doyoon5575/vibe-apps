@@ -514,7 +514,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
             <div class="hb-prof">
               <img src="thumbs/profile.jpg" alt="도윤랩 운영자 프로필" width="48" height="48">
               <div>
-                <strong>김도윤 · 도윤랩</strong>
+                <strong>도윤랩</strong>
                 <small>교육 웹앱 연구 · 제작</small>
               </div>
             </div>
@@ -593,20 +593,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
       </div>
     </section>
 
-    <!-- 4. 추천 TOP 3 -->
-    <section aria-label="처음 오셨다면 추천 3종">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">START HERE · TOP 3</span>
-          <h2>처음 오셨다면 이 3가지부터</h2>
-          <p>수업·행사·생활학습 현장에서 바로 꺼내 쓰기 좋은 도윤랩 추천 웹앱입니다.</p>
-        </div>
-        <a class="btn" href="#apps">전체 <span id="topTotalCnt">31</span>종 보기 ↓</a>
-      </div>
-      <div class="top-grid" id="topGrid"></div>
-    </section>
-
-    <!-- 5. 전체 웹앱 목록 -->
+    <!-- 4. 전체 웹앱 목록 -->
     <section id="apps" aria-label="전체 웹앱 목록">
       <div class="sec-head">
         <div>
@@ -758,7 +745,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding:44px 0 56px;font
     <div>
       <div class="footer-big">도윤랩<span style="color:var(--acc)">.</span></div>
       <strong style="color:var(--ink)">DoyoonLab · 교육을 위한 바이브 코딩</strong>
-      <div style="margin-top:6px">© 2026 김도윤 · 도윤랩 · 모든 웹앱은 개인정보를 서버에 저장하지 않습니다.</div>
+      <div style="margin-top:6px">© 2026 도윤랩 · 모든 웹앱은 개인정보를 서버에 저장하지 않습니다.</div>
       <div style="margin-top:4px;font-size:12.8px;color:var(--mute)">움직임·건강 활동 시 통증, 어지러움, 숨참이 있으면 즉시 중단하세요.</div>
     </div>
     <div class="footer-links">
@@ -1023,29 +1010,6 @@ function renderNews(){
   $('newsToggleBtn').setAttribute('aria-expanded', String(newsExpanded));
 }
 
-function renderTop(){
-  const picks = APPS.filter(a => a.topPick).slice(0, 3);
-  $('topGrid').innerHTML = picks.map((a, i) => `
-    <article class="top-card">
-      <div class="thumb-wrap">
-        ${a.thumb ? `<img src="${esc(a.thumb)}" alt="${esc(a.title)} 미리보기" loading="eager">` : ''}
-        <span class="top-rank-badge">TOP ${i+1} · ${esc(a.categoryLabel)}</span>
-        <button type="button" class="fav-star${isFav(a.id)?' on':''}" aria-label="${esc(a.title)} 즐겨찾기" onclick="toggleFav('${esc(a.id)}', event)">${isFav(a.id)?'★':'☆'}</button>
-      </div>
-      <div class="top-body">
-        <div>
-          <h3>${esc(a.title)}</h3>
-          <p>${esc(a.problem)}</p>
-        </div>
-        <div class="top-acts">
-          <a class="btn primary sm" href="${esc(a.url)}" target="_blank" rel="noopener" onclick="recordRecent('${esc(a.id)}')">앱 실행 ↗</a>
-          <button type="button" class="btn sm" onclick="openAppModal('${esc(a.id)}')">자세히</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
-
 function renderTabs(){
   $('catTabs').innerHTML = CATEGORIES.map(c => {
     const count = c.id === 'all' ? APPS.length : APPS.filter(a => a.category === c.id).length;
@@ -1150,10 +1114,8 @@ function renderResearch(){
 function renderAll(){
   $('statApps').textContent = APPS.length;
   $('statResearch').textContent = RESEARCH.length;
-  $('topTotalCnt').textContent = APPS.length;
   updatePersonalCounts();
   renderNews();
-  renderTop();
   renderTabs();
   renderApps();
   renderResearch();
@@ -1344,28 +1306,17 @@ $('reqForm').onsubmit = async e => {
   };
 
   let sent = false;
-  if(FEEDBACK_ENDPOINT){
+  if(FEEDBACK_ENDPOINT && navigator.onLine !== false){
     try {
-      const res = await fetch(FEEDBACK_ENDPOINT, {
+      await fetch(FEEDBACK_ENDPOINT, {
         method: 'POST',
+        mode: 'no-cors',
         headers: {'Content-Type': 'text/plain;charset=utf-8'},
         body: JSON.stringify(payload)
       });
-      if(res.ok){
-        const json = await res.json().catch(()=>({ok:true}));
-        if(json && json.ok !== false) sent = true;
-      }
+      sent = true;
     } catch(err){
-      // 일부 브라우저/리다이렉트 CORS 제약 시 no-cors로 확실히 전달
-      try {
-        await fetch(FEEDBACK_ENDPOINT, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {'Content-Type': 'text/plain;charset=utf-8'},
-          body: JSON.stringify(payload)
-        });
-        sent = true;
-      } catch(e2){}
+      sent = false;
     }
   }
 
