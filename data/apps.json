@@ -1,5 +1,35 @@
 [
   {
+    "id": "d12",
+    "code": "D12",
+    "title": "한 장 체육 · 체육 이론 웹슬라이드",
+    "category": "class",
+    "categoryLabel": "수업·활동",
+    "featured": false,
+    "topPick": false,
+    "badge": "NEW",
+    "status": "live",
+    "date": "2026-12-09",
+    "updated": "2026-12-10",
+    "url": "d12/",
+    "icon": "card",
+    "contexts": ["tv", "udl", "export"],
+    "problem": "체육 이론을 설명하고 활동과 퀴즈로 확인할 수 있는 수업 자료를 찾을 때 활용합니다.",
+    "summary": "체력의 요소, 준비·정리운동, 심장과 호흡, 안전과 존중을 다루는 4차시 웹슬라이드입니다.",
+    "features": [
+      "4차시 슬라이드와 퀴즈 · 활동 타이머",
+      "교실 화면용 전체화면 · 발표자 메모와 별도 발표자 창",
+      "큰 글씨 · 수업 결과 이미지 저장 · 기기 내 설정 저장"
+    ],
+    "changelog": [
+      "2026-12-10: 도윤랩 교육 사이트 등록"
+    ],
+    "researchId": "r03",
+    "researchNote": "움직임과 안전에 관한 내용을 슬라이드와 활동으로 살펴볼 수 있습니다.",
+    "tags": ["체육이론", "웹슬라이드", "체력", "안전교육", "교실TV"],
+    "thumb": "thumbs/d12.jpg"
+  },
+  {
     "id": "u20",
     "code": "LAB-20",
     "title": "경제 공부 달리기",
