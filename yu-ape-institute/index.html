@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영남대학교 특수체육교육연구소 (시안)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--blue:#0d3f7a;--floor:#1259a8;--sky:#00b5d1;--red:#ff4f1f;--ink:#000;--mute:#4a5361;--line:#d5dbe3;--pad:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.18;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+section{padding:clamp(64px,9vw,120px) var(--pad)}
+.draft{background:#000;color:#fff;font-size:14px;line-height:1.5;padding:9px var(--pad)}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.03em;white-space:nowrap;min-height:44px}
+.brand img{height:32px;display:block}.brand span{border-left:1px solid #ffffff80;padding-left:14px;line-height:1.3}
+nav{display:flex;gap:4px}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 13px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:var(--sky)}
+#menu{display:none;background:none;border:0;min-width:44px;height:44px;font-weight:700}
+.hero{background:var(--blue);color:#fff;padding:0;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(720px,calc(100vh - 116px))}
+.say{padding:48px 0 48px var(--pad);align-self:center;position:relative;z-index:1}
+h1{font-size:clamp(42px,5.5vw,76px);line-height:1.12}
+.say p{margin:24px 0 32px;font-size:18px;max-width:27em;color:#e4edf8}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font-weight:700;text-decoration:none;border:0;background:var(--red);color:#000}
+.btn:hover{background:#fff;color:#000}
+.court{position:relative;background:var(--floor);clip-path:polygon(17% 0,100% 0,100% 100%,0 100%);min-height:440px;touch-action:pan-y}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.play{position:absolute;right:max(20px,calc((100vw - 1240px)/2));bottom:24px;left:8%;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;pointer-events:none}
+.play p{font-size:15px;font-weight:500;background:var(--blue);padding:9px 14px}.play button{pointer-events:auto;min-height:44px;padding:0 18px;border:0;background:#fff;color:#000;font-weight:700;font-size:15px}
+.play button:hover{background:var(--sky)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:44px;padding:0 18px;background:#fff;border:2px solid #000;font-weight:700;font-size:15px}
+.tabs button[aria-pressed=true]{background:#000;color:#fff}
+.posts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.post{grid-column:span 5;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:28px;min-height:250px;background:#eaf1f9}
+.post:first-child{grid-column:span 7;grid-row:span 2;background:var(--red);padding:clamp(28px,4vw,48px)}
+.post:nth-child(3){background:var(--sky)}
+.post:only-child{grid-column:1/-1}
+.post h3{font-size:25px}.post:first-child h3{font-size:clamp(32px,4.2vw,54px)}
+.post:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.post p{margin-top:14px;font-size:16px}.post:first-child p{font-size:18px;max-width:30em}
+.meta{font-size:15px;font-weight:700}
+.dept{margin-top:56px}.dept h3{font-size:24px;margin-bottom:14px}
+.dept li a{display:flex;justify-content:space-between;gap:24px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
+.dept li a:hover{color:var(--blue);text-decoration:underline}.dept time{color:var(--mute);font-size:15px;white-space:nowrap}
+.about{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px}
+.about .txt{display:grid;gap:18px;align-content:end;color:#e4edf8}
+.areas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:3px solid #fff}
+.areas li{padding:26px 28px 0 0}.areas h3{font-size:28px;margin-bottom:12px}.areas p{color:#e4edf8;font-size:16px}
+.papers li{display:grid;grid-template-columns:110px minmax(0,1fr) 250px;gap:8px 28px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.papers b{font-size:30px;font-weight:900;letter-spacing:-.04em;color:var(--blue)}
+.papers h3{font-size:22px;letter-spacing:-.03em;line-height:1.35}.papers p{color:var(--mute);font-size:15px;margin-top:5px}
+.team{padding-left:0;padding-right:0;padding-bottom:0}.team h2{padding:0 var(--pad);margin-bottom:40px}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo article{padding:clamp(36px,5vw,64px) clamp(20px,4vw,56px);background:var(--sky)}
+.duo article:first-child{background:#dfeaf6;padding-left:var(--pad)}.duo article:last-child{padding-right:var(--pad)}
+.duo h3{font-size:clamp(64px,10.5vw,148px);line-height:1;letter-spacing:-.07em;margin-left:-.04em;white-space:nowrap}
+.duo .en{font-weight:500;margin:14px 0 30px}
+.duo dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:9px 12px;font-size:16px}.duo dt{font-weight:700}
+.join{background:#000;color:#fff;padding:26px var(--pad);display:flex;gap:6px 28px;flex-wrap:wrap;align-items:baseline}.join b{font-size:20px}
+.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}
+.visit dl{border-top:3px solid #000}.visit dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.visit dt{font-weight:700}
+footer{background:var(--blue);color:#fff;padding:44px var(--pad);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;font-size:15px}
+footer img{height:36px;display:block;margin-bottom:16px}footer ul{display:grid;gap:4px}footer li a{display:inline-block;padding:6px 0}
+#read{padding:0}[hidden]{display:none!important}
+.cover{background:var(--red);padding:clamp(36px,6vw,80px) var(--pad)}.cover h1{font-size:clamp(36px,5.4vw,68px);max-width:15em;margin:26px 0 22px}.cover p{max-width:38em;font-size:19px}
+.back{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.body{padding:clamp(40px,6vw,72px) var(--pad);display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);gap:48px 72px}
+.body h2{font-size:28px;margin:44px 0 14px}.body h2:first-child{margin-top:0}.body p+p{margin-top:16px}
+.body ul{border-top:1px solid var(--line);margin-top:18px}.body ul li{padding:14px 0;border-bottom:1px solid var(--line)}
+.body aside{font-size:15px;color:var(--mute);border-top:3px solid #000;padding-top:16px;align-self:start}.body aside b{color:#000;display:block;margin-bottom:6px}
+@media(max-width:1020px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--blue);flex-direction:column;padding:4px var(--pad) 20px}nav.on{display:flex}nav a{padding:12px 0}}
+@media(max-width:820px){.hero,.about,.visit,.body,.duo{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say{padding:44px var(--pad) 20px}
+.court{clip-path:polygon(0 9%,100% 0,100% 100%,0 100%);min-height:430px}.play{left:20px;bottom:18px;justify-content:flex-start}.play{right:20px}
+.post,.post:first-child{grid-column:1/-1;min-height:0}.areas{grid-template-columns:minmax(0,1fr)}.areas li{padding-right:0}
+.papers li{grid-template-columns:72px minmax(0,1fr)}.papers b{font-size:24px}.papers .src{grid-column:2}
+.duo article,.duo article:first-child,.duo article:last-child{padding-inline:var(--pad)}.duo h3{font-size:26vw}}
+@media(max-width:460px){.brand img{height:24px}.brand{font-size:15px;gap:10px}.brand span{padding-left:10px}.visit dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== v2 design layer (content unchanged) ===== */
+:root{--blue:#062f5e;--floor:#0b4f96;--sky:#00c2e0;--red:#ff4a1c;--ink:#000;--mute:#3d4654;--line:#d9e1ea;--radius:28px;--shadow:0 24px 60px rgba(6,47,94,.16),0 4px 14px rgba(0,0,0,.08)}
+body{font-size:18px;line-height:1.75;letter-spacing:-.01em}
+::selection{background:#000;color:#fff}
+section{padding:clamp(80px,10vw,144px) var(--pad)}
+h2{font-size:clamp(38px,5vw,64px)}
+.draft{background:#000;letter-spacing:-.01em}
+header{min-height:84px;box-shadow:0 10px 30px rgba(0,0,0,.22);backdrop-filter:saturate(1.2)}
+.brand{font-size:19px}.brand img{height:36px}
+nav a{border-radius:999px;padding:10px 16px;transition:background .25s,color .25s}
+nav a:hover{background:#fff;color:#000;text-decoration:none}
+.hero{background:radial-gradient(900px 600px at 12% 20%,#145aa8 0%,var(--blue) 55%);min-height:min(780px,calc(100vh - 124px))}
+.say{padding-top:72px;padding-bottom:72px}
+h1{font-size:clamp(46px,6vw,84px)}
+.say p{font-size:20px;line-height:1.7}
+.btn{min-height:58px;padding:0 32px;border-radius:999px;font-size:18px;box-shadow:0 14px 30px rgba(0,0,0,.28);transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}
+.court{background:linear-gradient(160deg,#1463b4,var(--floor) 60%,#083d74)}
+.play p{border-radius:999px;padding:10px 18px}
+.play button{border-radius:999px;min-height:48px;padding:0 22px;transition:transform .2s,background .2s}
+.play button:hover{transform:translateY(-2px)}
+.head{margin-bottom:52px}
+.tabs button{border-radius:999px;min-height:48px;padding:0 22px;transition:background .2s,color .2s,transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.posts{gap:24px}
+.post{border-radius:var(--radius);padding:36px;min-height:280px;box-shadow:0 10px 28px rgba(6,47,94,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.post:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.post:first-child{border-radius:36px}
+.meta{letter-spacing:.02em;text-transform:none}
+.dept{margin-top:72px;background:#f4f8fc;border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+.dept li a{padding:18px 4px;font-size:18px}
+.about{background:radial-gradient(800px 500px at 90% 0%,#145aa8,var(--blue) 60%)}
+.areas li{padding:32px 32px 8px 0}
+.areas h3{font-size:32px}
+.papers li{padding:32px 12px;border-radius:18px;transition:background .25s}
+.papers li:hover{background:#f4f8fc}
+.papers h3{font-size:24px}
+.duo article{border-radius:0}
+.duo dl{font-size:17px}
+.join{padding:34px var(--pad)}
+.visit dl div{padding:22px 0}
+footer{padding:64px var(--pad) 72px}
+.cover{background:linear-gradient(135deg,#ff5a2e,var(--red))}
+.body{font-size:19px}
+.body aside{background:#f4f8fc;border-radius:20px;padding:24px;border-top:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){body{font-size:17px}.dept{padding:24px}.post{padding:28px}section{padding:72px var(--pad)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style></head><body>
+<p class="draft">검토용 시안입니다. 공식 사이트가 아니며, 연구소 소개 문구와 연락처는 연구소 확인 후 확정합니다.</p>
+<header><a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTcuNCA1Ny4zIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPkFzc2V0IDI8L3RpdGxlPjxnIGlkPSJMYXllcl8yIiBkYXRhLW5hbWU9IkxheWVyIDIiPjxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQuNzQsNDIuMzFDOS4xMyw1MS44NSw1Ljg1LDU1LC43NCw1Ni4zN3YuOTNIMTQuNTljOS41LDAsMTQuNTktMy44MywyMS4xOC0xNUw1OC4zNiw0YTIsMiwwLDAsMC0xLjcyLTNIMzkuMDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCwxdi45NGM0LDEuNSw3LjM5LDQuNDksOS41MSwxMS44MmwyLjc0LDguOTRhMS40MywxLjQzLDAsMCwwLDIuNi4zMkwyNi4xNiw0YTIsMiwwLDAsMC0xLjcxLTNaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTA2Ljg0LDFIODkuMzlWMzMuNDJjMCw5LjU2LTUuNTEsMTUuNzgtMTMuMzgsMTd2LjkzSDkxYTE3LjkyLDE3LjkyLDAsMCwwLDE3LjkyLTE3LjkyVjNBMiwyLDAsMCwwLDEwNi44NCwxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTc3LjMyLDFINjAuNzR2Ljk0aDBhMS4zMywxLjMzLDAsMCwxLDEuMzMsMS4zNFYzMy41NWE4LjY0LDguNjQsMCwxLDAsMTcuMjguMTNWM0EyLDIsMCwwLDAsNzcuMzIsMVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNDYuNjcsMS44NGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWNC41aC03LjE3QTkuNiw5LjYsMCwwLDAsMTMzLjI4LDFjLTUuNTEsMC05LjMzLDMuNTctOS4zMyw4czMuODIsOCw5LjMzLDhBOS42OCw5LjY4LDAsMCwwLDE0MSwxMy41MWg3LjI2djMuNTVoNS41NlYxaC03LjE5Wk0xMzMuMjgsMTQuMDVjLTIuNDYsMC0zLjgzLTIuNDQtMy44My01LjA4czEuNDEtNS4wNSwzLjgzLTUuMDUsMy44MywyLjQyLDMuODMsNS4wNS0xLjM3LDUuMDgtMy44Myw1LjA4bTE1LTMuNDNoLTUuODhhNy4zLDcuMywwLDAsMCwuMi0xLjY5LDcuOSw3LjksMCwwLDAtLjE3LTEuNTRoNS44NVptLTUuMTcsNy4wOWMtNi4zNCwwLTEwLjQ1LDMuNTctMTAuNDUsOHM0LjExLDgsMTAuNDUsOCwxMC40Ni0zLjYyLDEwLjQ2LTgtNC4xMS04LTEwLjQ2LThtMCwxMy4xMmE0Ljg3LDQuODcsMCwwLDEtNC44My01LjEsNC44NCw0Ljg0LDAsMSwxLDkuNjcsMCw0Ljg4LDQuODgsMCwwLDEtNC44NCw1LjEiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjQuMzgsMTkuNzRjMS4xMywwLDEuNjIuNjEsMS42MiwxLjg0djcuNTNhMy4zNiwzLjM2LDAsMCwwLDMuMzYsMy4zNmgxOC4yN1YxOC44NkgxNjQuMzhabTcuMTksMi4wNWgxMC40OXY3Ljc1SDE3MS41N1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTIuNTksNi40NWgtNVYxaC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODR2OC4zN0gxNjYuNFYxLjc0aC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODV2Ny4xNUEzLjM2LDMuMzYsMCwwLDAsMTY0LjE5LDE1aDE3Ljg3djIuMDhoNS41N1Y5LjM4aDVaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjIzNS4xMyAyMy40OCAyNTQuMDUgMjMuNDggMjU0LjA1IDMyLjQ3IDI1OS42MiAzMi40NyAyNTkuNjIgMjAuNTUgMjM1LjEzIDIwLjU1IDIzNS4xMyAyMy40OCIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI0OS45MywxMS4xNGE2LjYsNi42LDAsMCwwLTEuODUtNC41NmgzVjMuNzZoLTdWMGgtNy4xOVYuODhjMS4xMywwLDEuNjMuNjEsMS42MywxLjg0djFoLTcuMDZWNi41OGgzLjEzYTYuNTYsNi41NiwwLDAsMC0xLjg1LDQuNTZjMCw0LDMuNTIsNy4yMiw4LjU5LDcuMjJTMjQ5LjkzLDE1LjExLDI0OS45MywxMS4xNFptLTExLjkxLDBjMC0yLjQsMS4xNy00LjI2LDMuMzEtNC4yNnMzLjMxLDEuODYsMy4zMSw0LjI2LTEuMTMsNC4yOS0zLjMxLDQuMjlTMjM4LDEzLjU4LDIzOCwxMS4xOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNjQuNTksNy45MWgtNVYxaC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODRWMTguNDZoNS41N1YxMC44NGg1WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIxOC41Nywxdi44OGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWOS41MWgtM1YxaC02Ljgzdi44OGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWMTlIMjAyLjRWNS4yNWg2LjM0VjIuMzJIMTk1LjIxVjMuMmMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODRWMTguNTJhMy4zNiwzLjM2LDAsMCwwLDMuMzYsMy4zNkgyMTJWMzIuNDdoNS4ydi0yMGgzdjIwaDUuMjZWMVoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjg5LjA5IDI0LjY3IDI5NC41NyAyNC42NyAyOTQuNTcgMi4zMiAyNjkuNDggMi4zMiAyNjkuNDggNS4yNSAyNjkuNDggNS4yNSAyODkuMDkgNS4yNSAyODkuMDkgMjQuNjciLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yODUuODEsMjcuMzRWMTMuNUgyNzl2Ljg3YzEuMTMsMCwxLjYyLjYxLDEuNjIsMS44NVYyNy4zNEgyNzdWMTMuNWgtNi44M3YuODdjMS4xNCwwLDEuNjMuNjEsMS42MywxLjg1VjI3LjM0SDI2NnYyLjkySDI5Ny40VjI3LjM0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI1OC4zLDQ5LjM5YTQuMzcsNC4zNywwLDAsMS0yLjQ1LjdjLTIuMTYsMC0yLjc5LTEuNjItMi44NS0zLjQxaDUuNjJ2LS41YzAtMS44OC0uNjItNC40My0zLjU3LTQuNDQtMi43OSwwLTQuMiwyLjMyLTQuMiw0Ljg1LDAsMi43MiwxLjU5LDUsNC41OSw1YTQuODgsNC44OCwwLDAsMCwyLjg2LS43OVptLTUuMTctMy45NGMuMTQtMS40OC42LTIuNDksMS44NC0yLjQ5LDEsMCwxLjQ5LjcxLDEuNTEsMi40OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNjYsNDEuNzlhMy4xNSwzLjE1LDAsMCwwLTIuNjMsMS40MlY0MkgyNjB2MS4yMmgxLjI0djdIMjYwdjEuMjJoNC41M1Y1MC4xOWgtMS4yMlY0NC43M2EyLjI5LDIuMjksMCwwLDEsMS43OS0xLjFoLjI4di45M2gxLjQzVjQyQTIuNDIsMi40MiwwLDAsMCwyNjYsNDEuNzlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjY4LjA1LDQ4LjQ5aDEuNDJ2MS4xOWEyLjU1LDIuNTUsMCwwLDAsMS45MS43NGMuOTQsMCwxLjU4LS40OSwxLjU4LTEuMjgsMC0uNTItLjM4LTEtMS4zLTEuMzZsLS44NS0uMzNjLTEuNzYtLjY3LTIuNzItMS44Ni0yLjcyLTMuMTUsMC0xLjUsMS40NC0yLjU2LDMuMzItMi41NmE1LjgzLDUuODMsMCwwLDEsMywuOHYyLjA4aC0xLjQzVjQzLjQ4YTIuMjEsMi4yMSwwLDAsMC0xLjU1LS41MmMtLjgxLDAtMS4zNS40Mi0xLjM1LDEuMDZzLjY3LDEuMiwxLjgzLDEuNjZsLjc3LjMyYzEuNDEuNTgsMi4zNywxLjI2LDIuMzcsMi42OSwwLDEuOC0xLjM2LDIuOTQtMy42OCwyLjk0YTYuMTMsNi4xMywwLDAsMS0zLjI5LS44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI4Ni41NSw0My4xN1Y0MmgtMi4zMlYzOS44NGwtMi4wNS41MVY0MmgtMS4yNHYxLjIyaDEuMjRWNDguNGMwLDIuMjEsMSwzLjIzLDIuNzUsMy4yM2EzLjY4LDMuNjgsMCwwLDAsMS42MS0uNFY1MGEyLjM1LDIuMzUsMCwwLDEtMS4xOS4yOWMtLjczLDAtMS4xMy0uNjMtMS4xMy0xLjY5VjQzLjE3WiIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIyODguOTQgNTQuNzYgMjkxLjYzIDUxLjI0IDI4OC4zMSA0My4xNyAyODcuNTMgNDMuMTcgMjg3LjUzIDQxLjk1IDI5MS42OCA0MS45NSAyOTEuNjggNDMuMTcgMjkwLjU2IDQzLjE3IDI5Mi44IDQ4LjY4IDI5NS4yIDQzLjE3IDI5NC4xMiA0My4xNyAyOTQuMTIgNDEuOTUgMjk3LjQgNDEuOTUgMjk3LjQgNDMuMTcgMjk2LjYgNDMuMTcgMjkxLjQzIDU0Ljc3IDI4OC45NCA1NC43NiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIyNCwzOC42NWgtNC4xMXYxLjIzaDEuMjRWNDdjMCwyLjIyLS44MywzLjM4LTIuNjgsMy4zOHMtMi42OS0xLjE3LTIuNjgtMy4zOFYzOS44OGgxLjEyVjM4LjY1aC00LjUzdjEuMjNoMS4yNVY0N2MwLDIuOCwxLjM5LDQuNjEsNC41OCw0LjYxczQuNTgtMS44LDQuNTgtNC42VjM5Ljg4SDIyNFoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjQ3LjIxIDQxLjk1IDI0Ny4yMSA0My4xNyAyNDguMzIgNDMuMTcgMjQ1Ljg4IDQ4LjY3IDI0My42MSA0My4xNyAyNDQuNzUgNDMuMTcgMjQ0Ljc1IDQxLjk1IDI0MC42IDQxLjk1IDI0MC42IDQzLjE3IDI0MS4zOSA0My4xNyAyNDQuODEgNTEuNDEgMjQ1Ljk5IDUxLjQxIDI0OS42OCA0My4xNyAyNTAuNDYgNDMuMTcgMjUwLjQ2IDQxLjk1IDI0Ny4yMSA0MS45NSIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIzMC4zNSw1MS40MVY1MC4xOWgxLjIzdi01LjFjMC0xLS4yNS0xLjctMS4yLTEuN2EzLjM4LDMuMzgsMCwwLDAtMi41LDEuMzF2NS40OWgxLjIzdjEuMjJoLTQuNTJWNTAuMTloMS4yNHYtN2gtMS4yNFY0MmgzLjN2MS4yOWE0LjI2LDQuMjYsMCwwLDEsMy4wNy0xLjVjMS44NiwwLDIuNjgsMS4xMiwyLjY4LDMuMDl2NS4zNmgxLjI0djEuMjJaIi8+PHJlY3QgY2xhc3M9ImNscy0xIiB4PSIyMzcuMTIiIHk9IjM4LjY1IiB3aWR0aD0iMi4wNiIgaGVpZ2h0PSIyLjA5Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjIzOS4xOCA1MC4xOSAyMzkuMTggNDEuOTUgMjM1Ljg4IDQxLjk1IDIzNS44OCA0My4xNyAyMzcuMTIgNDMuMTcgMjM3LjEyIDUwLjE5IDIzNS44OCA1MC4xOSAyMzUuODggNTEuNDEgMjQwLjQgNTEuNDEgMjQwLjQgNTAuMTkgMjM5LjE4IDUwLjE5Ii8+PHJlY3QgY2xhc3M9ImNscy0xIiB4PSIyNzcuMjgiIHk9IjM4LjY1IiB3aWR0aD0iMi4wNiIgaGVpZ2h0PSIyLjA5Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjI3OS4zNCA1MC4xOSAyNzkuMzQgNDEuOTUgMjc2LjA0IDQxLjk1IDI3Ni4wNCA0My4xNyAyNzcuMjggNDMuMTcgMjc3LjI4IDUwLjE5IDI3Ni4wNCA1MC4xOSAyNzYuMDQgNTEuNDEgMjgwLjU2IDUxLjQxIDI4MC41NiA1MC4xOSAyNzkuMzQgNTAuMTkiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNDcuNyw0MnYxLjIyaDEuMjJ2NS41YTMuNDgsMy40OCwwLDAsMS0yLjUsMS4zMWMtMSwwLTEuMjEtLjc1LTEuMjEtMS43VjQyaC0zLjN2MS4yMmgxLjI0djUuMzZjMCwyLC44MiwzLjA5LDIuNjksMy4wOWE0LjI3LDQuMjcsMCwwLDAsMy4wNy0xLjV2MS4yOWgzLjNWNTAuMTlIMTUxVjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1OC43Nyw1MS40MVY1MC4xOUgxNjB2LTUuMWMwLTEtLjI1LTEuNy0xLjItMS43YTMuMzgsMy4zOCwwLDAsMC0yLjUsMS4zMXY1LjQ5aDEuMjN2MS4yMkgxNTNWNTAuMTloMS4yNHYtN0gxNTNWNDJoMy4zdjEuMjlhNC4yNiw0LjI2LDAsMCwxLDMuMDctMS41YzEuODYsMCwyLjY5LDEuMTIsMi42OCwzLjA5djUuMzZoMS4yNHYxLjIyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3OS4yNCw1MS40MVY1MC4xOWgxLjIzdi01LjFjMC0xLS4yNC0xLjctMS4yLTEuN2EzLjM5LDMuMzksMCwwLDAtMi41LDEuMzF2NS40OUgxNzh2MS4yMmgtNC41M1Y1MC4xOWgxLjI0di03aC0xLjI0VjQyaDMuM3YxLjI5YTQuMjYsNC4yNiwwLDAsMSwzLjA3LTEuNWMxLjg3LDAsMi42OSwxLjEyLDIuNjksMy4wOXY1LjM2aDEuMjR2MS4yMloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDcuNzgsNTAuMTlWNDQuNjNjMC0xLjU3LS43LTIuODgtMi41Ni0yLjg5YTQsNCwwLDAsMC0zLjE2LDEuNzEsMi4zMSwyLjMxLDAsMCwwLTIuNDEtMS43MSw0LjA4LDQuMDgsMCwwLDAtMywxLjQ5VjQyaC0zLjN2MS4yMmgxLjI0djdoLTEuMjR2MS4yMmg0LjUyVjUwLjE5aC0xLjIyVjQ0LjdhMy41NiwzLjU2LDAsMCwxLDIuNDctMS4zMWMuNzksMCwxLC40MSwxLDEuNDZ2NS4zNGgtMS4yM3YxLjIyaDQuNTNWNTAuMTloLTEuMjRWNDQuN2EzLjU2LDMuNTYsMCwwLDEsMi40Ny0xLjMxYy43OSwwLDEsLjQxLDEsMS40NnY1LjM0SDIwNC41djEuMjJIMjA5VjUwLjE5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5Mi43NSw1MC4wN2ExLjIyLDEuMjIsMCwwLDEtLjUyLjEzYy0uMzcsMC0uNjgtLjMyLS42OC0xVjQ0LjY1YzAtMS45LTEuMzItMi45Mi0zLjE3LTIuOTJhNyw3LDAsMCwwLTMuNDIuODN2MmgxLjNsLjEyLTFBMi4xMiwyLjEyLDAsMCwxLDE4OCw0M2MxLDAsMS40NS41MSwxLjQ4LDEuNzh2LjkyaC0uMzljLTIuNiwwLTQuODIsMS4xOC00LjgyLDMuMjFhMi42MywyLjYzLDAsMCwwLDIuODgsMi43NywzLjYxLDMuNjEsMCwwLDAsMi43NS0xLjEyLDEuODIsMS44MiwwLDAsMCwxLjYyLDEsMi41NCwyLjU0LDAsMCwwLDEuMzUtLjM3Wm0tMy4yNi0uNjVhMi4zMiwyLjMyLDAsMCwxLTEuNjQuNjgsMS4zNywxLjM3LDAsMCwxLTEuNDItMS40N2MwLTEuMDYsMS4xOS0xLjc1LDIuNjctMS43NWguMzlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTY5LjMsNDkuN0gxNjdjLS43LDAtLjgyLS41NS0uNTQtLjg4YTEuNzQsMS43NCwwLDAsMSwuNTYtLjRjLjIxLDAsLjQyLDAsLjY1LDAsMi4yLDAsMy41OS0xLDMuNTktMy4zNWEzLjc3LDMuNzcsMCwwLDAtLjQyLTEuODJsMS4zMy4yMy43MS0xLjY5LTMuMzcuMjZhNC42OCw0LjY4LDAsMCwwLTEuODQtLjM0Yy0yLjIsMC0zLjU5LDEuMDUtMy41OSwzLjM1YTMsMywwLDAsMCwxLjY5LDNjLS43NC4yNS0xLjQ4LjgxLTEuNDgsMS41N2ExLjU1LDEuNTUsMCwwLDAsLjY1LDEuMjEsMS44NCwxLjg0LDAsMCwwLTEuNTUsMS43MkMxNjMuNDMsNTQsMTY1LDU1LDE2OCw1NXM0LjUyLS45NCw0LjUyLTIuNzlDMTcyLjU2LDUwLjc4LDE3MS41LDQ5LjcsMTY5LjMsNDkuN1ptLTEuNTktNi44NGMxLDAsMS41Mi42LDEuNTIsMi4yNXMtLjUxLDIuMjUtMS41MiwyLjI1LTEuNTMtLjYtMS41Mi0yLjI1UzE2Ni43LDQyLjg2LDE2Ny43MSw0Mi44NlptLjM2LDEwLjljLTEuNTMsMC0yLjU5LS40OS0yLjU5LTEuNDFhMS4wOSwxLjA5LDAsMCwxLC44OC0xLjA1SDE2OWMxLjA4LDAsMS41NC40NSwxLjU0LDFDMTcwLjU1LDUzLjIyLDE2OS42Myw1My43NiwxNjguMDcsNTMuNzZaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQxLjE0LDQ5LjM5YTQuMzUsNC4zNSwwLDAsMS0yLjQ0LjdjLTIuMTcsMC0yLjgtMS42Mi0yLjg2LTMuNDFoNS42M3YtLjVjMC0xLjg4LS42My00LjQzLTMuNTctNC40NHMtNC4yMSwyLjMyLTQuMjEsNC44NWMwLDIuNzIsMS41OSw1LDQuNiw1YTQuODQsNC44NCwwLDAsMCwyLjg1LS43OVpNMTM2LDQ1LjQ1Yy4xNC0xLjQ4LjYtMi40OSwxLjg0LTIuNDksMSwwLDEuNDkuNzEsMS41MiwyLjQ5WiIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMzQuMTEgMzkuODggMTM1LjExIDM5Ljg4IDEzNS4xMiAzOC42NSAxMzEuNSAzOC42NSAxMzEuNSAzOS44OCAxMzIuNTYgMzkuODggMTMwIDQ1LjIgMTI3LjQ5IDM5Ljg4IDEyOC41OCAzOS44OCAxMjguNTggMzguNjUgMTIzLjk1IDM4LjY1IDEyMy45NSAzOS44OCAxMjUuMDEgMzkuODggMTI4LjQ5IDQ3IDEyOC40OSA1MC4xOSAxMjcuMjUgNTAuMTkgMTI3LjI1IDUxLjQxIDEzMS44NyA1MS40MSAxMzEuODcgNTAuMTkgMTMwLjYzIDUwLjE5IDEzMC42MyA0Ni44NCAxMzQuMTEgMzkuODgiLz48L2c+PC9nPjwvc3ZnPg==" alt="영남대학교"><span>특수체육교육연구소</span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#news">소식</a><a href="#about">연구소 소개</a><a href="#research">연구</a><a href="#people">연구진</a><a href="#visit">오시는 길</a></nav></header>
+
+<main id="main">
+<div class="hero" id="home"><div class="say"><h1>모두가 참여하는 체육을 연구합니다</h1>
+<p>영남대학교 특수체육교육연구소는 특수체육과 통합체육 수업을 연구하고, 그 결과를 학교 현장과 나눕니다.</p><a class="btn" href="#news">연구소 소식 읽기</a></div>
+<div class="court"><canvas id="cv" role="img" aria-label="보치아 코트. 흰 표적구 주위에 빨간 공과 파란 공이 놓여 있습니다."></canvas>
+<div class="play"><p id="msg" aria-live="polite">보치아: 표적구 가까이 공을 굴려 보세요</p><button id="roll">공 굴리기</button><button id="again">새 경기</button></div></div></div>
+
+<section id="news"><div class="head"><h2>연구소 소식</h2><div class="tabs" id="tabs"></div></div><div class="posts" id="posts"></div>
+<div class="dept"><h3>특수체육교육과 공지</h3><ul>
+<li><a href="https://www.yu.ac.kr/spe/index.do"><span>대전해든학교 초등 방과후·돌봄 교육봉사자 모집</span><time>2026.12.23</time></a></li>
+<li><a href="https://www.yu.ac.kr/spe/index.do"><span>교원자격 무시험검정 신청안내(27년 2월 졸업예정자)</span><time>2026.11.30</time></a></li>
+<li><a href="https://www.yu.ac.kr/spe/index.do"><span>대구예아람학교 교육봉사자 모집</span><time>2026.11.27</time></a></li></ul></div></section>
+
+<section id="about" class="about"><h2>수업에서 나온 질문을 연구로, 연구를 다시 수업으로</h2>
+<div class="txt"><p>장애가 있는 학생도 체육 시간의 주인공이어야 합니다. 연구소는 학생과 교사의 경험에서 출발해, 수업에서 실제로 무엇을 바꾸면 좋을지 찾습니다.</p>
+<p>영남대학교 특수체육교육과는 2001년 설립 이래 특수교사와 체육교사를 함께 길러 왔습니다.</p></div>
+<ul class="areas"><li><h3>통합체육</h3><p>장애학생과 비장애학생이 함께하는 수업에서 생기는 제약요인과 극복전략을 분석합니다.</p></li>
+<li><h3>피지컬 리터러시</h3><p>장애 청소년의 신체적·심리적·인지적·사회적 역량을 장애 유형별로 탐색합니다.</p></li>
+<li><h3>교사와 현장</h3><p>특수체육 교사와 지도자의 경험을 듣고 수업에 쓸 수 있는 시사점으로 정리합니다.</p></li></ul></section>
+
+<section id="research"><div class="head"><h2>연구진 논문</h2><p>모두 한국특수체육학회지에 실렸습니다.</p></div><ol class="papers" id="papers"></ol></section>
+
+<section id="people" class="team"><h2>연구진</h2><div class="duo">
+<article><h3>김춘종</h3><p class="en">Chun-jong Kim</p><dl><dt>소속</dt><dd>영남대학교 사범대학 특수체육교육과 교수</dd><dt>연구분야</dt><dd>특수체육</dd><dt>연구실</dt><dd>사범대학 신관 257호</dd><dt>전화</dt><dd><a href="tel:053-810-3143">053-810-3143</a></dd></dl></article>
+<article><h3>윤석민</h3><p class="en">Seok-Min Yun</p><dl><dt>소속</dt><dd>영남대학교 사범대학 특수체육교육과 교수</dd><dt>연구분야</dt><dd>특수체육, 체육교육</dd><dt>연구실</dt><dd>사범대학 신관 255호</dd><dt>전화</dt><dd><a href="tel:053-810-3137">053-810-3137</a></dd></dl></article></div>
+<div class="join"><b>연구원</b><span>명단이 확정되면 이 자리에 소개합니다.</span></div></section>
+
+<section id="visit" class="visit"><h2>오시는 길</h2><dl><div><dt>주소</dt><dd>(38541) 경상북도 경산시 대학로 280<br>영남대학교 사범대학 특수체육교육과</dd></div><div><dt>학과 사무실</dt><dd><a href="tel:053-810-3555">053-810-3555</a></dd></div><div><dt>팩스</dt><dd>053-810-4671</dd></div><div><dt>연구소 직통</dt><dd>확인 필요</dd></div></dl></section>
+</main>
+<main id="read" hidden></main>
+<footer><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTcuNCA1Ny4zIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPkFzc2V0IDI8L3RpdGxlPjxnIGlkPSJMYXllcl8yIiBkYXRhLW5hbWU9IkxheWVyIDIiPjxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQuNzQsNDIuMzFDOS4xMyw1MS44NSw1Ljg1LDU1LC43NCw1Ni4zN3YuOTNIMTQuNTljOS41LDAsMTQuNTktMy44MywyMS4xOC0xNUw1OC4zNiw0YTIsMiwwLDAsMC0xLjcyLTNIMzkuMDdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCwxdi45NGM0LDEuNSw3LjM5LDQuNDksOS41MSwxMS44MmwyLjc0LDguOTRhMS40MywxLjQzLDAsMCwwLDIuNi4zMkwyNi4xNiw0YTIsMiwwLDAsMC0xLjcxLTNaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTA2Ljg0LDFIODkuMzlWMzMuNDJjMCw5LjU2LTUuNTEsMTUuNzgtMTMuMzgsMTd2LjkzSDkxYTE3LjkyLDE3LjkyLDAsMCwwLDE3LjkyLTE3LjkyVjNBMiwyLDAsMCwwLDEwNi44NCwxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTc3LjMyLDFINjAuNzR2Ljk0aDBhMS4zMywxLjMzLDAsMCwxLDEuMzMsMS4zNFYzMy41NWE4LjY0LDguNjQsMCwxLDAsMTcuMjguMTNWM0EyLDIsMCwwLDAsNzcuMzIsMVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNDYuNjcsMS44NGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWNC41aC03LjE3QTkuNiw5LjYsMCwwLDAsMTMzLjI4LDFjLTUuNTEsMC05LjMzLDMuNTctOS4zMyw4czMuODIsOCw5LjMzLDhBOS42OCw5LjY4LDAsMCwwLDE0MSwxMy41MWg3LjI2djMuNTVoNS41NlYxaC03LjE5Wk0xMzMuMjgsMTQuMDVjLTIuNDYsMC0zLjgzLTIuNDQtMy44My01LjA4czEuNDEtNS4wNSwzLjgzLTUuMDUsMy44MywyLjQyLDMuODMsNS4wNS0xLjM3LDUuMDgtMy44Myw1LjA4bTE1LTMuNDNoLTUuODhhNy4zLDcuMywwLDAsMCwuMi0xLjY5LDcuOSw3LjksMCwwLDAtLjE3LTEuNTRoNS44NVptLTUuMTcsNy4wOWMtNi4zNCwwLTEwLjQ1LDMuNTctMTAuNDUsOHM0LjExLDgsMTAuNDUsOCwxMC40Ni0zLjYyLDEwLjQ2LTgtNC4xMS04LTEwLjQ2LThtMCwxMy4xMmE0Ljg3LDQuODcsMCwwLDEtNC44My01LjEsNC44NCw0Ljg0LDAsMSwxLDkuNjcsMCw0Ljg4LDQuODgsMCwwLDEtNC44NCw1LjEiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNjQuMzgsMTkuNzRjMS4xMywwLDEuNjIuNjEsMS42MiwxLjg0djcuNTNhMy4zNiwzLjM2LDAsMCwwLDMuMzYsMy4zNmgxOC4yN1YxOC44NkgxNjQuMzhabTcuMTksMi4wNWgxMC40OXY3Ljc1SDE3MS41N1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTIuNTksNi40NWgtNVYxaC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODR2OC4zN0gxNjYuNFYxLjc0aC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODV2Ny4xNUEzLjM2LDMuMzYsMCwwLDAsMTY0LjE5LDE1aDE3Ljg3djIuMDhoNS41N1Y5LjM4aDVaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjIzNS4xMyAyMy40OCAyNTQuMDUgMjMuNDggMjU0LjA1IDMyLjQ3IDI1OS42MiAzMi40NyAyNTkuNjIgMjAuNTUgMjM1LjEzIDIwLjU1IDIzNS4xMyAyMy40OCIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI0OS45MywxMS4xNGE2LjYsNi42LDAsMCwwLTEuODUtNC41NmgzVjMuNzZoLTdWMGgtNy4xOVYuODhjMS4xMywwLDEuNjMuNjEsMS42MywxLjg0djFoLTcuMDZWNi41OGgzLjEzYTYuNTYsNi41NiwwLDAsMC0xLjg1LDQuNTZjMCw0LDMuNTIsNy4yMiw4LjU5LDcuMjJTMjQ5LjkzLDE1LjExLDI0OS45MywxMS4xNFptLTExLjkxLDBjMC0yLjQsMS4xNy00LjI2LDMuMzEtNC4yNnMzLjMxLDEuODYsMy4zMSw0LjI2LTEuMTMsNC4yOS0zLjMxLDQuMjlTMjM4LDEzLjU4LDIzOCwxMS4xOFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNjQuNTksNy45MWgtNVYxaC03LjE5di44OGMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODRWMTguNDZoNS41N1YxMC44NGg1WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIxOC41Nywxdi44OGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWOS41MWgtM1YxaC02Ljgzdi44OGMxLjEzLDAsMS42My42MSwxLjYzLDEuODRWMTlIMjAyLjRWNS4yNWg2LjM0VjIuMzJIMTk1LjIxVjMuMmMxLjEzLDAsMS42Mi42MSwxLjYyLDEuODRWMTguNTJhMy4zNiwzLjM2LDAsMCwwLDMuMzYsMy4zNkgyMTJWMzIuNDdoNS4ydi0yMGgzdjIwaDUuMjZWMVoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjg5LjA5IDI0LjY3IDI5NC41NyAyNC42NyAyOTQuNTcgMi4zMiAyNjkuNDggMi4zMiAyNjkuNDggNS4yNSAyNjkuNDggNS4yNSAyODkuMDkgNS4yNSAyODkuMDkgMjQuNjciLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yODUuODEsMjcuMzRWMTMuNUgyNzl2Ljg3YzEuMTMsMCwxLjYyLjYxLDEuNjIsMS44NVYyNy4zNEgyNzdWMTMuNWgtNi44M3YuODdjMS4xNCwwLDEuNjMuNjEsMS42MywxLjg1VjI3LjM0SDI2NnYyLjkySDI5Ny40VjI3LjM0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI1OC4zLDQ5LjM5YTQuMzcsNC4zNywwLDAsMS0yLjQ1LjdjLTIuMTYsMC0yLjc5LTEuNjItMi44NS0zLjQxaDUuNjJ2LS41YzAtMS44OC0uNjItNC40My0zLjU3LTQuNDQtMi43OSwwLTQuMiwyLjMyLTQuMiw0Ljg1LDAsMi43MiwxLjU5LDUsNC41OSw1YTQuODgsNC44OCwwLDAsMCwyLjg2LS43OVptLTUuMTctMy45NGMuMTQtMS40OC42LTIuNDksMS44NC0yLjQ5LDEsMCwxLjQ5LjcxLDEuNTEsMi40OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yNjYsNDEuNzlhMy4xNSwzLjE1LDAsMCwwLTIuNjMsMS40MlY0MkgyNjB2MS4yMmgxLjI0djdIMjYwdjEuMjJoNC41M1Y1MC4xOWgtMS4yMlY0NC43M2EyLjI5LDIuMjksMCwwLDEsMS43OS0xLjFoLjI4di45M2gxLjQzVjQyQTIuNDIsMi40MiwwLDAsMCwyNjYsNDEuNzlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjY4LjA1LDQ4LjQ5aDEuNDJ2MS4xOWEyLjU1LDIuNTUsMCwwLDAsMS45MS43NGMuOTQsMCwxLjU4LS40OSwxLjU4LTEuMjgsMC0uNTItLjM4LTEtMS4zLTEuMzZsLS44NS0uMzNjLTEuNzYtLjY3LTIuNzItMS44Ni0yLjcyLTMuMTUsMC0xLjUsMS40NC0yLjU2LDMuMzItMi41NmE1LjgzLDUuODMsMCwwLDEsMywuOHYyLjA4aC0xLjQzVjQzLjQ4YTIuMjEsMi4yMSwwLDAsMC0xLjU1LS41MmMtLjgxLDAtMS4zNS40Mi0xLjM1LDEuMDZzLjY3LDEuMiwxLjgzLDEuNjZsLjc3LjMyYzEuNDEuNTgsMi4zNywxLjI2LDIuMzcsMi42OSwwLDEuOC0xLjM2LDIuOTQtMy42OCwyLjk0YTYuMTMsNi4xMywwLDAsMS0zLjI5LS44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI4Ni41NSw0My4xN1Y0MmgtMi4zMlYzOS44NGwtMi4wNS41MVY0MmgtMS4yNHYxLjIyaDEuMjRWNDguNGMwLDIuMjEsMSwzLjIzLDIuNzUsMy4yM2EzLjY4LDMuNjgsMCwwLDAsMS42MS0uNFY1MGEyLjM1LDIuMzUsMCwwLDEtMS4xOS4yOWMtLjczLDAtMS4xMy0uNjMtMS4xMy0xLjY5VjQzLjE3WiIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIyODguOTQgNTQuNzYgMjkxLjYzIDUxLjI0IDI4OC4zMSA0My4xNyAyODcuNTMgNDMuMTcgMjg3LjUzIDQxLjk1IDI5MS42OCA0MS45NSAyOTEuNjggNDMuMTcgMjkwLjU2IDQzLjE3IDI5Mi44IDQ4LjY4IDI5NS4yIDQzLjE3IDI5NC4xMiA0My4xNyAyOTQuMTIgNDEuOTUgMjk3LjQgNDEuOTUgMjk3LjQgNDMuMTcgMjk2LjYgNDMuMTcgMjkxLjQzIDU0Ljc3IDI4OC45NCA1NC43NiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIyNCwzOC42NWgtNC4xMXYxLjIzaDEuMjRWNDdjMCwyLjIyLS44MywzLjM4LTIuNjgsMy4zOHMtMi42OS0xLjE3LTIuNjgtMy4zOFYzOS44OGgxLjEyVjM4LjY1aC00LjUzdjEuMjNoMS4yNVY0N2MwLDIuOCwxLjM5LDQuNjEsNC41OCw0LjYxczQuNTgtMS44LDQuNTgtNC42VjM5Ljg4SDIyNFoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjQ3LjIxIDQxLjk1IDI0Ny4yMSA0My4xNyAyNDguMzIgNDMuMTcgMjQ1Ljg4IDQ4LjY3IDI0My42MSA0My4xNyAyNDQuNzUgNDMuMTcgMjQ0Ljc1IDQxLjk1IDI0MC42IDQxLjk1IDI0MC42IDQzLjE3IDI0MS4zOSA0My4xNyAyNDQuODEgNTEuNDEgMjQ1Ljk5IDUxLjQxIDI0OS42OCA0My4xNyAyNTAuNDYgNDMuMTcgMjUwLjQ2IDQxLjk1IDI0Ny4yMSA0MS45NSIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIzMC4zNSw1MS40MVY1MC4xOWgxLjIzdi01LjFjMC0xLS4yNS0xLjctMS4yLTEuN2EzLjM4LDMuMzgsMCwwLDAtMi41LDEuMzF2NS40OWgxLjIzdjEuMjJoLTQuNTJWNTAuMTloMS4yNHYtN2gtMS4yNFY0MmgzLjN2MS4yOWE0LjI2LDQuMjYsMCwwLDEsMy4wNy0xLjVjMS44NiwwLDIuNjgsMS4xMiwyLjY4LDMuMDl2NS4zNmgxLjI0djEuMjJaIi8+PHJlY3QgY2xhc3M9ImNscy0xIiB4PSIyMzcuMTIiIHk9IjM4LjY1IiB3aWR0aD0iMi4wNiIgaGVpZ2h0PSIyLjA5Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjIzOS4xOCA1MC4xOSAyMzkuMTggNDEuOTUgMjM1Ljg4IDQxLjk1IDIzNS44OCA0My4xNyAyMzcuMTIgNDMuMTcgMjM3LjEyIDUwLjE5IDIzNS44OCA1MC4xOSAyMzUuODggNTEuNDEgMjQwLjQgNTEuNDEgMjQwLjQgNTAuMTkgMjM5LjE4IDUwLjE5Ii8+PHJlY3QgY2xhc3M9ImNscy0xIiB4PSIyNzcuMjgiIHk9IjM4LjY1IiB3aWR0aD0iMi4wNiIgaGVpZ2h0PSIyLjA5Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjI3OS4zNCA1MC4xOSAyNzkuMzQgNDEuOTUgMjc2LjA0IDQxLjk1IDI3Ni4wNCA0My4xNyAyNzcuMjggNDMuMTcgMjc3LjI4IDUwLjE5IDI3Ni4wNCA1MC4xOSAyNzYuMDQgNTEuNDEgMjgwLjU2IDUxLjQxIDI4MC41NiA1MC4xOSAyNzkuMzQgNTAuMTkiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNDcuNyw0MnYxLjIyaDEuMjJ2NS41YTMuNDgsMy40OCwwLDAsMS0yLjUsMS4zMWMtMSwwLTEuMjEtLjc1LTEuMjEtMS43VjQyaC0zLjN2MS4yMmgxLjI0djUuMzZjMCwyLC44MiwzLjA5LDIuNjksMy4wOWE0LjI3LDQuMjcsMCwwLDAsMy4wNy0xLjV2MS4yOWgzLjNWNTAuMTlIMTUxVjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1OC43Nyw1MS40MVY1MC4xOUgxNjB2LTUuMWMwLTEtLjI1LTEuNy0xLjItMS43YTMuMzgsMy4zOCwwLDAsMC0yLjUsMS4zMXY1LjQ5aDEuMjN2MS4yMkgxNTNWNTAuMTloMS4yNHYtN0gxNTNWNDJoMy4zdjEuMjlhNC4yNiw0LjI2LDAsMCwxLDMuMDctMS41YzEuODYsMCwyLjY5LDEuMTIsMi42OCwzLjA5djUuMzZoMS4yNHYxLjIyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3OS4yNCw1MS40MVY1MC4xOWgxLjIzdi01LjFjMC0xLS4yNC0xLjctMS4yLTEuN2EzLjM5LDMuMzksMCwwLDAtMi41LDEuMzF2NS40OUgxNzh2MS4yMmgtNC41M1Y1MC4xOWgxLjI0di03aC0xLjI0VjQyaDMuM3YxLjI5YTQuMjYsNC4yNiwwLDAsMSwzLjA3LTEuNWMxLjg3LDAsMi42OSwxLjEyLDIuNjksMy4wOXY1LjM2aDEuMjR2MS4yMloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0yMDcuNzgsNTAuMTlWNDQuNjNjMC0xLjU3LS43LTIuODgtMi41Ni0yLjg5YTQsNCwwLDAsMC0zLjE2LDEuNzEsMi4zMSwyLjMxLDAsMCwwLTIuNDEtMS43MSw0LjA4LDQuMDgsMCwwLDAtMywxLjQ5VjQyaC0zLjN2MS4yMmgxLjI0djdoLTEuMjR2MS4yMmg0LjUyVjUwLjE5aC0xLjIyVjQ0LjdhMy41NiwzLjU2LDAsMCwxLDIuNDctMS4zMWMuNzksMCwxLC40MSwxLDEuNDZ2NS4zNGgtMS4yM3YxLjIyaDQuNTNWNTAuMTloLTEuMjRWNDQuN2EzLjU2LDMuNTYsMCwwLDEsMi40Ny0xLjMxYy43OSwwLDEsLjQxLDEsMS40NnY1LjM0SDIwNC41djEuMjJIMjA5VjUwLjE5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5Mi43NSw1MC4wN2ExLjIyLDEuMjIsMCwwLDEtLjUyLjEzYy0uMzcsMC0uNjgtLjMyLS42OC0xVjQ0LjY1YzAtMS45LTEuMzItMi45Mi0zLjE3LTIuOTJhNyw3LDAsMCwwLTMuNDIuODN2MmgxLjNsLjEyLTFBMi4xMiwyLjEyLDAsMCwxLDE4OCw0M2MxLDAsMS40NS41MSwxLjQ4LDEuNzh2LjkyaC0uMzljLTIuNiwwLTQuODIsMS4xOC00LjgyLDMuMjFhMi42MywyLjYzLDAsMCwwLDIuODgsMi43NywzLjYxLDMuNjEsMCwwLDAsMi43NS0xLjEyLDEuODIsMS44MiwwLDAsMCwxLjYyLDEsMi41NCwyLjU0LDAsMCwwLDEuMzUtLjM3Wm0tMy4yNi0uNjVhMi4zMiwyLjMyLDAsMCwxLTEuNjQuNjgsMS4zNywxLjM3LDAsMCwxLTEuNDItMS40N2MwLTEuMDYsMS4xOS0xLjc1LDIuNjctMS43NWguMzlaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTY5LjMsNDkuN0gxNjdjLS43LDAtLjgyLS41NS0uNTQtLjg4YTEuNzQsMS43NCwwLDAsMSwuNTYtLjRjLjIxLDAsLjQyLDAsLjY1LDAsMi4yLDAsMy41OS0xLDMuNTktMy4zNWEzLjc3LDMuNzcsMCwwLDAtLjQyLTEuODJsMS4zMy4yMy43MS0xLjY5LTMuMzcuMjZhNC42OCw0LjY4LDAsMCwwLTEuODQtLjM0Yy0yLjIsMC0zLjU5LDEuMDUtMy41OSwzLjM1YTMsMywwLDAsMCwxLjY5LDNjLS43NC4yNS0xLjQ4LjgxLTEuNDgsMS41N2ExLjU1LDEuNTUsMCwwLDAsLjY1LDEuMjEsMS44NCwxLjg0LDAsMCwwLTEuNTUsMS43MkMxNjMuNDMsNTQsMTY1LDU1LDE2OCw1NXM0LjUyLS45NCw0LjUyLTIuNzlDMTcyLjU2LDUwLjc4LDE3MS41LDQ5LjcsMTY5LjMsNDkuN1ptLTEuNTktNi44NGMxLDAsMS41Mi42LDEuNTIsMi4yNXMtLjUxLDIuMjUtMS41MiwyLjI1LTEuNTMtLjYtMS41Mi0yLjI1UzE2Ni43LDQyLjg2LDE2Ny43MSw0Mi44NlptLjM2LDEwLjljLTEuNTMsMC0yLjU5LS40OS0yLjU5LTEuNDFhMS4wOSwxLjA5LDAsMCwxLC44OC0xLjA1SDE2OWMxLjA4LDAsMS41NC40NSwxLjU0LDFDMTcwLjU1LDUzLjIyLDE2OS42Myw1My43NiwxNjguMDcsNTMuNzZaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQxLjE0LDQ5LjM5YTQuMzUsNC4zNSwwLDAsMS0yLjQ0LjdjLTIuMTcsMC0yLjgtMS42Mi0yLjg2LTMuNDFoNS42M3YtLjVjMC0xLjg4LS42My00LjQzLTMuNTctNC40NHMtNC4yMSwyLjMyLTQuMjEsNC44NWMwLDIuNzIsMS41OSw1LDQuNiw1YTQuODQsNC44NCwwLDAsMCwyLjg1LS43OVpNMTM2LDQ1LjQ1Yy4xNC0xLjQ4LjYtMi40OSwxLjg0LTIuNDksMSwwLDEuNDkuNzEsMS41MiwyLjQ5WiIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMzQuMTEgMzkuODggMTM1LjExIDM5Ljg4IDEzNS4xMiAzOC42NSAxMzEuNSAzOC42NSAxMzEuNSAzOS44OCAxMzIuNTYgMzkuODggMTMwIDQ1LjIgMTI3LjQ5IDM5Ljg4IDEyOC41OCAzOS44OCAxMjguNTggMzguNjUgMTIzLjk1IDM4LjY1IDEyMy45NSAzOS44OCAxMjUuMDEgMzkuODggMTI4LjQ5IDQ3IDEyOC40OSA1MC4xOSAxMjcuMjUgNTAuMTkgMTI3LjI1IDUxLjQxIDEzMS44NyA1MS40MSAxMzEuODcgNTAuMTkgMTMwLjYzIDUwLjE5IDEzMC42MyA0Ni44NCAxMzQuMTEgMzkuODgiLz48L2c+PC9nPjwvc3ZnPg==" alt="영남대학교"><p>특수체육교육연구소<br>경상북도 경산시 대학로 280</p></div>
+<ul><li><a href="https://www.yu.ac.kr/main/index.do">영남대학교</a></li><li><a href="https://www.yu.ac.kr/spe/index.do">특수체육교육과</a></li></ul></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* 새 글은 이 배열 맨 앞에 추가하면 됩니다. id는 영문·숫자·하이픈만 사용 */
+const POSTS=[
+{id:'post-hearing',cat:'연구 이야기',year:'2024년 논문',title:'“첫 번째도 소통, 두 번째도 소통”',lead:'청각장애 청소년에게 체육을 가르치는 교사 12명을 만나 수업에서 무엇에 힘을 쏟는지 물었습니다.',
+src:'구교만, 김춘종, 윤석민, 김도윤, 김경진, 변정균, 서건우, 서은철, 김재화, 오아라(2024). 청각장애 청소년 체육 교사의 피지컬 리터러시 의미 탐색. 한국특수체육학회지, 32(3), 81-93.',
+body:`<h2>같은 교실, 서로 다른 출발선</h2><p>연구에 참여한 교사들은 청각장애 특수학교 한 반에 4~7명이 있고, 그 가운데 2~3명은 중복장애 학생이라고 했습니다. 그래서 가장 먼저 꼽은 일이 수업 난이도 조절이었습니다.</p><p>두 번째는 영상이었습니다. 수어만으로 전하기 어려운 운동 기술과 규칙은 영상으로 보여 주고, 학생이 직접 한 동작을 찍어 비교하게 했습니다.</p>
+<h2>교사들이 힘을 쏟는 네 영역</h2><ul><li><b>신체적 영역</b> 다양한 교수법과 체육 환경의 변화</li><li><b>심리적 영역</b> 동기유발과 성취감</li><li><b>인지적 영역</b> 경기 용어와 기술 동작의 이해</li><li><b>사회적 영역</b> 의사소통 문제의 중재, 중복장애 학생과의 조화</li></ul>
+<h2>좋은 수업은 소통이 잘되는 수업</h2><p>제목의 말은 한 교사의 면담에서 가져왔습니다. 연구진은 앞으로 청각장애 청소년의 역량이 신체활동으로 어떻게 달라지는지 살피고, 장애 유형에 맞는 체육 프로그램을 개발해야 한다고 제언했습니다.</p>`},
+{id:'post-inclusive',cat:'연구 이야기',year:'2022년 논문',title:'중학생 200명에게 통합체육의 어려움을 물었습니다',lead:'학생들이 직접 적은 답에서 제약요인과 극복전략을 찾았습니다.',
+src:'김춘종, 김도윤(2022). 중학생 관점의 통합체육 제약요인과 극복전략 분석. 한국특수체육학회지, 30(3), 159-169.',
+body:`<h2>학생의 눈으로 본 통합체육</h2><p>통합체육 수업에 실제로 참여하는 남녀공학 중학교 학생 200명에게 개방형 설문을 했습니다. 타당성과 신뢰성을 확보하려고 삼각검증법을 썼습니다.</p>
+<h2>무엇이 어려웠나</h2><p>답변은 여섯 가지로 묶였고, 다시 환경요인과 개인요인으로 나뉘었습니다.</p><ul><li>다양한 외부요인</li><li>수업진행 어려움</li><li>신체활동 어려움</li><li>심리적 어려움</li><li>의사소통 어려움</li><li>역차별</li></ul>
+<h2>학생들이 내놓은 해법</h2><p>개인적 노력과 프로그램 개선에 관한 내용이 극복전략 전체의 70.6%를 차지했습니다. 교사 노력, 수업 분리, 시설 개선, 교구 개선, 인센티브 제공, 장애학생 노력도 나왔습니다.</p><p>연구진은 교육·정책 시스템과 교사역량을 강화할 실질적인 개선 방안이 필요하다고 보았습니다.</p>`},
+{id:'post-series',cat:'읽을거리',year:'2023~2024년 논문',title:'피지컬 리터러시 연구 다섯 편, 이 순서로 읽어 보세요',lead:'개념 탐색에서 장애 유형별 연구까지 한 번에 훑어봅니다.',
+src:'서지사항은 구교만 외(2024), 한국특수체육학회지 32(3)의 원문과 참고문헌에서 확인했습니다.',
+body:`<h2>피지컬 리터러시란</h2><p>신체활동을 할 때 자기 몸을 알맞게 쓰는 역량입니다. 신체 능력만이 아니라 신체활동의 가치를 아는 자신감, 지식, 이해, 동기까지 포함합니다. 마거릿 화이트헤드가 처음 소개했습니다.</p>
+<h2>읽는 순서</h2><ul><li><b>개념부터</b> 장애 청소년을 위한 피지컬 리터러시의 개념 탐색, 31(2)</li><li><b>지체장애</b> 지체 장애 청소년 지도자의 피지컬 리터러시 의미 탐색, 31(4)</li><li><b>시각장애</b> 시각 장애 청소년 지도자의 피지컬 리터러시 의미 탐색, 32(1)</li><li><b>발달장애</b> 발달 장애 청소년 지도자의 피지컬 리터러시 의미 탐색, 32(2)</li><li><b>청각장애</b> 청각장애 청소년 체육 교사의 피지컬 리터러시 의미 탐색, 32(3)</li></ul>`}];
+const G='구교만, 김춘종, 윤석민 외';
+const PAPERS=[[2024,'청각장애 청소년 체육 교사의 피지컬 리터러시 의미 탐색',G,'32(3), 81-93'],[2024,'발달 장애 청소년 지도자의 피지컬 리터러시 의미 탐색',G,'32(2), 107-124'],[2024,'시각 장애 청소년 지도자의 피지컬 리터러시 의미 탐색',G,'32(1), 111-126'],[2023,'지체 장애 청소년 지도자의 피지컬 리터러시 의미 탐색',G,'31(4), 99-114'],[2023,'장애 청소년을 위한 피지컬 리터러시의 개념 탐색',G,'31(2), 1-18'],[2022,'중학생 관점의 통합체육 제약요인과 극복전략 분석','김춘종, 김도윤','30(3), 159-169']];
+$('papers').innerHTML=PAPERS.map(p=>`<li><b>${p[0]}</b><div><h3>${p[1]}</h3><p>${p[2]}</p></div><p class="src">한국특수체육학회지<br>${p[3]}</p></li>`).join('');
+let cat='전체';
+const list=()=>{$('tabs').innerHTML=['전체',...new Set(POSTS.map(p=>p.cat))].map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join('');
+$('posts').innerHTML=POSTS.filter(p=>cat==='전체'||p.cat===cat).map(p=>`<a class="post" href="#${p.id}"><span class="meta">${p.cat}, ${p.year}</span><div><h3>${p.title}</h3><p>${p.lead}</p></div></a>`).join('')};
+$('tabs').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;list();[...$('tabs').children].find(b=>b.textContent===cat).focus()}};list();
+const nav=on=>{$('nav').classList.toggle('on',on);$('menu').setAttribute('aria-expanded',on)};
+$('menu').onclick=()=>nav(!$('nav').classList.contains('on'));$('nav').onclick=()=>nav(false);
+const route=()=>{const h=location.hash.slice(1),p=POSTS.find(x=>x.id===h),was=!$('read').hidden;$('main').hidden=!!p;$('read').hidden=!p;
+if(p){$('read').innerHTML=`<div class="cover"><a class="back" href="#news">소식 목록으로</a><h1>${p.title}</h1><p>${p.lead}</p></div><div class="body"><div>${p.body}</div><aside><b>출처</b>${p.src}</aside></div>`;scrollTo({top:0,behavior:'instant'})}
+else if(was){size();($(h)||document.body).scrollIntoView({behavior:'instant'})}};
+/* 보치아 코트 */
+const cv=$('cv'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,RED='#ff4f1f',SKY='#00b5d1';
+let W=0,H=0,R=20,balls=[],raf=0,turn=0,last=0;
+const DEC=.42;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const d=Math.min(devicePixelRatio||1,2);
+if(W)for(const b of balls){b.x*=w/W;b.y*=h/H}W=w;H=h;R=Math.max(17,Math.min(W,H)*.052);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);if(!balls.length)fresh();draw()}
+function put(x,y,k){balls.push({x:x*W,y:y*H,vx:0,vy:0,k,a:x*9})}
+function fresh(){balls=[];turn=0;put(.6,.37,0);put(.7,.29,1);put(.47,.42,2);put(.76,.52,1);put(.5,.21,2);throwTo(W*.57,H*.49)}
+function throwTo(x,y){if(balls.filter(b=>b.k).length>=12){$('msg').textContent='공 12개를 모두 굴렸습니다. 새 경기를 눌러 주세요';return}
+const k=turn++%2?2:1,sx=W*(.42+Math.random()*.2),sy=H+R,dx=x-sx,dy=y-sy,d=Math.hypot(dx,dy),v=Math.sqrt(2*DEC*d);
+balls.push({x:sx,y:sy,vx:dx/d*v,vy:dy/d*v,k,a:0});if(calm){let n=0;while(step(1)&&n++<2000);draw();tell()}else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function step(t){let live=false;for(const b of balls){const v=Math.hypot(b.vx,b.vy);if(!v)continue;const n=Math.max(0,v-DEC*t);b.x+=b.vx*t;b.y+=b.vy*t;b.a+=v*t/R*.6;b.vx*=n/v;b.vy*=n/v;if(n)live=true}
+for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d<2*R){const x=dx/d,y=dy/d,o=(2*R-d)/2;a.x-=x*o;a.y-=y*o;b.x+=x*o;b.y+=y*o;const p=((a.vx-b.vx)*x+(a.vy-b.vy)*y)*.86;if(p>0){a.vx-=p*x;a.vy-=p*y;b.vx+=p*x;b.vy+=p*y;live=true}}}
+return live}
+function tick(now){const t=Math.min(2,(now-last)/16.7);last=now;const live=step(t);draw();if(live)raf=requestAnimationFrame(tick);else{raf=0;tell()}}
+function tell(){const j=balls[0],n=balls.slice(1).sort((a,b)=>Math.hypot(a.x-j.x,a.y-j.y)-Math.hypot(b.x-j.x,b.y-j.y))[0];if(turn>1)$('msg').textContent=(n.k===1?'빨간':'파란')+' 공이 표적구에 가장 가깝습니다'}
+function draw(){c.clearRect(0,0,W,H);c.save();c.translate(W*.56,H*.5);c.rotate(.2);const w=Math.min(W*.8,H*.9),t=-H*.75,b=H*.8,y=H*.24;c.strokeStyle='#fff';c.lineWidth=Math.max(4,R*.2);c.lineJoin='miter';
+c.beginPath();c.rect(-w/2,t,w,b-t);c.moveTo(-w/2,y);c.lineTo(w/2,y);for(let i=1;i<6;i++){c.moveTo(-w/2+w*i/6,y);c.lineTo(-w/2+w*i/6,b)}
+c.moveTo(-w/2,y-H*.04);c.lineTo(0,y-H*.17);c.lineTo(w/2,y-H*.04);const m=R*.8,q=-H*.2;c.moveTo(-m,q);c.lineTo(m,q);c.moveTo(0,q-m);c.lineTo(0,q+m);c.stroke();c.restore();
+for(const o of balls){c.fillStyle='#06264d73';c.beginPath();c.ellipse(o.x+R*.3,o.y+R*.42,R*1.02,R*.92,0,0,7);c.fill()}
+for(const o of balls){c.save();c.translate(o.x,o.y);c.beginPath();c.arc(0,0,R,0,7);c.fillStyle=['#fff',RED,SKY][o.k];c.fill();c.clip();c.rotate(o.a);c.strokeStyle=['#b9c6d6','#b92c06','#007b93'][o.k];c.lineWidth=R*.09;
+c.beginPath();c.arc(-R*1.25,0,R*1.05,0,7);c.moveTo(R*2.3,0);c.arc(R*1.25,0,R*1.05,0,7);c.moveTo(-R*.2,0);c.lineTo(R*.2,0);c.stroke();c.restore();
+c.fillStyle='#ffffff59';c.beginPath();c.ellipse(o.x-R*.36,o.y-R*.42,R*.26,R*.17,-.7,0,7);c.fill()}}
+cv.onclick=e=>{const r=cv.getBoundingClientRect();throwTo(e.clientX-r.left,e.clientY-r.top)};
+$('roll').onclick=()=>{const j=balls[0];throwTo(j.x+(Math.random()-.5)*R*7,j.y+(Math.random()-.2)*R*5)};
+$('again').onclick=()=>{fresh();$('msg').textContent='코트를 눌러 표적구 가까이 공을 굴려 보세요'};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+addEventListener('hashchange',route);route();
+}
+</script><script>
+(function(){var els=document.querySelectorAll('section,.post,.papers li,.areas li,.duo article,.dept');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms';io.observe(el)});
+})();
+</script></body></html>
